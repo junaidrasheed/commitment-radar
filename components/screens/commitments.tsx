@@ -13,7 +13,7 @@ import { useStore } from "@/lib/client/store";
 import { artifacts, clientById, people, projectById, projects, recordedFor, sourceById } from "@/lib/client/data";
 import { fmtDateTime, fmtDeadline, isClientPerson, ownerName, personName, STATE } from "@/lib/client/format";
 import { EvidenceQuote } from "../evidence";
-import { Button, Card, Chip, Empty, Field, inputCls, Modal, PageHeader, RiskChip, StateChip } from "../ui";
+import { Button, Card, Chip, Empty, Field, inputCls, Modal, PageHeader, ReasonButton, RiskChip, StateChip } from "../ui";
 
 const METRIC_LABEL: Record<string, string> = {
   open: "Open", dueSoon: "Due soon", overdue: "Overdue", doneWithoutProof: "Done without proof", verifiedThisWeek: "Verified this week", owedByClients: "Owed by clients",
@@ -122,9 +122,17 @@ function CommitmentDetail({ c }: { c: Commitment }) {
   const rec = recordedFor(c.id);
   const canVerify = c.state === "done_reported" || c.state === "disputed";
   const done = (e: string | null) => { setError(e); if (!e) setForm(null); };
+  // A recorded verification is used when one exists and hasn't been applied yet; otherwise a live run.
+  const recUsable = rec !== null && !s.overlay.appliedRecordedRuns.includes(rec) && s.recordingBlocker(rec) === null;
+  const verifyReason = !canVerify ? "Verification starts once the owner reports it done: use Actions → Mark done (reported) first."
+    : recUsable || s.liveBlocker() === null ? null
+    : rec && s.overlay.appliedRecordedRuns.includes(rec) ? `The recorded verification has already been played. To verify again, run it live: ${s.liveBlocker()}`
+    : rec ? `${s.recordingBlocker(rec)} ${s.liveBlocker()} Meanwhile you can record an attestation.`
+    : `${s.liveBlocker()} Meanwhile you can record an attestation.`;
   const verify = async () => {
-    if (rec && !s.overlay.appliedRecordedRuns.includes(rec)) { const id = await s.playRecorded(rec); if (id) router.push(`/activity/${id}`); return; }
-    if (s.access.active) { const id = await s.startLive({ workflow: "verification", commitment: c }); if (id) router.push(`/activity/${id}`); }
+    if (recUsable) { const id = await s.playRecorded(rec!); if (id) router.push(`/activity/${id}`); return; }
+    const id = await s.startLive({ workflow: "verification", commitment: c });
+    if (id) router.push(`/activity/${id}`);
   };
 
   return (
@@ -169,10 +177,8 @@ function CommitmentDetail({ c }: { c: Commitment }) {
 
       <Card title="Verification" testId="verify-panel">
         <div className="mb-3 flex flex-wrap items-center gap-2">
-          <Button data-testid="act-verify" variant="primary" disabled={!canVerify || (!rec && !s.access.active) || (rec !== null && s.overlay.appliedRecordedRuns.includes(rec) && !s.access.active)} onClick={() => void verify()}>Verify with agents</Button>
-          <Button data-testid="act-attest" onClick={() => setForm("attest")} disabled={!canVerify}>Record attestation</Button>
-          {!canVerify && <span className="text-[12.5px] text-muted-text">Verification starts once the owner reports it done.</span>}
-          {canVerify && !rec && !s.access.active && <span className="text-[12.5px] text-muted-text">Live verification needs the access code; you can record an attestation instead.</span>}
+          <ReasonButton data-testid="act-verify" variant="primary" reason={verifyReason} onClick={() => void verify()}>Verify with agents</ReasonButton>
+          <ReasonButton data-testid="act-attest" reason={canVerify ? null : "You can record an attestation once the owner reports it done."} onClick={() => setForm("attest")}>Record attestation</ReasonButton>
         </div>
         {!latest ? <p className="text-[13.5px] text-muted-text">No verification yet.</p> : (
           <div className="space-y-2 text-[13.5px]">

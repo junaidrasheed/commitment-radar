@@ -3,15 +3,15 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  Activity, BarChart3, CalendarClock, ChevronDown, ClipboardCheck, FileText, Gauge, HelpCircle, ListChecks, PanelLeftClose, PanelLeftOpen, Radar, RotateCcw, Zap,
+  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, Gauge, HelpCircle, ListChecks, PanelLeftClose, PanelLeftOpen, Radar, RotateCcw, Zap,
 } from "lucide-react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
 import { errorMessage, fmtClock } from "@/lib/client/format";
 import { StoreProvider, useStore } from "@/lib/client/store";
 import { workspace } from "@/lib/client/data";
-import { Button, cx, Field, inputCls, Modal } from "./ui";
+import { Button, cx, Field, inputCls, Modal, ReasonButton } from "./ui";
 
 const NAV = [
   { href: "/", label: "Overview", icon: Gauge },
@@ -122,7 +122,7 @@ const TITLES: [RegExp, string][] = [[/^\/$/, "Overview"], [/^\/review/, "Review 
 
 function Header({ onMenu }: { onMenu: () => void }) {
   const path = usePathname();
-  const { now, overlay, setClockOffset, access } = useStore();
+  const { now, overlay, setClockOffset, access, liveBlocker } = useStore();
   const [accessOpen, setAccessOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
@@ -151,9 +151,9 @@ function Header({ onMenu }: { onMenu: () => void }) {
           </Menu.Content>
         </Menu.Portal>
       </Menu.Root>
-      <Button data-testid="live-button" onClick={() => setAccessOpen(true)} disabled={access.loaded && !access.liveEnabled}>
+      <ReasonButton data-testid="live-button" onClick={() => setAccessOpen(true)} reason={access.loaded && !access.liveEnabled ? liveBlocker() : null}>
         <Zap className={cx("size-4", access.active ? "text-success" : "text-muted")} aria-hidden /> {liveLabel}
-      </Button>
+      </ReasonButton>
       <Button data-testid="reset-demo" variant="ghost" onClick={() => setResetOpen(true)}><RotateCcw className="size-4" aria-hidden /> Reset</Button>
       <Button data-testid="judge-guide-open" variant="ghost" onClick={() => setGuideOpen(true)}><HelpCircle className="size-4" aria-hidden /><span className="hidden 2xl:inline">How to judge in 60 seconds</span><span className="2xl:hidden">Judge guide</span></Button>
       <AccessDialog open={accessOpen} onOpenChange={setAccessOpen} />
@@ -214,19 +214,65 @@ function ResetDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: 
   );
 }
 
+type GuideStep = { title: string; body: string; cta: string; icon: typeof Gauge; go: () => void | Promise<void>; blocked: string | null; note: string | null };
+
 export function JudgeGuide({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const steps: [string, string][] = [
-    ["/activity/rec-wf1-t1", "Watch the agents process a client meeting (recorded run)."],
-    ["/review", "Review a suggested commitment: check the quote, owner and deadline evidence, then confirm or reject it."],
-    ["/commitments/C-02", "Verify C-02 and C-03 with agents: one is proven by a final shared document, the other conflicts with its done report."],
-    ["/", "Advance the demo clock 3 days from the header and watch commitments become overdue."],
-    ["/accuracy", "Check accuracy against the hidden answer key."],
+  const s = useStore();
+  const router = useRouter();
+  const go = (href: string) => () => { onOpenChange(false); router.push(href); };
+  const recT1 = s.recordingBlocker("rec-wf1-t1");
+  const verifyBlocked = s.recordingBlocker("rec-wf2-c02") !== null && s.liveBlocker() !== null;
+  const steps: GuideStep[] = [
+    {
+      title: "Watch the agents work", icon: Activity, cta: "Watch the recorded run",
+      body: "Nine agents read a client meeting, find the promises, resolve owners and deadlines, and challenge each other.",
+      blocked: recT1, note: null,
+      go: async () => { const id = await s.playRecorded("rec-wf1-t1"); onOpenChange(false); router.push(`/activity/${id ?? "rec-wf1-t1"}`); },
+    },
+    {
+      title: "Review a suggestion", icon: ClipboardCheck, cta: "Open the review queue",
+      body: "Check the exact quote, the owner and the deadline evidence, then confirm or reject it. Nothing is tracked until you do.",
+      blocked: s.eff.candidates.length === 0 ? "The review queue fills up when agents process a meeting, which needs a recorded or live run." : null, note: null,
+      go: go("/review"),
+    },
+    {
+      title: "Verify “done”", icon: ShieldCheck, cta: "Open C-02",
+      body: "C-02 is proven by a final document shared with the client; C-03 was reported done but only an internal draft exists.",
+      blocked: null, note: verifyBlocked ? "Agent verification isn't available yet; you can still record an attestation yourself." : null,
+      go: go("/commitments/C-02"),
+    },
+    {
+      title: "Move time forward", icon: CalendarClock, cta: "Advance 3 days",
+      body: "Jump the demo clock ahead and watch commitments slide from due soon to overdue on the overview.",
+      blocked: null, note: null,
+      go: () => { s.setClockOffset(s.overlay.clock.offsetDays + 3); onOpenChange(false); router.push("/"); },
+    },
+    {
+      title: "Check accuracy", icon: BarChart3, cta: "Open accuracy",
+      body: "See recall, precision and traps avoided against an answer key the agents never see.",
+      blocked: null, note: "Numbers appear after the first evaluation with the live model.",
+      go: go("/accuracy"),
+    },
   ];
   return (
     <Modal open={open} onOpenChange={onOpenChange} title="How to judge in 60 seconds" wide testId="judge-guide">
-      <p className="mb-3 text-[14px]">Commitment Radar finds the promises made in client meetings, makes sure each has an owner and a deadline backed by evidence, and checks whether &ldquo;done&rdquo; really is done. Nine specialist agents and deterministic engines do the work; the manager confirms every change.</p>
-      <ol className="mb-3 list-decimal space-y-2 pl-5 text-[14px]">
-        {steps.map(([href, text]) => <li key={href}><Link href={href} onClick={() => onOpenChange(false)} className="text-accent-text underline">{text}</Link></li>)}
+      <p className="mb-4 text-[14px]">Commitment Radar finds the promises made in client meetings, makes sure each has an owner and a deadline backed by evidence, and checks whether &ldquo;done&rdquo; really is done. The manager confirms every change.</p>
+      <ol className="mb-4 grid gap-3 sm:grid-cols-2">
+        {steps.map((st, i) => (
+          <li key={st.title} className={cx("flex flex-col rounded-[12px] border bg-surface p-4", st.blocked ? "border-dashed border-border bg-bg" : "border-border hover:border-accent/50 hover:shadow-sm", i === 4 && "sm:col-span-2")}>
+            <div className="mb-2 flex items-center gap-2">
+              <span className={cx("inline-flex size-8 items-center justify-center rounded-full text-[13px] font-semibold", st.blocked ? "bg-border text-muted-text" : "bg-accent-soft text-accent-text")}>{i + 1}</span>
+              <st.icon className={cx("size-4", st.blocked ? "text-muted" : "text-violet")} aria-hidden />
+              <h3 className="text-[15px] font-semibold">{st.title}</h3>
+            </div>
+            <p className="flex-1 text-[13px] text-muted-text">{st.body}</p>
+            {st.blocked && <p className="mt-2 rounded-[8px] bg-warning/10 px-2 py-1.5 text-[12.5px] text-warning-text">Not available yet: {st.blocked}</p>}
+            {!st.blocked && st.note && <p className="mt-2 text-[12.5px] text-muted-text">{st.note}</p>}
+            <div className="mt-3">
+              <ReasonButton variant={st.blocked ? "secondary" : "primary"} reason={st.blocked} onClick={() => void st.go()}>{st.cta}</ReasonButton>
+            </div>
+          </li>
+        ))}
       </ol>
       <p className="text-[13px] text-muted-text">The agents&apos; work is under Agent activity. All data is fictional; nothing is ever sent.</p>
     </Modal>

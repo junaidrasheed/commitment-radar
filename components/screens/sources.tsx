@@ -8,7 +8,7 @@ import type { Source } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { projectById, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
 import { fmtDateTime, SPEECH_ACT } from "@/lib/client/format";
-import { Button, Card, Chip, Empty, Modal, PageHeader } from "../ui";
+import { Button, Card, Chip, Empty, Modal, PageHeader, ReasonButton } from "../ui";
 
 function useSourceStatus() {
   const s = useStore();
@@ -100,8 +100,8 @@ export function SourceDetail({ id }: { id: string }) {
       <PageHeader title={src.title} subtitle={<>{projectById(src.projectId)?.name} · {fmtDateTime(src.startedAt)} · {src.participants.map((p) => p.label).join(", ")} · <strong>{status(src)}</strong></>}
         actions={src.contextOnly ? <Chip>Context only — searchable by agents, not processed</Chip> : (
           <div data-testid="act-process" className="flex flex-wrap gap-2">
-            {rec && <Button variant="primary" onClick={() => void watch()}>Watch recorded run</Button>}
-            <Button variant={rec ? "secondary" : "primary"} disabled={!s.access.active} onClick={() => (processed ? setConfirm(true) : void runLive())}>Run live</Button>
+            {rec && <ReasonButton variant="primary" reason={s.recordingBlocker(rec)} onClick={() => void watch()}>Watch recorded run</ReasonButton>}
+            <ReasonButton variant={rec ? "secondary" : "primary"} reason={s.liveBlocker()} onClick={() => (processed ? setConfirm(true) : void runLive())}>Run live</ReasonButton>
           </div>
         )} />
       {!src.contextOnly && !s.access.active && (

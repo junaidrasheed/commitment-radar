@@ -7,7 +7,7 @@ import type { RunEvent, RunState, StepState } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { RECORDED_RUNS, sourceById } from "@/lib/client/data";
 import { AGENT, errorMessage, fmtDateTime, personName, WORKFLOW } from "@/lib/client/format";
-import { Button, Card, Chip, cx, Empty, PageHeader } from "../ui";
+import { Button, Card, Chip, cx, Empty, PageHeader, ReasonButton } from "../ui";
 
 const subjectLabel = (r: Pick<RunState, "workflow" | "subjectId">) =>
   r.workflow === "extraction" ? sourceById(r.subjectId)?.title ?? r.subjectId : r.subjectId;
@@ -45,7 +45,7 @@ export function ActivityScreen() {
           {notPlayed.length === 0 ? <li className="text-muted-text">All recorded runs have been played in this browser.</li> : notPlayed.map(([id, r]) => (
             <li key={id} className="flex items-center justify-between gap-2">
               <span>{WORKFLOW[r.workflow]} · {r.label}</span>
-              <Button onClick={async () => { const x = await s.playRecorded(id); if (x) router.push(`/activity/${x}`); }}>Watch</Button>
+              <ReasonButton reason={s.recordingBlocker(id)} onClick={async () => { const x = await s.playRecorded(id); if (x) router.push(`/activity/${x}`); }}>Watch</ReasonButton>
             </li>
           ))}
         </ul>
@@ -100,7 +100,15 @@ export function RunView({ id }: { id: string }) {
   const run = s.overlay.runs[id];
   const pb = s.playback[id];
   if (!run) {
-    if (RECORDED_RUNS[id]) return <Empty>This recorded run has not been played yet. <button type="button" className="text-accent-text underline" onClick={() => void s.playRecorded(id)}>Play it</button> (it may not have been recorded yet).</Empty>;
+    if (RECORDED_RUNS[id]) {
+      const reason = s.recordingBlocker(id);
+      return (
+        <Empty>
+          {reason ?? "This recorded run has not been played in this browser yet."}{" "}
+          <ReasonButton reason={reason} onClick={() => void s.playRecorded(id)}>Play it</ReasonButton>
+        </Empty>
+      );
+    }
     return <Empty>This run is not in this browser. <Link className="underline" href="/activity">Back to agent activity</Link></Empty>;
   }
   const newCandidates = run.status === "completed" && run.workflow === "extraction" ? s.eff.candidates.filter((c) => c.runId === run.id && c.status === "pending_review").length : 0;

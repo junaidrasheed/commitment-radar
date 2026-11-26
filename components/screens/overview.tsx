@@ -7,7 +7,7 @@ import { useEffect, useState } from "react";
 import type { Metrics } from "@/lib/engines/metrics";
 import { useStore } from "@/lib/client/store";
 import { fmtClock, fmtDateTime, fmtDeadline, ownerName } from "@/lib/client/format";
-import { Button, Card, Empty, InfoTip, PageHeader, RiskChip, StateChip, CandidateChip } from "../ui";
+import { Card, Empty, InfoTip, PageHeader, ReasonButton, RiskChip, StateChip, CandidateChip } from "../ui";
 
 const CARDS: { key: keyof Omit<Metrics, "headline" | "atRisk">; label: string; def: string; href: string; tone?: string }[] = [
   { key: "open", label: "Open", def: "Commitments that are open, in progress, blocked or disputed.", href: "/commitments?metric=open" },
@@ -47,7 +47,7 @@ export function OverviewScreen() {
         <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-accent/30 bg-accent-soft px-4 py-3">
           <PlayCircle className="size-5 text-accent-text" aria-hidden />
           <p className="flex-1 text-[14px]">New here? Watch the agents process a client meeting.</p>
-          <Button data-testid="cta-watch" variant="primary" onClick={() => void watch()}>Watch the recorded run</Button>
+          <ReasonButton data-testid="cta-watch" variant="primary" reason={s.recordingBlocker("rec-wf1-t1")} onClick={() => void watch()}>Watch the recorded run</ReasonButton>
           <button type="button" onClick={dismiss} aria-label="Dismiss" className="inline-flex size-8 items-center justify-center rounded hover:bg-surface"><X className="size-4" aria-hidden /></button>
         </div>
       )}

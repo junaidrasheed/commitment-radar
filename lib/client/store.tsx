@@ -51,6 +51,11 @@ type Store = {
   playRecorded: (recId: string) => Promise<string | null>;
   playback: Record<string, Playback>;
   toasts: { id: string; text: string }[];
+  /** Recorded runs bundled with this build: true/false once checked, undefined while checking. */
+  recordings: Record<string, boolean | undefined>;
+  /** Why a recorded run or a live run cannot start right now (null when it can). */
+  recordingBlocker: (recId: string | null) => string | null;
+  liveBlocker: () => string | null;
   toast: (text: string) => void;
   controlPlayback: (runId: string, cmd: "play" | "pause" | "speed1" | "speed4" | "skip" | "restart") => void;
 };
@@ -86,6 +91,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [access, setAccess] = useState<Access>({ liveEnabled: false, active: false, runsLeftToday: 0, version: "dev", model: null, loaded: false });
   const [playback, setPlayback] = useState<Record<string, Playback>>({});
   const [toasts, setToasts] = useState<{ id: string; text: string }[]>([]);
+  const [recordingAvail, setRecordingAvail] = useState<Record<string, boolean | undefined>>({});
+  useEffect(() => {
+    for (const id of Object.keys(RECORDED_RUNS)) {
+      fetch(`/api/recorded/${id}`, { method: "HEAD" })
+        .then((r) => setRecordingAvail((x) => ({ ...x, [id]: r.ok })))
+        .catch(() => setRecordingAvail((x) => ({ ...x, [id]: false })));
+    }
+  }, []);
   const toast = useCallback((text: string) => {
     const id = randomId();
     setToasts((t) => [...t.slice(-2), { id, text }]);
@@ -382,10 +395,24 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     });
   }, [saveRun, finishRun]);
 
+  const recordingBlocker = useCallback((recId: string | null) => {
+    if (!recId || !RECORDED_RUNS[recId]) return "There is no recorded run for this item.";
+    if (recordingAvail[recId] === undefined) return "Checking whether this recording is available…";
+    if (!recordingAvail[recId]) return "This recorded run hasn't been made yet. Recordings are captured from a real agent run on the deployed app, which needs the model key (expected Fri 27 Nov).";
+    return null;
+  }, [recordingAvail]);
+  const liveBlocker = useCallback(() => {
+    if (!access.loaded) return "Checking whether live runs are available…";
+    if (!access.liveEnabled) return "Live runs are off: the model connection and access code aren't configured on this server yet.";
+    if (!access.active) return "Live runs need the access code from the submission summary. Click the Live button in the header to enter it.";
+    if (access.runsLeftToday <= 0) return "You've used today's live runs. Recorded runs still work.";
+    return null;
+  }, [access]);
+
   const value: Store = {
     ready, storageOk, notice, dismissNotice: () => setNotice(null), overlay, eff, now, metrics, risk, access, refreshAccess, enterCode,
     candidateAction, commitmentTransition, commitmentEdit, decide, attest, saveDraft, discardDraft, setClockOffset, resetDemo,
-    startLive, retryStep, cancelRun, playRecorded, playback, controlPlayback, toasts, toast,
+    startLive, retryStep, cancelRun, playRecorded, playback, controlPlayback, toasts, toast, recordings: recordingAvail, recordingBlocker, liveBlocker,
   };
   // Everything depends on browser state and the demo clock, so the server-rendered shell is a static frame
   // (Luxon reads the clock while parsing, which Cache Components forbids during prerender).

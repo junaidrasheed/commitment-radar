@@ -82,6 +82,23 @@ export function Button({ variant = "secondary", className, ...p }: ButtonHTMLAtt
   );
 }
 
+/**
+ * A button that explains why it can't be used. With a `reason` it renders disabled, wrapped in a focusable
+ * span so the tooltip shows on hover and keyboard focus (disabled buttons get neither), and the reason is
+ * also in the accessible name.
+ */
+export function ReasonButton({ reason, children, className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant; reason?: string | null }) {
+  if (!reason) return <Button className={className} {...p}>{children}</Button>;
+  return (
+    <Tip content={reason}>
+      <span tabIndex={0} className="inline-flex cursor-not-allowed rounded-[8px]" data-disabled-reason={reason}>
+        <Button {...p} className={cx("pointer-events-none", className)} disabled tabIndex={-1} aria-hidden>{children}</Button>
+        <span className="sr-only">{typeof children === "string" ? children : ""} (unavailable): {reason}</span>
+      </span>
+    </Tip>
+  );
+}
+
 export function Card({ title, action, children, className, testId }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; testId?: string }) {
   return (
     <section data-testid={testId} className={cx("rounded-[12px] border border-border bg-surface", className)}>
