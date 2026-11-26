@@ -4,7 +4,7 @@
 
 Built for the SSI AI hackathon (solo entry, build weekend 27–29 Nov 2026). **All people, companies and documents are fictional.** Nothing is ever sent to anyone.
 
-- **Live app:** _added after the first deployment_
+- **Live app:** https://commitment-radar-blush.vercel.app
 - **Status:** see [Status](#status) — the app runs end to end; real model runs, recordings and accuracy numbers come with the organizer's model key.
 
 ## What it does
@@ -82,7 +82,7 @@ Recorded runs work for everyone. Live runs call the model and need the access co
 | Step API, access code, run driver, browser state, all screens | Built; checked in the browser at laptop and tablet width |
 | Eval, recording and accuracy tooling | Built; tested with a scripted model |
 | Live model runs, recorded demo runs, accuracy numbers | Waiting for the organizer's model key (Fri 27 Nov) — **no numbers are shown until they are measured** |
-| Deployment | Not yet deployed |
+| Deployment | Live on Vercel (Hobby); live model runs switch on when the model settings are added |
 | SHOULD features (risk notes, reminder drafts, follow-up updates) | Not built |
 
 ## Run it locally
