@@ -1,0 +1,70 @@
+{
+  "sourceId": "T5",
+  "candidates": [
+    {
+      "keyId": "T5-K01",
+      "segmentIds": [
+        "T5-005"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-02",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": "2026-11-30",
+        "precision": "week"
+      },
+      "condition": false,
+      "trigger": false
+    }
+  ],
+  "observations": [
+    {
+      "keyId": "T5-O01",
+      "segmentIds": [
+        "T5-001"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T5-O02",
+      "segmentIds": [
+        "T5-006"
+      ],
+      "speechAct": "intention"
+    }
+  ],
+  "traps": [
+    {
+      "keyId": "T5-T1",
+      "segmentIds": [
+        "T5-006"
+      ],
+      "description": "A tentative idea is not a commitment.",
+      "failsIf": "candidate_created"
+    }
+  ],
+  "updates": [
+    {
+      "keyId": "T5-U1",
+      "segmentIds": [
+        "T5-002"
+      ],
+      "commitmentRef": "T1-K03",
+      "kind": "completion_claim"
+    },
+    {
+      "keyId": "T5-U2",
+      "segmentIds": [
+        "T5-003",
+        "T5-004"
+      ],
+      "commitmentRef": "T1-K02",
+      "kind": "reschedule"
+    }
+  ]
+}

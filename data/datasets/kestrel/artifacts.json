@@ -1,0 +1,180 @@
+[
+  {
+    "id": "A-01",
+    "projectId": "PR-ATLAS",
+    "kind": "document",
+    "title": "Atlas environment access list",
+    "versions": [
+      {
+        "version": "1.0",
+        "status": "final",
+        "createdAt": "2026-11-19T11:00:00+05:00",
+        "authorPersonId": "P-03",
+        "excerpt": "Atlas environment access list. Development, staging and UAT environments with named account holders on both sides, the access level for each account, and the approval contact for new requests. Production access is excluded until go-live sign-off."
+      }
+    ],
+    "shares": [
+      {
+        "toPersonId": "P-10",
+        "at": "2026-11-19T11:05:00+05:00"
+      }
+    ],
+    "ticket": null
+  },
+  {
+    "id": "A-02",
+    "projectId": "PR-ATLAS",
+    "kind": "document",
+    "title": "Weekly status report — week ending 20 Nov",
+    "versions": [
+      {
+        "version": "1.0",
+        "status": "final",
+        "createdAt": "2026-11-20T17:20:00+05:00",
+        "authorPersonId": "P-02",
+        "excerpt": "Weekly status report, week ending 20 November. Overall status: amber. Claims API endpoints for policy lookup are complete; claim submission is in progress. Staging instability is the main risk this week. Next week: integration testing and the data migration rehearsal."
+      }
+    ],
+    "shares": [
+      {
+        "toPersonId": "P-10",
+        "at": "2026-11-20T17:30:00+05:00"
+      }
+    ],
+    "ticket": null
+  },
+  {
+    "id": "A-03",
+    "projectId": "PR-ATLAS",
+    "kind": "document",
+    "title": "Data migration runbook",
+    "versions": [
+      {
+        "version": "0.8",
+        "status": "draft",
+        "createdAt": "2026-11-20T16:00:00+05:00",
+        "authorPersonId": "P-05",
+        "excerpt": "DRAFT. Data migration runbook outline: scope, source and target schemas, sections 1-3 written. Remaining sections are placeholders."
+      },
+      {
+        "version": "0.9",
+        "status": "draft",
+        "createdAt": "2026-11-23T17:45:00+05:00",
+        "authorPersonId": "P-05",
+        "excerpt": "DRAFT - not for client distribution. Sections 4-6 to be completed: cut-over sequence, rollback procedure and reconciliation checks. Sections 1-3 cover scope, schema mapping and the rehearsal plan."
+      }
+    ],
+    "shares": [
+      {
+        "toPersonId": "P-03",
+        "at": "2026-11-23T17:50:00+05:00"
+      }
+    ],
+    "ticket": null
+  },
+  {
+    "id": "A-04",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "STG-114 Staging instability",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "STG-114",
+      "stateHistory": [
+        {
+          "state": "to_do",
+          "at": "2026-11-17T09:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-18T10:00:00+05:00"
+        },
+        {
+          "state": "waiting_on_vendor",
+          "at": "2026-11-23T15:00:00+05:00"
+        }
+      ],
+      "assigneePersonId": "P-06"
+    }
+  },
+  {
+    "id": "A-05",
+    "projectId": "PR-ATLAS",
+    "kind": "document",
+    "title": "Revised API integration plan",
+    "versions": [
+      {
+        "version": "0.3",
+        "status": "draft",
+        "createdAt": "2026-11-24T19:00:00+05:00",
+        "authorPersonId": "P-03",
+        "excerpt": "DRAFT. Revised API integration plan: open gaps in claim status callbacks and document upload limits, proposed sequencing, and owners per gap. Timeline section not yet written."
+      }
+    ],
+    "shares": [],
+    "ticket": null
+  },
+  {
+    "id": "A-06",
+    "projectId": "PR-HARBOR",
+    "kind": "document",
+    "title": "Checkout wireframes",
+    "versions": [
+      {
+        "version": "0.5",
+        "status": "in_review",
+        "createdAt": "2026-11-24T13:00:00+05:00",
+        "authorPersonId": "P-08",
+        "excerpt": "Checkout wireframes, in internal review. Cart, delivery options, payment and confirmation screens for desktop and mobile. Guest checkout flow still under discussion."
+      }
+    ],
+    "shares": [
+      {
+        "toPersonId": "P-07",
+        "at": "2026-11-24T13:10:00+05:00"
+      }
+    ],
+    "ticket": null
+  },
+  {
+    "id": "A-07",
+    "projectId": "PR-ATLAS",
+    "kind": "document",
+    "title": "Deployment checklist (client format)",
+    "versions": [
+      {
+        "version": "1.0",
+        "status": "final",
+        "createdAt": "2026-11-25T09:40:00+05:00",
+        "authorPersonId": "P-03",
+        "excerpt": "Deployment checklist in the client's one-page format: pre-deployment checks, deployment steps, rollback steps and named approvers from both teams."
+      }
+    ],
+    "shares": [
+      {
+        "toPersonId": "P-10",
+        "at": "2026-11-25T09:45:00+05:00"
+      }
+    ],
+    "ticket": null
+  },
+  {
+    "id": "A-08",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "HAR-22 UAT environment",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-22",
+      "stateHistory": [
+        {
+          "state": "to_do",
+          "at": "2026-11-16T15:00:00+05:00"
+        }
+      ],
+      "assigneePersonId": null
+    }
+  }
+]

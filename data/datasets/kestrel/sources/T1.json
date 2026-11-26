@@ -1,0 +1,114 @@
+{
+  "source": {
+    "id": "T1",
+    "projectId": "PR-ATLAS",
+    "title": "Weekly Client Delivery Review",
+    "sourceType": "meeting_transcript",
+    "startedAt": "2026-11-24T15:00:00+05:00",
+    "timezone": "Asia/Karachi",
+    "participants": [
+      {
+        "label": "Maya",
+        "personId": "P-02"
+      },
+      {
+        "label": "Omar",
+        "personId": "P-03"
+      },
+      {
+        "label": "Sara",
+        "personId": "P-04"
+      },
+      {
+        "label": "Daniel",
+        "personId": "P-10"
+      }
+    ],
+    "isFollowUpOf": null,
+    "checksum": "eba0a279ae7800924bdf028ae52d7d6bb0d62af2428d22585df2602356632ecc",
+    "visibility": "project",
+    "contextOnly": false
+  },
+  "segments": [
+    {
+      "id": "T1-001",
+      "sourceId": "T1",
+      "ordinal": 1,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "We need to close the remaining API integration gaps before the client review.",
+      "startOffset": 6,
+      "endOffset": 83
+    },
+    {
+      "id": "T1-002",
+      "sourceId": "T1",
+      "ordinal": 2,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "I'll send the revised API integration plan to Daniel by Thursday afternoon.",
+      "startOffset": 91,
+      "endOffset": 166
+    },
+    {
+      "id": "T1-003",
+      "sourceId": "T1",
+      "ordinal": 3,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "I can complete the regression test report by Friday, assuming the staging environment is stable by Wednesday.",
+      "startOffset": 174,
+      "endOffset": 283
+    },
+    {
+      "id": "T1-004",
+      "sourceId": "T1",
+      "ordinal": 4,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "We should look at the performance improvements next month. No date commitment yet.",
+      "startOffset": 291,
+      "endOffset": 373
+    },
+    {
+      "id": "T1-005",
+      "sourceId": "T1",
+      "ordinal": 5,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Can your team also share the updated deployment checklist?",
+      "startOffset": 383,
+      "endOffset": 441
+    },
+    {
+      "id": "T1-006",
+      "sourceId": "T1",
+      "ordinal": 6,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Yes, I'll take that. I'll share it tomorrow morning.",
+      "startOffset": 449,
+      "endOffset": 501
+    },
+    {
+      "id": "T1-007",
+      "sourceId": "T1",
+      "ordinal": 7,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "The staging environment issue is still blocking the final regression run. Sara, please flag it if it isn't resolved by Wednesday.",
+      "startOffset": 509,
+      "endOffset": 638
+    },
+    {
+      "id": "T1-008",
+      "sourceId": "T1",
+      "ordinal": 8,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "Understood. I'll update the project channel once I have a result.",
+      "startOffset": 646,
+      "endOffset": 711
+    }
+  ]
+}

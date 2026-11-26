@@ -1,0 +1,114 @@
+{
+  "source": {
+    "id": "S-01",
+    "projectId": "PR-HARBOR",
+    "title": "Harbor Planning",
+    "sourceType": "meeting_transcript",
+    "startedAt": "2026-11-16T14:00:00+05:00",
+    "timezone": "Asia/Karachi",
+    "participants": [
+      {
+        "label": "Bilal",
+        "personId": "P-07"
+      },
+      {
+        "label": "Zoya",
+        "personId": "P-08"
+      },
+      {
+        "label": "Ali H.",
+        "personId": "P-09"
+      },
+      {
+        "label": "Elena",
+        "personId": "P-11"
+      }
+    ],
+    "isFollowUpOf": null,
+    "checksum": "db8770ec691b39ca9ade6976ecd2a19d9954dc5b75dbbe7ceed10fac1e5e6772",
+    "visibility": "project",
+    "contextOnly": true
+  },
+  "segments": [
+    {
+      "id": "S-01-001",
+      "sourceId": "S-01",
+      "ordinal": 1,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Let's go through the plan for the next two weeks.",
+      "startOffset": 7,
+      "endOffset": 56
+    },
+    {
+      "id": "S-01-002",
+      "sourceId": "S-01",
+      "ordinal": 2,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "The board wants to see the new timeline soon.",
+      "startOffset": 65,
+      "endOffset": 110
+    },
+    {
+      "id": "S-01-003",
+      "sourceId": "S-01",
+      "ordinal": 3,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "I'll send you the revised timeline by Friday the 20th.",
+      "startOffset": 119,
+      "endOffset": 173
+    },
+    {
+      "id": "S-01-004",
+      "sourceId": "S-01",
+      "ordinal": 4,
+      "speakerLabel": "Zoya",
+      "speakerPersonId": "P-08",
+      "text": "I'll share the checkout wireframes by the 26th.",
+      "startOffset": 181,
+      "endOffset": 228
+    },
+    {
+      "id": "S-01-005",
+      "sourceId": "S-01",
+      "ordinal": 5,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Someone from our side needs to set up the UAT environment by the 27th.",
+      "startOffset": 237,
+      "endOffset": 307
+    },
+    {
+      "id": "S-01-006",
+      "sourceId": "S-01",
+      "ordinal": 6,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "We'll send the brand asset pack by the 30th.",
+      "startOffset": 316,
+      "endOffset": 360
+    },
+    {
+      "id": "S-01-007",
+      "sourceId": "S-01",
+      "ordinal": 7,
+      "speakerLabel": "Ali H.",
+      "speakerPersonId": "P-09",
+      "text": "I'll share the data dictionary with the team.",
+      "startOffset": 370,
+      "endOffset": 415
+    },
+    {
+      "id": "S-01-008",
+      "sourceId": "S-01",
+      "ordinal": 8,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Sounds good.",
+      "startOffset": 424,
+      "endOffset": 436
+    }
+  ]
+}

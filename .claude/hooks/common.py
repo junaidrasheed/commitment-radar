@@ -1,0 +1,88 @@
+"""Shared helpers for Commitment Radar's Claude Code hooks.
+
+Every hook reads the hook payload (JSON) from stdin and answers with JSON on stdout.
+Rules come from AGENTS.md §0a/§3/§12, PLAN.md P4-4 and specs/16–18. Keep these scripts
+small and dependency-free (standard library only).
+"""
+import json
+import os
+import re
+import shlex
+import subprocess
+import sys
+from pathlib import Path
+
+PROJECT = Path(os.environ.get("CLAUDE_PROJECT_DIR") or Path(__file__).resolve().parents[2]).resolve()
+HOOKS = PROJECT / ".claude" / "hooks"
+AUTH_MARKER = PROJECT / ".claude" / "implementation-authorized"
+FREEZE_MARKER = PROJECT / ".claude" / "freeze"
+
+
+def read_payload():
+    try:
+        return json.load(sys.stdin)
+    except Exception:
+        return {}
+
+
+def emit(obj):
+    print(json.dumps(obj))
+    sys.exit(0)
+
+
+def pre_decision(decision, reason):
+    """PreToolUse answer: decision is 'allow', 'deny' or 'ask'."""
+    emit({
+        "hookSpecificOutput": {
+            "hookEventName": "PreToolUse",
+            "permissionDecision": decision,
+            "permissionDecisionReason": reason,
+        }
+    })
+
+
+def rel_path(file_path):
+    """Path relative to the project root, or None if outside the project."""
+    if not file_path:
+        return None
+    p = Path(file_path)
+    if not p.is_absolute():
+        p = PROJECT / p
+    try:
+        return p.resolve().relative_to(PROJECT).as_posix()
+    except ValueError:
+        return None
+
+
+def npm_scripts():
+    pkg = PROJECT / "package.json"
+    if not pkg.exists():
+        return {}
+    try:
+        return json.loads(pkg.read_text()).get("scripts", {}) or {}
+    except Exception:
+        return {}
+
+
+def run(cmd, timeout=600):
+    """Run a fixed command (never built from hook input) in the project; return (exit_code, output tail)."""
+    try:
+        r = subprocess.run(shlex.split(cmd), cwd=PROJECT, capture_output=True, text=True, timeout=timeout)
+        out = (r.stdout or "") + (r.stderr or "")
+        return r.returncode, out[-3000:]
+    except subprocess.TimeoutExpired:
+        return 124, f"Timed out after {timeout}s: {cmd}"
+    except FileNotFoundError as e:
+        return 127, str(e)
+
+
+def is_git_repo():
+    code, _ = run("git rev-parse --is-inside-work-tree", timeout=10)
+    return code == 0
+
+
+SECRET_KEY_RE = re.compile(r"sk-[A-Za-z0-9_\-]{10,}")
+PUBLIC_VAR_RE = re.compile(r"NEXT_PUBLIC_(?!COMMIT_SHA\b)[A-Z0-9_]+")
+APIKEY_LITERAL_RE = re.compile(r"apiKey\s*:\s*['\"`]")
+SECRET_ENV_NAMES = ("LITELLM_API_KEY", "ACCESS_CODE", "ACCESS_COOKIE_SECRET", "LITELLM_BASE_URL")
+SECRET_FILE_RE = re.compile(r"(^|/)\.env(\.(local|production|development|test)(\.local)?)?$")

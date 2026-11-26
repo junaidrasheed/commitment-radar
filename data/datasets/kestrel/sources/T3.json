@@ -1,0 +1,108 @@
+{
+  "source": {
+    "id": "T3",
+    "projectId": "PR-HARBOR",
+    "title": "Internal Steering",
+    "sourceType": "meeting_transcript",
+    "startedAt": "2026-11-20T16:00:00+05:00",
+    "timezone": "Asia/Karachi",
+    "participants": [
+      {
+        "label": "Hina",
+        "personId": "P-01"
+      },
+      {
+        "label": "Bilal",
+        "personId": "P-07"
+      },
+      {
+        "label": "Ali H.",
+        "personId": "P-09"
+      },
+      {
+        "label": "Ali R.",
+        "personId": "P-05"
+      },
+      {
+        "label": "Faisal",
+        "personId": "P-06"
+      }
+    ],
+    "isFollowUpOf": null,
+    "checksum": "a7d7d589e420d55e6ea11890ebd6201a2a12d32e2b2fcf494f1c11af4e0ef940",
+    "visibility": "project",
+    "contextOnly": false
+  },
+  "segments": [
+    {
+      "id": "T3-001",
+      "sourceId": "T3",
+      "ordinal": 1,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Quick steering check on Harbor before the weekend.",
+      "startOffset": 6,
+      "endOffset": 56
+    },
+    {
+      "id": "T3-002",
+      "sourceId": "T3",
+      "ordinal": 2,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Ali will update the effort estimate by next Friday.",
+      "startOffset": 64,
+      "endOffset": 115
+    },
+    {
+      "id": "T3-003",
+      "sourceId": "T3",
+      "ordinal": 3,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "The go/no-go call is on the agenda for the meeting on the 2nd.",
+      "startOffset": 124,
+      "endOffset": 186
+    },
+    {
+      "id": "T3-004",
+      "sourceId": "T3",
+      "ordinal": 4,
+      "speakerLabel": "Faisal",
+      "speakerPersonId": "P-06",
+      "text": "I'll set up the UAT environment by the 27th.",
+      "startOffset": 196,
+      "endOffset": 240
+    },
+    {
+      "id": "T3-005",
+      "sourceId": "T3",
+      "ordinal": 5,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Bilal, please send Elena the signed change request by the 20th.",
+      "startOffset": 248,
+      "endOffset": 311
+    },
+    {
+      "id": "T3-006",
+      "sourceId": "T3",
+      "ordinal": 6,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Will do.",
+      "startOffset": 320,
+      "endOffset": 328
+    },
+    {
+      "id": "T3-007",
+      "sourceId": "T3",
+      "ordinal": 7,
+      "speakerLabel": "Ali H.",
+      "speakerPersonId": "P-09",
+      "text": "Hopefully we can automate the data refresh at some point.",
+      "startOffset": 338,
+      "endOffset": 395
+    }
+  ]
+}

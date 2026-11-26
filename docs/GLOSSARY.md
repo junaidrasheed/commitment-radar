@@ -1,0 +1,35 @@
+# Glossary
+
+- **Commitment:** a confirmed promise or accepted obligation with an action, an accountable owner (or "unresolved"), ideally a deadline, and completion criteria.
+- **Candidate:** a possible commitment found by agents, awaiting the manager's review. Not a business obligation until confirmed.
+- **Observation:** a statement classified as intention, discussion, declined or unclear, or an offer nobody accepted; shown on the source, never in the review queue.
+- **Speech act:** the kind of statement (promise, accepted request, assigned request, offer, intention, discussion, declined, unclear).
+- **Condition:** a stated precondition ("assuming staging is stable by Wednesday"). **Trigger:** an event that starts the obligation ("once I have a result").
+- **Acceptance:** whether an assigned request or offer was accepted (explicit, implied, not evidenced; not applicable for the speaker's own promise).
+- **Owed by:** whether the firm or the client owes the commitment.
+- **Counterparty:** the person the commitment is owed to.
+- **Evidence:** a verified source span (quote, segment, offsets) or an artifact reference supporting a field or verdict.
+- **Source:** a meeting transcript (bundled, fictional) from which candidates are derived.
+- **Owner:** the person or team accountable for fulfilment.
+- **Deadline:** phrase plus normalised date/time, precision and timezone, or unresolved.
+- **Completion criteria:** observable deliverables that show the commitment is done.
+- **Done (reported):** someone says it's done; not yet verified. After 1 day without verification it is flagged "Done without proof".
+- **Degraded step:** an agent step that failed and was replaced by a safe fallback so the run could continue (e.g. candidates marked "not challenged").
+- **Verified:** a verification record shows the criteria are met (artifact check, or labelled manager attestation).
+- **Disputed:** verification evidence conflicts with the done report.
+- **Verification verdict:** verified, not verified, conflicting or needs human review.
+- **Artifact store:** the fictional document and ticket system the Verification agent checks.
+- **Risk:** deterministic flags with reasons (overdue, due soon, no owner, blocked, done without proof, condition at risk, rescheduled).
+- **Demo clock / demo date:** the labelled "as of" time all date logic uses; visitors can advance it.
+- **Overlay:** the visitor's browser-local changes on top of the bundled seed data.
+- **Supervisor:** the planning agent that produces a bounded extraction plan executed by code.
+- **Specialist agent:** a bounded agent responsible for one semantic or investigative task.
+- **Challenger:** the specialist that tries to refute each candidate (uphold, flag, reject).
+- **Engine:** deterministic code (quote verifier, date normaliser, lifecycle, risk, metrics, validator).
+- **Recorded run:** a labelled replay of a real run of the deployed code.
+- **Live run:** agents running now against the model; requires the access code.
+- **Answer key:** the hidden expected results for the five labelled transcripts, used only by evaluation.
+- **Trap:** a statement that must not become a commitment (or an owner/date that must not be invented).
+- **Draft:** a clarification, reminder or escalation text; never sent.
+- **Human-in-the-loop:** the manager's required confirmation or acceptance before state changes.
+- **Audit event:** an append-only record of a material action or state change.

@@ -1,0 +1,124 @@
+{
+  "source": {
+    "id": "T2",
+    "projectId": "PR-HARBOR",
+    "title": "Client Workshop",
+    "sourceType": "meeting_transcript",
+    "startedAt": "2026-11-23T11:00:00+05:00",
+    "timezone": "Asia/Karachi",
+    "participants": [
+      {
+        "label": "Bilal",
+        "personId": "P-07"
+      },
+      {
+        "label": "Zoya",
+        "personId": "P-08"
+      },
+      {
+        "label": "Ali H.",
+        "personId": "P-09"
+      },
+      {
+        "label": "Elena",
+        "personId": "P-11"
+      }
+    ],
+    "isFollowUpOf": null,
+    "checksum": "e5182890486f11142dec9b43f731f7829eae691a7ac1c5d6034d24960200e52b",
+    "visibility": "project",
+    "contextOnly": false
+  },
+  "segments": [
+    {
+      "id": "T2-001",
+      "sourceId": "T2",
+      "ordinal": 1,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Thanks, Elena. Let's agree next steps for the catalogue migration.",
+      "startOffset": 7,
+      "endOffset": 73
+    },
+    {
+      "id": "T2-002",
+      "sourceId": "T2",
+      "ordinal": 2,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "We'll send you the product catalogue export by Monday.",
+      "startOffset": 82,
+      "endOffset": 136
+    },
+    {
+      "id": "T2-003",
+      "sourceId": "T2",
+      "ordinal": 3,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "We can't commit to the November launch date; realistically it's mid-December.",
+      "startOffset": 145,
+      "endOffset": 222
+    },
+    {
+      "id": "T2-004",
+      "sourceId": "T2",
+      "ordinal": 4,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "QA will handle the smoke tests before each release.",
+      "startOffset": 231,
+      "endOffset": 282
+    },
+    {
+      "id": "T2-005",
+      "sourceId": "T2",
+      "ordinal": 5,
+      "speakerLabel": "Zoya",
+      "speakerPersonId": "P-08",
+      "text": "I can share the mobile navigation prototype by Thursday if that helps.",
+      "startOffset": 290,
+      "endOffset": 360
+    },
+    {
+      "id": "T2-006",
+      "sourceId": "T2",
+      "ordinal": 6,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Yes please.",
+      "startOffset": 369,
+      "endOffset": 380
+    },
+    {
+      "id": "T2-007",
+      "sourceId": "T2",
+      "ordinal": 7,
+      "speakerLabel": "Ali H.",
+      "speakerPersonId": "P-09",
+      "text": "I'll draft the analytics event spec.",
+      "startOffset": 390,
+      "endOffset": 426
+    },
+    {
+      "id": "T2-008",
+      "sourceId": "T2",
+      "ordinal": 8,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "It would be great to get a weekly status email.",
+      "startOffset": 435,
+      "endOffset": 482
+    },
+    {
+      "id": "T2-009",
+      "sourceId": "T2",
+      "ordinal": 9,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Let's discuss cadence next week.",
+      "startOffset": 491,
+      "endOffset": 523
+    }
+  ]
+}

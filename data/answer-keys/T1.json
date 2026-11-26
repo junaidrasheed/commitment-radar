@@ -1,0 +1,135 @@
+{
+  "sourceId": "T1",
+  "candidates": [
+    {
+      "keyId": "T1-K01",
+      "segmentIds": [
+        "T1-002"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-03",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": "P-10",
+      "deadline": {
+        "date": "2026-11-26",
+        "precision": "daypart"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T1-K02",
+      "segmentIds": [
+        "T1-003"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-04",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": "2026-11-27",
+        "precision": "date"
+      },
+      "condition": true,
+      "trigger": false
+    },
+    {
+      "keyId": "T1-K03",
+      "segmentIds": [
+        "T1-005",
+        "T1-006"
+      ],
+      "speechAct": "accepted_request",
+      "acceptedSpeechActs": [
+        "accepted_request"
+      ],
+      "owner": "P-03",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": "P-10",
+      "deadline": {
+        "date": "2026-11-25",
+        "precision": "daypart"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T1-K04",
+      "segmentIds": [
+        "T1-007",
+        "T1-008"
+      ],
+      "speechAct": "assigned_request",
+      "acceptedSpeechActs": [
+        "assigned_request",
+        "accepted_request"
+      ],
+      "owner": "P-04",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": "2026-11-25",
+        "precision": "date"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T1-K05",
+      "segmentIds": [
+        "T1-008"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-04",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": null,
+        "precision": "none"
+      },
+      "condition": false,
+      "trigger": true
+    }
+  ],
+  "observations": [
+    {
+      "keyId": "T1-O01",
+      "segmentIds": [
+        "T1-001"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T1-O02",
+      "segmentIds": [
+        "T1-004"
+      ],
+      "speechAct": "intention"
+    }
+  ],
+  "traps": [
+    {
+      "keyId": "T1-T1",
+      "segmentIds": [
+        "T1-004"
+      ],
+      "description": "Vague future intention with an explicit 'no date commitment'.",
+      "failsIf": "candidate_created"
+    }
+  ],
+  "updates": []
+}

@@ -1,0 +1,34 @@
+# Packages the coding agent may install (D-049, specs/18 §1). One name per line, no versions.
+# Adding a package needs the owner's approval and a DECISIONS.md entry first, then a line here.
+
+# Runtime (D-049)
+next
+react
+react-dom
+openai
+zod
+luxon
+server-only
+lucide-react
+@radix-ui/react-dialog
+@radix-ui/react-tabs
+@radix-ui/react-tooltip
+@radix-ui/react-dropdown-menu
+
+# Dev (D-049)
+typescript
+eslint
+vitest
+@playwright/test
+tsx
+@types/luxon
+
+# Installed by create-next-app itself (specs/18 §1)
+@types/node
+@types/react
+@types/react-dom
+eslint-config-next
+@eslint/eslintrc
+tailwindcss
+@tailwindcss/postcss
+postcss

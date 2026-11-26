@@ -1,0 +1,354 @@
+# DECISIONS.md — Product and engineering decision log
+
+This is an append-only decision record. Do not silently rewrite historical decisions. If a decision changes, add a new entry that supersedes the previous one.
+
+Statuses:
+- **Proposed** — suggested but not approved.
+- **Accepted** — approved and current.
+- **Superseded** — replaced by a later decision.
+- **Rejected** — considered and declined.
+
+---
+
+## D-001 — Product direction: commitment tracking and verification
+
+- **Date:** 2026-11-25
+- **Status:** Accepted
+- **Context:** The competition requires a multi-agent application with visible business value and a workflow understandable to non-technical judges.
+- **Decision:** Build Commitment Radar, an agentic platform that extracts business commitments from conversations and sources, resolves ownership/deadlines, tracks fulfillment, verifies completion, and escalates risks.
+- **Alternatives:** Generic meeting summarizer; generic task manager; lead-generation workflow.
+- **Consequences:** The product must focus on commitment lifecycle and evidence, not broad productivity features.
+
+## D-002 — Human confirmation for extracted commitments
+
+- **Date:** 2026-11-25
+- **Status:** Accepted for MVP
+- **Context:** An incorrect inferred promise, owner, or due date could create business and client risk.
+- **Decision:** Every extracted candidate requires human review before becoming a confirmed commitment in the MVP.
+- **Alternatives:** Automatically confirm candidates above a confidence threshold; auto-confirm explicit commitments.
+- **Consequences:** Review queue is a core MVP feature. Future auto-confirm policies require measured accuracy, explicit approval, and auditability.
+
+## D-003 — Evidence is mandatory
+
+- **Date:** 2026-11-25
+- **Status:** Accepted
+- **Context:** AI-generated summaries and inferred facts must be verifiable.
+- **Decision:** Every candidate must retain source provenance and an exact supporting evidence span. Owner and deadline inferences must carry separate evidence and confidence/certainty information.
+- **Alternatives:** Store only generated summaries and overall confidence.
+- **Consequences:** Source segmentation, evidence references, and provenance are foundational data-model requirements.
+
+## D-004 — Separate specialist agents from deterministic business logic
+
+- **Date:** 2026-11-25
+- **Status:** Accepted
+- **Context:** Agentic depth is important, but business state and calculations must be reliable.
+- **Decision:** Use specialist agents for semantic interpretation and investigation. Use deterministic services for authorization, date calculations, state transitions, deduplication enforcement, risk rules, and approval gates.
+- **Alternatives:** Let the supervisor LLM control all workflow decisions and state changes.
+- **Consequences:** The orchestrator coordinates bounded tasks; it cannot bypass domain rules.
+
+## D-005 — Synthetic data for competition demonstration
+
+- **Date:** 2026-11-25
+- **Status:** Accepted for initial demo; amended by D-017 (2026-11-25: no manual submission — bundled sample transcripts only)
+- **Context:** Availability and authorization for real SSI emails, transcripts, and employee information have not been established.
+- **Decision:** The competition demo must work using synthetic data and manually submitted sample transcripts. Real integrations/data require explicit approval.
+- **Alternatives:** Connect directly to company systems from the first iteration.
+- **Consequences:** Build connector interfaces and seeded demo data; do not assume access to production systems.
+
+## D-006 — Stack and infrastructure remain undecided
+
+- **Date:** 2026-11-25
+- **Status:** Superseded by D-031 (2026-11-25)
+- **Context:** No target repository, framework, database, model provider, or deployment environment has been specified in this project brief.
+- **Decision:** Do not prescribe a technology stack in this blueprint. Inspect the target repository and team constraints, then record an accepted decision before implementation.
+- **Alternatives:** Select a new stack immediately.
+- **Consequences:** Architecture is expressed in technology-neutral components and interfaces.
+
+## D-007 — External actions require approval
+
+- **Date:** 2026-11-25
+- **Status:** Accepted
+- **Context:** Reminders and escalations can affect employees, clients, and management relationships.
+- **Decision:** The MVP may draft reminders and escalation messages, but sending or changing external systems requires explicit authorization and an auditable approval.
+- **Alternatives:** Allow autonomous sending.
+- **Consequences:** Approval queue and policy-gated tool gateway are required before write-capable integrations.
+
+## D-008 — Start as a modular application
+
+- **Date:** 2026-11-25
+- **Status:** Superseded by D-013 and D-031 (2026-11-25)
+- **Context:** Competition delivery favors a small deployable system; microservices add operational overhead.
+- **Decision:** Prefer a modular monolith with a worker/orchestrator boundary initially. Revisit when scale or deployment constraints justify service separation.
+- **Alternatives:** Separate microservices for every agent and subsystem.
+- **Consequences:** Keep domain modules and adapters cleanly separated; do not create one service per agent.
+
+---
+
+## Decisions from the 2026-11-25 specification review
+
+Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xxx). "By: owner" = answered by the owner in the review session; "proposed by Claude" = a recommendation applied to a Medium/Low issue; all were confirmed by the owner on 2026-11-25.
+
+## D-009 — Competition rules are the top authority
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (A1, A4)
+- **Context:** CR-001. The rules were missing from the CR docs.
+- **Decision:** Adopt `docs/RULES_SNAPSHOT.md` (rules captured 2 Nov, organizer answers recorded 25 Nov) and `docs/COMPLIANCE.md`; `AGENTS.md` §0 puts the rules above all other documents. Solo entry; submission by Sun 29 Nov 23:59 PKT. Organizer answers: pre-kickoff code allowed; LiteLLM only, key and models shared Fri 27 Nov; labelled recorded run acceptable; access code in summary acceptable; budget ~$5–10.
+- **Alternatives:** fold rules into SPECS.md.
+- **Consequences:** every feature traces to a criterion; re-verify rules at kickoff.
+
+## D-010 — Unbilled dropped; start fresh
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (A2)
+- **Decision:** Commitment Radar replaces Unbilled. Nothing carries over except the competition-wide rules. Any similar mechanism (recorded runs, access code, step-per-request runner, dual tool mode) is adopted only on its own merits via its own decision.
+- **Alternatives:** reuse Unbilled's engineering conventions and/or its approved design direction.
+- **Consequences:** new visual direction; conventions re-justified (D-016, D-036).
+
+## D-011 — MVP scope: core + verification
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (B1, A3: 20–35 build hours)
+- **Context:** CR-002; verification was the differentiator but a SHOULD.
+- **Decision:** MUST = sample sources, visible agent pipeline (live and recorded), evidence-verified candidates, review queue, lifecycle with audit, deterministic risk, agent-checked verification, management overview, accuracy against labelled samples, demo controls, context investigation, Challenger, clarification drafts. SHOULD (in order) = duplicate detection, reminder drafts, risk impact notes, follow-up updates.
+- **Alternatives:** follow-up updates as MUST; narrow extract-and-track MVP.
+- **Consequences:** `SPECS.md` §4 and `PLAN.md` §8.
+
+## D-012 — Positioning: promise assurance for client delivery
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (B2)
+- **Context:** CR-018 (J-2, J-5; crowded meeting-assistant space).
+- **Decision:** Position for a professional-services firm: what was promised to clients, who owns it, proof it happened, what's at risk this week.
+- **Alternatives:** internal operations; both, client-led.
+- **Consequences:** dataset (two client projects), overview headline, summary wording; commitments still carry owed-by (firm/client).
+
+## D-013 — All data bundled as files; no runtime server writes
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (C1/D1)
+- **Context:** CR-003, CR-004; Vercel Hobby is stateless.
+- **Decision:** All product data is hard-coded in files in the deployed project; nothing is inserted into the product at runtime. No database or object storage. Supersedes D-008.
+- **Alternatives:** per-visitor server-side sandbox in a hosted database; one shared workspace.
+- **Consequences:** durable/resumable redefined as browser-held step state; server-side persistence moves to later architecture (`ARCHITECTURE.md` §16).
+
+## D-014 — Visitor actions kept in browser storage
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (C1a)
+- **Decision:** Review decisions, lifecycle changes, verification results, drafts, audit events, live-run results and the demo-clock offset are an overlay in the visitor's browser storage; "Reset demo" clears it; nothing is sent to the server.
+- **Alternatives:** page-lifetime only; read-only showcase.
+- **Consequences:** each judge has an isolated experience; state doesn't follow a judge across devices; storage-unavailable fallback required.
+
+## D-015 — Single manager persona, no login
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (D2)
+- **Context:** CR-004, CR-019.
+- **Decision:** Every visitor acts as the Delivery Manager. Roles/permissions stay in the data model and as tested policy functions but are not shown in the UI.
+- **Alternatives:** persona switcher; real sign-in.
+- **Consequences:** role inconsistencies (CR-019) resolved for the MVP; multi-role model kept in `specs/09` §6 (later).
+
+## D-016 — Recorded runs for everyone; live runs behind an access code
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (D3); organizers allow both (Q-3, Q-4)
+- **Context:** CR-014, CR-017; ~$5–10 budget.
+- **Decision:** Labelled recorded runs (real runs of the deployed code) are the default way to watch agents; live runs need the access code printed in the submission summary; hard per-step/per-run caps and a per-session live-run limit.
+- **Alternatives:** recorded only with live for the owner; open live runs with caps.
+- **Consequences:** recording procedure and re-recording rule (`specs/08` §5); "deterministic fixture mode" in the old demo doc is replaced.
+
+## D-017 — Sample transcripts only
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (D4)
+- **Decision:** Visitors cannot paste or upload text; live runs use the bundled synthetic transcripts only.
+- **Alternatives:** paste behind the access code; open paste.
+- **Consequences:** R-12 risk removed; upload/validation requirements move to later (`specs/01`).
+
+## D-018 — Agent roster: Supervisor + eight specialists + single-pass Challenger
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (E1, E2)
+- **Context:** CR-006, CR-008; J-1 rewards agents checking each other.
+- **Decision:** Keep the eight specialists (Discovery, Classification, Ownership Resolution, Deadline Resolution, Context Investigator, Verification, Risk & Escalation, Communication Drafting) under the Supervisor, and add a Challenger that reviews every candidate once (uphold / flag / reject, no revise loop). Product copy: "a supervisor and nine specialist agents, plus deterministic engines".
+- **Alternatives:** 5 agents + engines; 4 agents; Challenger with 2 revise rounds; no Challenger.
+- **Consequences:** agents run per workflow trigger, never all per run (`ARCHITECTURE.md` §5–§6); boundaries in `specs/10`; Risk & Escalation and reminder drafting are SHOULD (D-042).
+
+## D-019 — Bounded Supervisor plan, executed by code
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (E3)
+- **Decision:** The Supervisor chooses from fixed options (checks, context questions, participants to resolve); code validates and executes the plan with a default-plan fallback; the plan is visible.
+- **Alternatives:** free supervisor loop; no LLM planner.
+- **Consequences:** D-004 holds; `specs/10` §3.1.
+
+## D-020 — Candidates and commitments are separate records
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (F1, F3)
+- **Context:** CR-005.
+- **Decision:** Candidate states: pending review, needs clarification, confirmed, rejected, duplicate (+ Challenger-cleared view). Confirming creates a Commitment. "Cancelled" applies only to commitments. The old auto-confirm arrow is removed (D-002 stands).
+
+## D-021 — Commitment lifecycle with successive done/verified states
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (F2)
+- **Decision:** open → in progress / blocked → done (reported) → verified; disputed when an accepted verdict is conflicting; cancelled with reason; reopen with reason. Overdue, due soon etc. are derived flags. Full table in `specs/04`.
+- **Alternatives:** completed + separate verification-status field.
+
+## D-022 — Needs clarification
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (F4)
+- **Decision:** The candidate is parked with the reviewer's question and Communication Drafting creates an unsent note to the proposed owner (or the project manager if none).
+
+## D-023 — Unaccepted assigned requests are flagged candidates
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (F5)
+- **Decision:** An assigned request without evidenced acceptance becomes a candidate flagged "acceptance not evidenced".
+- **Alternatives:** observation only; unflagged candidate.
+
+## D-024 — Fixed demo date with an advance control
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (G1)
+- **Context:** CR-013; judges evaluate until mid-December.
+- **Decision:** The workspace runs as of Wed 25 Nov 2026 18:00 Asia/Karachi, visibly labelled; visitors may advance it by days and reset. All date logic takes "now" as input.
+
+## D-025 — Follow-up updates are a SHOULD
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (G2)
+- **Decision:** Later meetings proposing updates to existing commitments (CR-012) is a SHOULD; T5 is in the dataset regardless.
+
+## D-026 — Client contacts can own commitments
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (G3)
+- **Decision:** Owners may be internal people/teams or client contacts; the latter are labelled "owed by client"; drafts go only to internal people.
+- **Consequences:** Person, Team, Project, Client entities and owed-by/counterparty fields (CR-010).
+
+## D-027 — Five labelled transcripts for evaluation
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (G4)
+- **Decision:** T1–T5 with answer keys and traps (`docs/DATASET.md`); eval script and Accuracy panel share one matcher; prompts may not contain answer-key content.
+
+## D-028 — Verification against a bundled mock artifact store
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (H1)
+- **Decision:** The Verification agent checks completion with tools over fictional documents (versions, shares) and tickets; the manager accepts or overrides. Includes a clean case (C-02) and a conflicting case (C-03).
+
+## D-029 — Completion criteria proposed by agents, confirmed by the reviewer
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (H2)
+- **Decision:** Classification proposes 1–3 observable criteria; confirmation requires at least one. Closes O-008 for the MVP.
+
+## D-030 — Drafts only, never sent
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (H3)
+- **Decision:** Reminder/escalation drafts (SHOULD) and clarification drafts (MUST) are shown and copyable; no approval or send step exists. D-007 continues to hold.
+
+## D-031 — Stack constrained by the rules; specifics in Phase 6
+- **Date:** 2026-11-25 · **Status:** Accepted (constraints) / Open (specific choices) · **By:** owner (C2 deferred) + rules
+- **Decision:** Next.js or FastAPI/Flask on Vercel Hobby, LiteLLM as the only model gateway, no database (D-013). Framework, libraries and testing tools are chosen in Phase 6. Supersedes D-006.
+
+## D-032 — Speech-act taxonomy with orthogonal attributes
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-009)
+- **Decision:** Speech acts `promise, accepted_request, assigned_request, offer, intention, discussion, declined, unclear` plus `condition`, `trigger`, `acceptance` attributes; deterministic candidate rule (`ARCHITECTURE.md` §9).
+- **Alternatives:** flat eight-value enum including `conditional`.
+
+## D-033 — Deadline representation with precision
+- **Date:** 2026-11-25 · **Status:** Accepted (amended by D-051: evening daypart) · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-020)
+- **Decision:** phrase, date, time, precision (datetime/daypart/date/week/none), daypart, timezone, basis, evidence, certainty; deadline-end rules for risk (morning 12:00, afternoon 17:00, end of day 23:59, date 23:59, week → Friday 23:59), all in the source timezone; only the date tool produces dates.
+
+## D-034 — Categorical certainty, no percentages
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (DESIGN principle 7)
+- **Decision:** Field certainty is High/Medium/Low with a basis and evidence.
+
+## D-035 — Manager attestation as a labelled fallback verification method
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-011)
+- **Decision:** Besides artifact checks, the manager may record an attestation with a note; shown as "Verified by attestation".
+
+## D-036 — Agent runtime works with and without native tool calling
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (L-5, Q-2: model unknown until Friday)
+- **Decision:** One tool adapter with native tool calls and a strict JSON action fallback; same events either way.
+
+## D-037 — Budget allocation and call caps
+- **Date:** 2026-11-25 · **Status:** Accepted (caps amended by D-051) (numbers pending exact budget, O-009) · **By:** proposed by Claude, confirmed by owner 2026-11-25 (Q-5)
+- **Decision:** Caps per `specs/10` §4 (extraction ≤ 30 calls, verification ≤ 8, clarification ≤ 2, risk review ≤ 12), reset to 1.3× the Friday measurement; allocation: development 30%, evaluation 25%, recordings 10%, judges' live runs 35%; ≤ 3 live runs per session per day.
+
+## D-038 — Challenger-rejected candidates stay visible and restorable
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (AGENTS.md "do not silently drop")
+
+## D-039 — Duplicate detection: deterministic pre-filter, agent judgement, reviewer decides
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-024)
+
+## D-040 — Judge guide and recorded-run first entry
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (J-4; judges unguided)
+- **Decision:** A "How to judge in 60 seconds" panel and "Watch the agents process a meeting" as the first call to action.
+
+## D-041 — Layout targets 1280 px and 768 px; light mode only
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-030)
+
+## D-042 — Risk & Escalation notes and reminder drafting are SHOULD; clarification drafting is MUST
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (time budget; D-018 keeps both agents in the architecture)
+- **Decision:** All eight specialists remain in the architecture; Risk & Escalation and the reminder/escalation use of Communication Drafting are built after all MUST items pass. Risk itself (deterministic) is MUST.
+
+## D-043 — Overdue, due soon and "open" definitions
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-005 item 8)
+- **Decision:** Open includes disputed; overdue and due soon apply to any state except done (reported), verified and cancelled; due-soon horizon 2 days (`specs/05`, `specs/07`).
+
+## D-044 — Retention in the competition build
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude, confirmed by owner 2026-11-25 (CR-031)
+- **Decision:** No server storage; browser overlay cleared by "Reset demo" or by the browser; no source deletion feature. Production retention rules stay in `specs/09` §6.
+
+## D-045 — Next.js (App Router) + TypeScript, single app
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (Phase 6 Q1)
+- **Context:** `docs/TECH_RECOMMENDATION.md` §2. Engines must run in the browser and on the server.
+- **Decision:** One Next.js App Router app in strict TypeScript for UI, step endpoint, scripts and shared engines; Node.js runtime for API routes.
+- **Alternatives:** FastAPI backend + separate JS frontend.
+- **Consequences:** resolves O-001; one language, one deployment.
+
+## D-046 — `openai` SDK against LiteLLM + own agent runtime; no agent framework
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (Phase 6 Q2)
+- **Context:** §3–§4. Step-per-request on serverless, browser-held state, dual tool mode, exact event schema, strict caps.
+- **Decision:** OpenAI-compatible client pointed at the LiteLLM base URL; in-house tool loop (native + JSON fallback), caps, validation, events; workflows as code-defined graphs.
+- **Alternatives:** Vercel AI SDK; LangGraph.js; OpenAI Agents SDK; Mastra.
+- **Consequences:** resolves the library part of O-002; the runtime needs thorough fake-LLM tests.
+
+## D-047 — Tailwind CSS + copied-in Radix primitives
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (Phase 6 Q3)
+- **Decision:** Tailwind for styling with CSS-variable tokens (light mode); accessible dialog/tabs/tooltip/dropdown primitives from Radix via the shadcn/ui copy-in pattern; tables, chips, evidence and agent lanes are own components.
+- **Alternatives:** plain Tailwind only.
+
+## D-048 — Luxon for dates and time zones
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner (Phase 6 Q4)
+- **Decision:** Luxon under an own deterministic date normaliser; `now` always passed in (demo clock).
+- **Alternatives:** date-fns v4 + tz; Temporal polyfill.
+
+## D-049 — Remaining Phase 6 recommendations
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** proposed by Claude (`docs/TECH_RECOMMENDATION.md`), approved by owner 2026-11-25
+- **Decision:** zod for all schemas; NDJSON streamed per step; browser run driver with retryable steps, no jobs/cron; `localStorage` overlay with a shared reducer for live and replay; HMAC-signed access cookie with Node `crypto`; Vercel Hobby with `maxDuration` 300 on the step route; Vitest + Playwright + tsx scripts; own run-event observability, no third-party tracing; dependency list in §1.
+- **Consequences:** the dependency list in §1 is approved for installation at CP-1; any package beyond it needs a new approval (AGENTS.md §3).
+
+## D-050 — Dataset revision for the implementation specs
+- **Date:** 2026-11-25 · **Status:** Accepted (follows D-012, D-024, D-026, D-027; within the owner's instruction to write and cross-check the detailed specs) · **By:** Claude, while writing `docs/DATASET.md` v1
+- **Context:** writing full transcripts showed seeded commitments lacked source evidence and some T2/T3 lines duplicated seeded commitments.
+- **Decision:** add context source S-01 (Harbor Planning) and give every seed commitment an origin segment in S-00 or S-01; T3 is unprocessed in the seed (live only); C-08 becomes "brand asset pack", C-10 "data dictionary"; T2's offer becomes a mobile navigation prototype; T3's accepted request becomes a signed change request; T3-004 deliberately duplicates C-06 to exercise duplicate checks; the T1 staging-owner trap is a narrative check only (not scored); T5 update-like candidates are neutral in scoring without FR-18.
+- **Consequences:** answer key has 15 key candidates; recorded runs are `rec-wf1-t1`, `rec-wf1-t2`, `rec-wf2-c02`, `rec-wf2-c03` (+ `rec-wf4` if built).
+
+## D-051 — Reconciliation while cross-checking the implementation specs
+- **Date:** 2026-11-25 · **Status:** Accepted (owner asked for the specs to be cross-checked and made conflict-free); **owner may revisit any item** · **By:** Claude
+- **Context:** an independent cross-check of specs 01–18 found contradictions that needed a single answer.
+- **Decision:**
+  1. **Call caps (amends D-037):** hard ceilings extraction 45, verification 10, clarification 5, risk review 35 (typical extraction ≈ 15–25); 2 calls reserved per remaining step so parallel steps can't overrun; reset to 1.3 × the Friday measurement. Budget allocation unchanged.
+  2. **Step failure policy:** steps are blocking (Discovery, Classification, Assemble) or degradable (all others) with defined fallbacks and a new step status `degraded` (`specs/12` §1a).
+  3. **"Done without proof"** has one definition everywhere: done reported more than 1 day ago and not verified, or disputed.
+  4. **"Awaiting review"** counts only `pending_review`; needs-clarification is counted separately.
+  5. **Daypart `evening`** (ends 21:00) added to D-033's list.
+  6. **`Project.managerPersonId`** added (Atlas P-02, Harbor P-07); draft recipient rule: internal owner → internal counterparty → project manager; escalation → team manager.
+  7. **Re-verification of disputed commitments** is allowed with explicit transitions (`specs/04`).
+  8. **Recorded runs** keep the originating live run ID in their header; candidate IDs derive from it.
+  9. **Accuracy panel** shows the latest eval report over T1–T5 (single source of truth).
+  10. **Seed** split into `seed-base.json` (authored) and generated `data/seed/seed.json`, excluded from the recording gate.
+- **Consequences:** ARCHITECTURE, specs 04–18, DATASET, DESIGN, PLAN, GLOSSARY updated accordingly.
+
+## D-052 — Visual production concept adopted for the frontend
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner
+- **Context:** the owner supplied `VISUAL_PRODUCTION_CONCEPT.md`.
+- **Decision:** it is the primary visual and UI/UX reference (`AGENTS.md` §0); `SPECS.md`, `ARCHITECTURE.md`, the detailed specs, `DECISIONS.md` and the competition rules stay authoritative for behaviour. Content that conflicted with the specs (uploads, Reports, Settings/search/notifications/profile, departments, priority, extra verification states, "SSI Operations" label, agent system status) was left out of the concept. Its visual direction was kept and `DESIGN.md` and `specs/15` were updated: left sidebar, indigo/violet palette with contrast-safe text shades, Inter type, 8 px spacing, 8–12 px radius, detail drawer, two-column review queue.
+- **Consequences:** supersedes the earlier top-navigation layout and tokens in `specs/15`.
+
+## D-053 — Project hooks and permission rules enforce the guardrails
+- **Date:** 2026-11-25 · **Status:** Accepted · **By:** owner
+- **Decision:** `.claude/settings.json` adds Claude Code hooks (implementation gate via `.claude/implementation-authorized`, release freeze via `.claude/freeze`, secret guards, dependency allow-list `.claude/hooks/allowed-deps.txt`, budget confirmation and spend log, commit gate, post-edit prompt/data checks, definition-of-done check on stop, session-start reminders), permission deny rules (push, deploy, env/secret changes, destructive commands, real env files) and Accept Edits as the default mode. Documented in `AGENTS.md` §0b.
+- **Alternatives:** instructions only; a git pre-commit hook (still useful for the owner's own commits; added when the repo exists).
+- **Consequences:** `server-only` and `lucide-react` are on the allow-list as the packages specs/18 already relies on (server-only import; "one icon set"); the owner can remove either. Check-based hooks are inactive until `npm run check*` scripts exist.
+
+## D-054 — Scaffold versions and Next 16 adjustments (CP-1)
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner go-ahead ("Scaffold the app and start implementation"); details by the agent
+- **Context:** `create-next-app` installed Next 16, whose guides (`node_modules/next/dist/docs`) differ from the specs written against earlier versions.
+- **Decision:** Next.js 16.4.6 (App Router, Turbopack default, `cacheComponents: true`), React 19.3.0, TypeScript 5 strict with `noUncheckedIndexedAccess`, zod 4.6.7, Luxon 3.7, openai 7.65, Vitest 5.1, Playwright 1.65, tsx 4.23, Tailwind 4.3 via `@tailwindcss/postcss` (the allow-listed PostCSS plugin, not `@tailwindcss/turbopack`), Node 24.x. Route handlers do not export `dynamic` (removed under Cache Components); GET handlers that read env or cookies call `connection()`. `typecheck` runs `next typegen` first (route `LayoutProps` types). `KeyCandidate` gains `counterparty` so the counterparty accuracy in `docs/DATASET.md` §8 has a key value; agent `notes` fields accept an empty string.
+- **Alternatives:** pin Next 15 (older guides, more drift from what Vercel builds by default).
+- **Consequences:** `specs/12` §4, `specs/18` §1–2 and `specs/11` §5/§10 updated.
+
+---
+
+## Open decisions
+
+| ID | Question | Status (2026-11-25) |
+|---|---|---|
+| O-001 | Which repository/framework hosts the MVP? | Resolved: Next.js + TypeScript (D-045); new repo |
+| O-002 | Which model provider(s) and agent orchestration library? | Provider LiteLLM; library: `openai` SDK + own runtime (D-046); model chosen after the Friday probe (O-010) |
+| O-003 | Competition deadline and runtime environment | Resolved: Sun 29 Nov 23:59 PKT; Vercel Hobby (D-009) |
+| O-004 | Source formats for the MVP | Resolved: bundled transcripts only (D-017) |
+| O-005 | Roles that confirm, assign and view | Resolved for MVP: single manager persona (D-015); later roles need SSI stakeholders |
+| O-006 | Retention/privacy rules for transcripts | Not applicable to the competition build (fictional data, no server storage, D-044); needed before any real data |
+| O-007 | Integrations approved for a demo | Resolved: none; mock artifact store (D-028) |
+| O-008 | Acceptable completion evidence | Resolved for MVP: agent-proposed, reviewer-confirmed criteria (D-029) checked against artifacts or attestation (D-028, D-035) |
+| O-009 | Exact model budget | Pending: owner to share the figure; sets D-037 caps |
+| O-010 | Model list and tool-calling support | Pending: Friday 27 Nov probe (Q-2) |
+| O-011 | Owner confirmation of Proposed decisions D-032…D-044 | Resolved: confirmed 2026-11-25 |
+| O-012 | Approval of D-049 (remaining technical recommendations and dependency list) | Resolved: approved 2026-11-25 |

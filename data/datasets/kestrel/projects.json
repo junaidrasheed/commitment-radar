@@ -1,0 +1,22 @@
+[
+  {
+    "id": "PR-ATLAS",
+    "clientId": "CL-BRENNICK",
+    "name": "Project Atlas",
+    "teamId": "TM-ATLAS",
+    "managerPersonId": "P-02",
+    "clientContactIds": [
+      "P-10"
+    ]
+  },
+  {
+    "id": "PR-HARBOR",
+    "clientId": "CL-TALVANE",
+    "name": "Project Harbor",
+    "teamId": "TM-HARBOR",
+    "managerPersonId": "P-07",
+    "clientContactIds": [
+      "P-11"
+    ]
+  }
+]

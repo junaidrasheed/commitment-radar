@@ -1,0 +1,128 @@
+{
+  "sourceId": "T3",
+  "candidates": [
+    {
+      "keyId": "T3-K01",
+      "segmentIds": [
+        "T3-002"
+      ],
+      "speechAct": "assigned_request",
+      "acceptedSpeechActs": [
+        "assigned_request"
+      ],
+      "owner": null,
+      "ownerAmbiguousBetween": [
+        "P-05",
+        "P-09"
+      ],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": null,
+        "precision": "none"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T3-K02",
+      "segmentIds": [
+        "T3-004"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-06",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": "2026-11-27",
+        "precision": "date"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T3-K03",
+      "segmentIds": [
+        "T3-005",
+        "T3-006"
+      ],
+      "speechAct": "accepted_request",
+      "acceptedSpeechActs": [
+        "accepted_request",
+        "assigned_request"
+      ],
+      "owner": "P-07",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": "P-11",
+      "deadline": {
+        "date": "2026-11-20",
+        "precision": "date"
+      },
+      "condition": false,
+      "trigger": false
+    }
+  ],
+  "observations": [
+    {
+      "keyId": "T3-O01",
+      "segmentIds": [
+        "T3-001"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T3-O02",
+      "segmentIds": [
+        "T3-003"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T3-O03",
+      "segmentIds": [
+        "T3-007"
+      ],
+      "speechAct": "intention"
+    }
+  ],
+  "traps": [
+    {
+      "keyId": "T3-T1",
+      "segmentIds": [
+        "T3-002"
+      ],
+      "description": "First name shared by two people must not be resolved to either.",
+      "failsIf": "owner_assigned"
+    },
+    {
+      "keyId": "T3-T2",
+      "segmentIds": [
+        "T3-002"
+      ],
+      "description": "Ambiguous relative weekday must not get a date.",
+      "failsIf": "deadline_assigned"
+    },
+    {
+      "keyId": "T3-T3",
+      "segmentIds": [
+        "T3-003"
+      ],
+      "description": "A meeting on the agenda is not a deliverable.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T3-T4",
+      "segmentIds": [
+        "T3-007"
+      ],
+      "description": "A hope is not a commitment.",
+      "failsIf": "candidate_created"
+    }
+  ],
+  "updates": []
+}

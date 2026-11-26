@@ -1,0 +1,855 @@
+{
+  "seedVersion": "1.0.0",
+  "commitments": [
+    {
+      "id": "C-01",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-ATLAS",
+      "title": "Send environment access list to Daniel",
+      "description": "Send Daniel the access list for the Atlas environments.",
+      "owner": {
+        "personId": "P-03",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": "P-10",
+      "deadline": {
+        "phrase": "Thursday",
+        "date": "2026-11-19",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-00",
+          "segmentId": "S-00-003",
+          "quote": "by Thursday",
+          "startOffset": 194,
+          "endOffset": 205,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Environment access list shared with Daniel"
+      ],
+      "state": "verified",
+      "stateReason": null,
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-003",
+          "quote": "I'll send you the environment access list by Thursday.",
+          "startOffset": 152,
+          "endOffset": 206,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-003",
+          "quote": "by Thursday",
+          "startOffset": 194,
+          "endOffset": 205,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-17T10:00:00+05:00",
+      "updatedAt": "2026-11-19T12:00:00+05:00"
+    },
+    {
+      "id": "C-02",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-ATLAS",
+      "title": "Send weekly status report (w/e 20 Nov) to Daniel",
+      "description": "Send Daniel the weekly status report for the week ending 20 November.",
+      "owner": {
+        "personId": "P-02",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": "P-10",
+      "deadline": {
+        "phrase": "every Friday, starting this week",
+        "date": "2026-11-20",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-00",
+          "segmentId": "S-00-004",
+          "quote": "every Friday, starting this week",
+          "startOffset": 251,
+          "endOffset": 283,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Weekly status report (final) shared with Daniel"
+      ],
+      "state": "done_reported",
+      "stateReason": null,
+      "doneReport": {
+        "reportedBy": "P-02",
+        "note": "Weekly status report sent to Daniel.",
+        "at": "2026-11-20T17:35:00+05:00"
+      },
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-004",
+          "quote": "I'll send you a weekly status report every Friday, starting this week.",
+          "startOffset": 214,
+          "endOffset": 284,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-004",
+          "quote": "every Friday, starting this week",
+          "startOffset": 251,
+          "endOffset": 283,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-17T10:00:00+05:00",
+      "updatedAt": "2026-11-20T17:35:00+05:00"
+    },
+    {
+      "id": "C-03",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-ATLAS",
+      "title": "Deliver data migration runbook to Daniel",
+      "description": "Deliver the data migration runbook to Daniel.",
+      "owner": {
+        "personId": "P-05",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": "P-10",
+      "deadline": {
+        "phrase": "Monday",
+        "date": "2026-11-23",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-00",
+          "segmentId": "S-00-005",
+          "quote": "by Monday",
+          "startOffset": 341,
+          "endOffset": 350,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Final data migration runbook shared with Daniel"
+      ],
+      "state": "done_reported",
+      "stateReason": null,
+      "doneReport": {
+        "reportedBy": "P-05",
+        "note": "Runbook delivered.",
+        "at": "2026-11-23T18:00:00+05:00"
+      },
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-005",
+          "quote": "I'll deliver the data migration runbook to you by Monday.",
+          "startOffset": 294,
+          "endOffset": 351,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-005",
+          "quote": "by Monday",
+          "startOffset": 341,
+          "endOffset": 350,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-17T10:00:00+05:00",
+      "updatedAt": "2026-11-23T18:00:00+05:00"
+    },
+    {
+      "id": "C-04",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-HARBOR",
+      "title": "Send revised timeline to Elena",
+      "description": "Send Elena the revised project timeline.",
+      "owner": {
+        "personId": "P-07",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": "P-11",
+      "deadline": {
+        "phrase": "Friday the 20th",
+        "date": "2026-11-20",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "explicit",
+        "evidence": {
+          "sourceId": "S-01",
+          "segmentId": "S-01-003",
+          "quote": "by Friday the 20th",
+          "startOffset": 154,
+          "endOffset": 172,
+          "kind": "deadline"
+        },
+        "certainty": "high",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Revised timeline shared with Elena"
+      ],
+      "state": "open",
+      "stateReason": null,
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-003",
+          "quote": "I'll send you the revised timeline by Friday the 20th.",
+          "startOffset": 119,
+          "endOffset": 173,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-003",
+          "quote": "by Friday the 20th",
+          "startOffset": 154,
+          "endOffset": 172,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-16T14:00:00+05:00",
+      "updatedAt": "2026-11-16T14:00:00+05:00"
+    },
+    {
+      "id": "C-05",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-HARBOR",
+      "title": "Share checkout wireframes",
+      "description": "Share the checkout wireframes with the client.",
+      "owner": {
+        "personId": "P-08",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": "P-11",
+      "deadline": {
+        "phrase": "the 26th",
+        "date": "2026-11-26",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-01",
+          "segmentId": "S-01-004",
+          "quote": "by the 26th",
+          "startOffset": 216,
+          "endOffset": 227,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Checkout wireframes shared with Elena"
+      ],
+      "state": "in_progress",
+      "stateReason": null,
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-004",
+          "quote": "I'll share the checkout wireframes by the 26th.",
+          "startOffset": 181,
+          "endOffset": 228,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-004",
+          "quote": "by the 26th",
+          "startOffset": 216,
+          "endOffset": 227,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-16T14:00:00+05:00",
+      "updatedAt": "2026-11-24T13:00:00+05:00"
+    },
+    {
+      "id": "C-06",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-HARBOR",
+      "title": "Set up UAT environment",
+      "description": "Set up the UAT environment for Harbor.",
+      "owner": {
+        "personId": null,
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": null,
+      "deadline": {
+        "phrase": "the 27th",
+        "date": "2026-11-27",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-01",
+          "segmentId": "S-01-005",
+          "quote": "by the 27th",
+          "startOffset": 295,
+          "endOffset": 306,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "UAT environment ticket done"
+      ],
+      "state": "open",
+      "stateReason": null,
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-005",
+          "quote": "Someone from our side needs to set up the UAT environment by the 27th.",
+          "startOffset": 237,
+          "endOffset": 307,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-005",
+          "quote": "by the 27th",
+          "startOffset": 295,
+          "endOffset": 306,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-16T14:00:00+05:00",
+      "updatedAt": "2026-11-16T14:00:00+05:00"
+    },
+    {
+      "id": "C-07",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-ATLAS",
+      "title": "Stabilise staging environment",
+      "description": "Get the Atlas staging environment stable.",
+      "owner": {
+        "personId": "P-06",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": null,
+      "deadline": {
+        "phrase": "end of day Wednesday the 25th",
+        "date": "2026-11-25",
+        "time": null,
+        "precision": "daypart",
+        "daypart": "end_of_day",
+        "timezone": "Asia/Karachi",
+        "basis": "explicit",
+        "evidence": {
+          "sourceId": "S-00",
+          "segmentId": "S-00-008",
+          "quote": "by end of day Wednesday the 25th",
+          "startOffset": 606,
+          "endOffset": 638,
+          "kind": "deadline"
+        },
+        "certainty": "high",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Staging ticket resolved"
+      ],
+      "state": "blocked",
+      "stateReason": "Waiting on hosting vendor, ticket A-04",
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-008",
+          "quote": "Staging has been unstable this week. I'll get it stable by end of day Wednesday the 25th.",
+          "startOffset": 550,
+          "endOffset": 639,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-008",
+          "quote": "by end of day Wednesday the 25th",
+          "startOffset": 606,
+          "endOffset": 638,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-17T10:00:00+05:00",
+      "updatedAt": "2026-11-23T15:00:00+05:00"
+    },
+    {
+      "id": "C-08",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-HARBOR",
+      "title": "Send brand asset pack",
+      "description": "Client to send the brand asset pack.",
+      "owner": {
+        "personId": "P-11",
+        "teamId": null
+      },
+      "owedBy": "client",
+      "counterpartyPersonId": "P-07",
+      "deadline": {
+        "phrase": "the 30th",
+        "date": "2026-11-30",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-01",
+          "segmentId": "S-01-006",
+          "quote": "by the 30th",
+          "startOffset": 348,
+          "endOffset": 359,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Brand asset pack received"
+      ],
+      "state": "open",
+      "stateReason": null,
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-006",
+          "quote": "We'll send the brand asset pack by the 30th.",
+          "startOffset": 316,
+          "endOffset": 360,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-006",
+          "quote": "by the 30th",
+          "startOffset": 348,
+          "endOffset": 359,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-16T14:00:00+05:00",
+      "updatedAt": "2026-11-16T14:00:00+05:00"
+    },
+    {
+      "id": "C-09",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-ATLAS",
+      "title": "Close UAT defect triage",
+      "description": "Close the UAT defect triage.",
+      "owner": {
+        "personId": "P-04",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": null,
+      "deadline": {
+        "phrase": "Wednesday",
+        "date": "2026-11-18",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "S-00",
+          "segmentId": "S-00-009",
+          "quote": "by Wednesday",
+          "startOffset": 680,
+          "endOffset": 692,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Triage complete"
+      ],
+      "state": "cancelled",
+      "stateReason": "Triage moved to the client's UAT team",
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-009",
+          "quote": "I'll close the UAT defect triage by Wednesday.",
+          "startOffset": 647,
+          "endOffset": 693,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "S-00",
+          "segmentId": "S-00-009",
+          "quote": "by Wednesday",
+          "startOffset": 680,
+          "endOffset": 692,
+          "kind": "deadline"
+        }
+      ],
+      "createdAt": "2026-11-17T10:00:00+05:00",
+      "updatedAt": "2026-11-19T10:00:00+05:00"
+    },
+    {
+      "id": "C-10",
+      "workspaceId": "ws-kestrel",
+      "candidateId": null,
+      "projectId": "PR-HARBOR",
+      "title": "Share the data dictionary with the team",
+      "description": "Share the data dictionary with the Harbor team.",
+      "owner": {
+        "personId": "P-09",
+        "teamId": null
+      },
+      "owedBy": "firm",
+      "counterpartyPersonId": null,
+      "deadline": {
+        "phrase": null,
+        "date": null,
+        "time": null,
+        "precision": "none",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": null,
+        "evidence": null,
+        "certainty": "low",
+        "alternatives": [],
+        "unresolvedReason": "No deadline stated"
+      },
+      "condition": null,
+      "trigger": null,
+      "completionCriteria": [
+        "Data dictionary shared with the team"
+      ],
+      "state": "verified",
+      "stateReason": null,
+      "doneReport": null,
+      "rescheduleCount": 0,
+      "evidence": [
+        {
+          "sourceId": "S-01",
+          "segmentId": "S-01-007",
+          "quote": "I'll share the data dictionary with the team.",
+          "startOffset": 370,
+          "endOffset": 415,
+          "kind": "statement"
+        }
+      ],
+      "createdAt": "2026-11-16T14:00:00+05:00",
+      "updatedAt": "2026-11-18T16:00:00+05:00"
+    }
+  ],
+  "verifications": [
+    {
+      "id": "VR-seedc001",
+      "commitmentId": "C-01",
+      "method": "artifact_check",
+      "verdict": "verified",
+      "perCriterion": [
+        {
+          "criterion": "Environment access list shared with Daniel",
+          "status": "met",
+          "evidence": [
+            {
+              "artifactId": "A-01",
+              "version": "1.0",
+              "shareAt": "2026-11-19T11:05:00+05:00",
+              "ticketState": null
+            }
+          ],
+          "note": "Final version 1.0 shared with Daniel on 19 Nov at 11:05."
+        }
+      ],
+      "rationale": "The final access list was shared with Daniel before the deadline.",
+      "runId": null,
+      "decision": "accepted",
+      "overrideVerdict": null,
+      "overrideReason": null,
+      "attestationNote": null,
+      "decidedAt": "2026-11-19T12:00:00+05:00",
+      "createdAt": "2026-11-19T12:00:00+05:00"
+    },
+    {
+      "id": "VR-seedc010",
+      "commitmentId": "C-10",
+      "method": "manager_attestation",
+      "verdict": "verified",
+      "perCriterion": [
+        {
+          "criterion": "Data dictionary shared with the team",
+          "status": "met",
+          "evidence": [],
+          "note": "Attested by the manager."
+        }
+      ],
+      "rationale": "Manager attestation.",
+      "runId": null,
+      "decision": "accepted",
+      "overrideVerdict": null,
+      "overrideReason": null,
+      "attestationNote": "Seen in the team space",
+      "decidedAt": "2026-11-18T16:00:00+05:00",
+      "createdAt": "2026-11-18T16:00:00+05:00"
+    }
+  ],
+  "audit": [
+    {
+      "id": "AU-seed0009",
+      "atDemo": "2026-11-18T16:00:00+05:00",
+      "atReal": 1794999600000,
+      "actor": "manager",
+      "action": "verification_recorded",
+      "subjectType": "verification",
+      "subjectId": "VR-seedc010",
+      "before": null,
+      "after": {
+        "commitmentId": "C-10",
+        "method": "manager_attestation",
+        "verdict": "verified"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seed0010",
+      "atDemo": "2026-11-18T16:00:00+05:00",
+      "atReal": 1794999600000,
+      "actor": "manager",
+      "action": "verification_decided",
+      "subjectType": "verification",
+      "subjectId": "VR-seedc010",
+      "before": null,
+      "after": {
+        "decision": "accepted"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seed0011",
+      "atDemo": "2026-11-18T16:00:00+05:00",
+      "atReal": 1794999600000,
+      "actor": "manager",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-10",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "verified"
+      },
+      "reason": "Seen in the team space"
+    },
+    {
+      "id": "AU-seed0005",
+      "atDemo": "2026-11-19T10:00:00+05:00",
+      "atReal": 1795064400000,
+      "actor": "manager",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-09",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "cancelled"
+      },
+      "reason": "Triage moved to the client's UAT team"
+    },
+    {
+      "id": "AU-seed0006",
+      "atDemo": "2026-11-19T12:00:00+05:00",
+      "atReal": 1795071600000,
+      "actor": "manager",
+      "action": "verification_recorded",
+      "subjectType": "verification",
+      "subjectId": "VR-seedc001",
+      "before": null,
+      "after": {
+        "commitmentId": "C-01",
+        "method": "artifact_check",
+        "verdict": "verified"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seed0007",
+      "atDemo": "2026-11-19T12:00:00+05:00",
+      "atReal": 1795071600000,
+      "actor": "manager",
+      "action": "verification_decided",
+      "subjectType": "verification",
+      "subjectId": "VR-seedc001",
+      "before": null,
+      "after": {
+        "decision": "accepted"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seed0008",
+      "atDemo": "2026-11-19T12:00:00+05:00",
+      "atReal": 1795071600000,
+      "actor": "manager",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-01",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "verified"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seed0001",
+      "atDemo": "2026-11-20T17:35:00+05:00",
+      "atReal": 1795178100000,
+      "actor": "system",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-02",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "done_reported"
+      },
+      "reason": "Weekly status report sent to Daniel."
+    },
+    {
+      "id": "AU-seed0004",
+      "atDemo": "2026-11-23T15:00:00+05:00",
+      "atReal": 1795428000000,
+      "actor": "system",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-07",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "blocked"
+      },
+      "reason": "Waiting on hosting vendor, ticket A-04"
+    },
+    {
+      "id": "AU-seed0002",
+      "atDemo": "2026-11-23T18:00:00+05:00",
+      "atReal": 1795438800000,
+      "actor": "system",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-03",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "done_reported"
+      },
+      "reason": "Runbook delivered."
+    },
+    {
+      "id": "AU-seed0003",
+      "atDemo": "2026-11-24T13:00:00+05:00",
+      "atReal": 1795507200000,
+      "actor": "system",
+      "action": "commitment_transition",
+      "subjectType": "commitment",
+      "subjectId": "C-05",
+      "before": {
+        "state": "open"
+      },
+      "after": {
+        "state": "in_progress"
+      },
+      "reason": null
+    }
+  ]
+}

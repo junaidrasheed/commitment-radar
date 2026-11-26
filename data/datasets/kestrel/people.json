@@ -1,0 +1,160 @@
+[
+  {
+    "id": "P-01",
+    "name": "Hina Baig",
+    "aliases": [],
+    "title": "Delivery Manager",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-ATLAS",
+      "TM-HARBOR"
+    ],
+    "projectIds": [
+      "PR-ATLAS",
+      "PR-HARBOR"
+    ],
+    "email": "hina.baig@kestrelpoint.example"
+  },
+  {
+    "id": "P-02",
+    "name": "Maya Qureshi",
+    "aliases": [],
+    "title": "Project Manager",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-ATLAS"
+    ],
+    "projectIds": [
+      "PR-ATLAS"
+    ],
+    "email": "maya.qureshi@kestrelpoint.example"
+  },
+  {
+    "id": "P-03",
+    "name": "Omar Siddiqui",
+    "aliases": [],
+    "title": "Engineering Lead",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-ATLAS"
+    ],
+    "projectIds": [
+      "PR-ATLAS"
+    ],
+    "email": "omar.siddiqui@kestrelpoint.example"
+  },
+  {
+    "id": "P-04",
+    "name": "Sara Malik",
+    "aliases": [],
+    "title": "QA Lead",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-ATLAS"
+    ],
+    "projectIds": [
+      "PR-ATLAS"
+    ],
+    "email": "sara.malik@kestrelpoint.example"
+  },
+  {
+    "id": "P-05",
+    "name": "Ali Raza",
+    "aliases": [
+      "Ali R."
+    ],
+    "title": "Backend Engineer",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-ATLAS"
+    ],
+    "projectIds": [
+      "PR-ATLAS"
+    ],
+    "email": "ali.raza@kestrelpoint.example"
+  },
+  {
+    "id": "P-06",
+    "name": "Faisal Noor",
+    "aliases": [],
+    "title": "DevOps Engineer",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-ATLAS",
+      "TM-HARBOR"
+    ],
+    "projectIds": [
+      "PR-ATLAS",
+      "PR-HARBOR"
+    ],
+    "email": "faisal.noor@kestrelpoint.example"
+  },
+  {
+    "id": "P-07",
+    "name": "Bilal Ahmed",
+    "aliases": [],
+    "title": "Project Manager",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-HARBOR"
+    ],
+    "projectIds": [
+      "PR-HARBOR"
+    ],
+    "email": "bilal.ahmed@kestrelpoint.example"
+  },
+  {
+    "id": "P-08",
+    "name": "Zoya Khan",
+    "aliases": [],
+    "title": "Product Designer",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-HARBOR"
+    ],
+    "projectIds": [
+      "PR-HARBOR"
+    ],
+    "email": "zoya.khan@kestrelpoint.example"
+  },
+  {
+    "id": "P-09",
+    "name": "Ali Haider",
+    "aliases": [
+      "Ali H."
+    ],
+    "title": "Data Engineer",
+    "organisation": "internal",
+    "teamIds": [
+      "TM-HARBOR"
+    ],
+    "projectIds": [
+      "PR-HARBOR"
+    ],
+    "email": "ali.haider@kestrelpoint.example"
+  },
+  {
+    "id": "P-10",
+    "name": "Daniel Brooks",
+    "aliases": [],
+    "title": "Client Representative",
+    "organisation": "CL-BRENNICK",
+    "teamIds": [],
+    "projectIds": [
+      "PR-ATLAS"
+    ],
+    "email": "daniel.brooks@brennick.example"
+  },
+  {
+    "id": "P-11",
+    "name": "Elena Ruiz",
+    "aliases": [],
+    "title": "Programme Sponsor",
+    "organisation": "CL-TALVANE",
+    "teamIds": [],
+    "projectIds": [
+      "PR-HARBOR"
+    ],
+    "email": "elena.ruiz@talvane.example"
+  }
+]

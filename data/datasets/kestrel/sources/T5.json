@@ -1,0 +1,90 @@
+{
+  "source": {
+    "id": "T5",
+    "projectId": "PR-ATLAS",
+    "title": "Mid-week Stand-up",
+    "sourceType": "meeting_transcript",
+    "startedAt": "2026-11-25T10:00:00+05:00",
+    "timezone": "Asia/Karachi",
+    "participants": [
+      {
+        "label": "Maya",
+        "personId": "P-02"
+      },
+      {
+        "label": "Omar",
+        "personId": "P-03"
+      },
+      {
+        "label": "Sara",
+        "personId": "P-04"
+      }
+    ],
+    "isFollowUpOf": "T1",
+    "checksum": "48cf80040a2e7c24af1790ecfaf83098d77ad7a2e1d3c1cab9eb5502835d64a6",
+    "visibility": "project",
+    "contextOnly": false
+  },
+  "segments": [
+    {
+      "id": "T5-001",
+      "sourceId": "T5",
+      "ordinal": 1,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Quick stand-up. Where are we on yesterday's items?",
+      "startOffset": 6,
+      "endOffset": 56
+    },
+    {
+      "id": "T5-002",
+      "sourceId": "T5",
+      "ordinal": 2,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "I shared the deployment checklist with Daniel this morning.",
+      "startOffset": 64,
+      "endOffset": 123
+    },
+    {
+      "id": "T5-003",
+      "sourceId": "T5",
+      "ordinal": 3,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "Staging is still flaky, so can we move the regression report to Monday?",
+      "startOffset": 131,
+      "endOffset": 202
+    },
+    {
+      "id": "T5-004",
+      "sourceId": "T5",
+      "ordinal": 4,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Okay, Monday.",
+      "startOffset": 210,
+      "endOffset": 223
+    },
+    {
+      "id": "T5-005",
+      "sourceId": "T5",
+      "ordinal": 5,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "I'll book the client review session for next week.",
+      "startOffset": 231,
+      "endOffset": 281
+    },
+    {
+      "id": "T5-006",
+      "sourceId": "T5",
+      "ordinal": 6,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "We might also refactor the auth module, but let's see.",
+      "startOffset": 289,
+      "endOffset": 343
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "source": {
+    "id": "S-00",
+    "projectId": "PR-ATLAS",
+    "title": "Atlas Kickoff",
+    "sourceType": "meeting_transcript",
+    "startedAt": "2026-11-17T10:00:00+05:00",
+    "timezone": "Asia/Karachi",
+    "participants": [
+      {
+        "label": "Maya",
+        "personId": "P-02"
+      },
+      {
+        "label": "Omar",
+        "personId": "P-03"
+      },
+      {
+        "label": "Sara",
+        "personId": "P-04"
+      },
+      {
+        "label": "Ali R.",
+        "personId": "P-05"
+      },
+      {
+        "label": "Faisal",
+        "personId": "P-06"
+      },
+      {
+        "label": "Daniel",
+        "personId": "P-10"
+      }
+    ],
+    "isFollowUpOf": null,
+    "checksum": "a7ee54147825893430ef05338a4bd76e034efa5d1001f72a4d7d85362e363370",
+    "visibility": "project",
+    "contextOnly": true
+  },
+  "segments": [
+    {
+      "id": "S-00-001",
+      "sourceId": "S-00",
+      "ordinal": 1,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Welcome, everyone, to the Atlas kickoff.",
+      "startOffset": 6,
+      "endOffset": 46
+    },
+    {
+      "id": "S-00-002",
+      "sourceId": "S-00",
+      "ordinal": 2,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Thanks for having us. Our main concern is getting the claims API live without surprises.",
+      "startOffset": 56,
+      "endOffset": 144
+    },
+    {
+      "id": "S-00-003",
+      "sourceId": "S-00",
+      "ordinal": 3,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "I'll send you the environment access list by Thursday.",
+      "startOffset": 152,
+      "endOffset": 206
+    },
+    {
+      "id": "S-00-004",
+      "sourceId": "S-00",
+      "ordinal": 4,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "I'll send you a weekly status report every Friday, starting this week.",
+      "startOffset": 214,
+      "endOffset": 284
+    },
+    {
+      "id": "S-00-005",
+      "sourceId": "S-00",
+      "ordinal": 5,
+      "speakerLabel": "Ali R.",
+      "speakerPersonId": "P-05",
+      "text": "I'll deliver the data migration runbook to you by Monday.",
+      "startOffset": 294,
+      "endOffset": 351
+    },
+    {
+      "id": "S-00-006",
+      "sourceId": "S-00",
+      "ordinal": 6,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "For deployments, please use our standard checklist format: one page, with rollback steps and named approvers.",
+      "startOffset": 361,
+      "endOffset": 470
+    },
+    {
+      "id": "S-00-007",
+      "sourceId": "S-00",
+      "ordinal": 7,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Agreed, we'll follow that format for the deployment checklist.",
+      "startOffset": 478,
+      "endOffset": 540
+    },
+    {
+      "id": "S-00-008",
+      "sourceId": "S-00",
+      "ordinal": 8,
+      "speakerLabel": "Faisal",
+      "speakerPersonId": "P-06",
+      "text": "Staging has been unstable this week. I'll get it stable by end of day Wednesday the 25th.",
+      "startOffset": 550,
+      "endOffset": 639
+    },
+    {
+      "id": "S-00-009",
+      "sourceId": "S-00",
+      "ordinal": 9,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "I'll close the UAT defect triage by Wednesday.",
+      "startOffset": 647,
+      "endOffset": 693
+    },
+    {
+      "id": "S-00-010",
+      "sourceId": "S-00",
+      "ordinal": 10,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Great, thanks everyone.",
+      "startOffset": 701,
+      "endOffset": 724
+    }
+  ]
+}

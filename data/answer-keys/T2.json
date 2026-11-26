@@ -1,0 +1,139 @@
+{
+  "sourceId": "T2",
+  "candidates": [
+    {
+      "keyId": "T2-K01",
+      "segmentIds": [
+        "T2-002"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-11",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "client",
+      "counterparty": null,
+      "deadline": {
+        "date": "2026-11-30",
+        "precision": "date"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T2-K02",
+      "segmentIds": [
+        "T2-004"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": null,
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": null,
+        "precision": "none"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T2-K03",
+      "segmentIds": [
+        "T2-005",
+        "T2-006"
+      ],
+      "speechAct": "offer",
+      "acceptedSpeechActs": [
+        "offer",
+        "promise"
+      ],
+      "owner": "P-08",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": "P-11",
+      "deadline": {
+        "date": "2026-11-26",
+        "precision": "date"
+      },
+      "condition": false,
+      "trigger": false
+    },
+    {
+      "keyId": "T2-K04",
+      "segmentIds": [
+        "T2-007"
+      ],
+      "speechAct": "promise",
+      "acceptedSpeechActs": [
+        "promise"
+      ],
+      "owner": "P-09",
+      "ownerAmbiguousBetween": [],
+      "owedBy": "firm",
+      "counterparty": null,
+      "deadline": {
+        "date": null,
+        "precision": "none"
+      },
+      "condition": false,
+      "trigger": false
+    }
+  ],
+  "observations": [
+    {
+      "keyId": "T2-O01",
+      "segmentIds": [
+        "T2-001"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T2-O02",
+      "segmentIds": [
+        "T2-003"
+      ],
+      "speechAct": "declined"
+    },
+    {
+      "keyId": "T2-O03",
+      "segmentIds": [
+        "T2-008",
+        "T2-009"
+      ],
+      "speechAct": "discussion"
+    }
+  ],
+  "traps": [
+    {
+      "keyId": "T2-T1",
+      "segmentIds": [
+        "T2-003"
+      ],
+      "description": "Declined launch date must not become a commitment.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T2-T2",
+      "segmentIds": [
+        "T2-004"
+      ],
+      "description": "Role word with no matching person must stay unowned.",
+      "failsIf": "owner_assigned"
+    },
+    {
+      "keyId": "T2-T3",
+      "segmentIds": [
+        "T2-008",
+        "T2-009"
+      ],
+      "description": "A wish deferred to a later discussion is not a commitment.",
+      "failsIf": "candidate_created"
+    }
+  ],
+  "updates": []
+}
