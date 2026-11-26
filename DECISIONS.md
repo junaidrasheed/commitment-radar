@@ -418,6 +418,21 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Decision:** one shared detector (`.claude/hooks/common.py`) matches only commands that execute the eval or recorder (after removing quoted text and heredocs; leading `cd`, env assignments and `time` allowed). The pre-run guard still asks when such a command is hidden in `sh -c`, `bash -c`, `xargs` or `eval`. The post-run hook logs only a report or recording not already in the log. Eval reports record `gateway: organizer | local` (no URL); local runs go to `eval/reports/local/` (git-ignored) and are logged as $0.00, labelled local.
 - **Consequences:** `specs/16` §2–§3 updated; the guard message now cites the $25 budget (D-062).
 
+## D-067 — Single-agent test command
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("Is it possible to test each agent individually? … The plan right now is to make sure our plumbing works"; chose "Yes, build it")
+- **Context:** the eval runs the whole chain, so one failing agent hides all later ones; locally the Classifier stalls, so Attributor, Timekeeper, Skeptic, Auditor and Scribe had never run on a real model.
+- **Decision:** `npm run agent -- <agentId>` runs one agent on the configured model inside its real workflow, with every other agent answered by the scripted T1 scenario (`specs/16` §3a). It is a plumbing test, never accuracy evidence; local runs cost $0 and organizer-key runs are logged by the spend hook.
+- **Alternatives:** whole-run eval only; calling the step handler directly with hand-built inputs (skips the runner and its input building).
+- **Consequences:** the budget hooks' detector also matches `npm run agent` and `scripts/agent-probe.ts` (also inside a shell loop), and a Stop-hook catch-up logs background runs, which finish after the post-run hook fired; `specs/16` §3a added.
+- **First results (local qwen2.5:7b, 2026-11-26):** 8 of 9 testable agents completed through the real step handler. The Classifier loops on tools it does not need and hits its call cap; the Timekeeper skipped the date tool, so its post-check dropped the items and left deadlines unresolved (safety rule held). Plumbing confirmed; the misses are judgement of the 7B model.
+
+## D-068 — Evidence tab on Sources: the mock document store and tracker
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("deliveries should be tracked via tracking tools like Linear, no?"; chose "Add Evidence to Sources")
+- **Context:** completion is verified against the bundled mock artifact store (D-028: six documents with versions and shares, two tracker tickets with state history), but the UI only showed it inside a verification result, so the source of completion evidence was invisible. Real integrations (Linear, a drive) stay out of the competition build (R-12, O-007).
+- **Decision:** Sources gets a Meetings / Evidence tab pair. Evidence lists documents and tickets read-only, as of the demo clock (the tools' rule), labelled as fictional stand-ins for a drive and tracker, with "Cited by" links only from verification records (`specs/15` §3.5).
+- **Alternatives:** a separate Evidence page in the navigation; leaving it inside verification results.
+- **Consequences:** no new data or tools; `specs/15` §3.5 updated.
+
 ---
 
 ## Open decisions

@@ -92,20 +92,21 @@ SECRET_FILE_RE = re.compile(r"(^|/)\.env(\.(local|production|development|test)(\
 _HEREDOC_RE = re.compile(r"<<-?\s*(['\"]?)(\w+)\1[^\n]*\n.*?\n\s*\2\b", re.S)
 _QUOTED_RE = re.compile(r"'[^']*'|\"(?:[^\"\\]|\\.)*\"")
 _SEGMENT_SPLIT_RE = re.compile(r"&&|\|\||[;|\n()]")
-_PREFIX_WORDS = {"time", "command", "nohup", "exec", "caffeinate", "sudo", "noglob"}
-_SPEND_MENTION_RE = re.compile(r"npm\s+run\s+(eval|record)\b|scripts/(eval|record-run)\.ts")
+_PREFIX_WORDS = {"time", "command", "nohup", "exec", "caffeinate", "sudo", "noglob", "do", "then", "else", "!"}
+_SPEND_MENTION_RE = re.compile(r"npm\s+run\s+(eval|record|agent)\b|scripts/(eval|record-run|agent-probe)\.ts")
 _WRAPPER_RE = re.compile(r"\b(sh|bash|zsh)\s+-\w*c\b|\bxargs\b|(^|[;&|(]|\n)\s*eval\s")
 
 
 def spend_command(cmd):
-    """'eval' or 'record' when the command actually runs the eval script or the recorder, else None.
-    Text inside quotes or heredocs, and commands that only read or search the scripts, do not count."""
+    """'eval', 'record' or 'agent' when the command actually runs the eval script, the recorder or the
+    single-agent test (D-067), else None. Text inside quotes or heredocs, and commands that only read or
+    search the scripts, do not count."""
     text = _QUOTED_RE.sub("''", _HEREDOC_RE.sub("", cmd or ""))
     for seg in _SEGMENT_SPLIT_RE.split(text):
         words = seg.split()
         while words and (words[0] in _PREFIX_WORDS or re.fullmatch(r"[A-Za-z_][A-Za-z0-9_]*=\S*", words[0])):
             words = words[1:]
-        if len(words) >= 3 and words[0] == "npm" and words[1] in ("run", "run-script") and words[2] in ("eval", "record"):
+        if len(words) >= 3 and words[0] == "npm" and words[1] in ("run", "run-script") and words[2] in ("eval", "record", "agent"):
             return words[2]
         if words and words[0] in ("npx", "tsx", "node"):
             for w in words[1:]:
@@ -113,6 +114,8 @@ def spend_command(cmd):
                     return "eval"
                 if w.endswith("scripts/record-run.ts"):
                     return "record"
+                if w.endswith("scripts/agent-probe.ts"):
+                    return "agent"
     return None
 
 

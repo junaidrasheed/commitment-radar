@@ -8,3 +8,12 @@ Appended automatically after `npm run eval` and `npm run record` (specs/16 §3, 
 | 2026-11-26T17:48 | eval (local model, not the organizer key) | eval/reports/local/2026-11-26T12-44-20-786Z-9acb682.json | 17 | 0.0000 |
 | 2026-11-26T17:53 | eval (local model, not the organizer key) | eval/reports/local/2026-11-26T12-52-02-211Z-9acb682.json | 11 | 0.0000 |
 | 2026-11-26T18:03 | eval (local model, not the organizer key) | eval/reports/local/2026-11-26T12-56-40-430Z-9acb682.json | 14 | 0.0000 |
+| 2026-11-26T18:28 | agent test (supervisor) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-19-55-000Z-supervisor.json | 2 | 0.0000 |
+| 2026-11-26T18:28 | agent test (discovery) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-20-23-269Z-discovery.json | 3 | 0.0000 |
+| 2026-11-26T18:28 | agent test (classification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-23-40-015Z-classification.json | 12 | 0.0000 |
+| 2026-11-26T18:28 | agent test (contextInvestigator) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-24-03-982Z-contextInvestigator.json | 7 | 0.0000 |
+| 2026-11-26T18:28 | agent test (ownership) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-24-51-798Z-ownership.json | 3 | 0.0000 |
+| 2026-11-26T18:28 | agent test (deadline) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-25-34-853Z-deadline.json | 2 | 0.0000 |
+| 2026-11-26T18:28 | agent test (challenger) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-26-38-581Z-challenger.json | 4 | 0.0000 |
+| 2026-11-26T18:28 | agent test (verification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-27-06-069Z-verification.json | 7 | 0.0000 |
+| 2026-11-26T18:28 | agent test (drafting) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-27-24-037Z-drafting.json | 4 | 0.0000 |

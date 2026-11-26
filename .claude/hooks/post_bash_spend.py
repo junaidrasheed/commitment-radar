@@ -1,72 +1,82 @@
 #!/usr/bin/env python3
-"""PostToolUse (Bash): append model spend to eval/SPEND.md after live evals and recordings
-(specs/16 §3, D-062, D-066).
+"""PostToolUse (Bash) and Stop (--catch-up): append model spend to eval/SPEND.md after live evals, single-agent tests and
+recordings (specs/16 §3–§4, D-062, D-066, D-067).
 
-Logs only when the command actually ran the eval or the recorder (common.spend_command) and
-produced a report or recording that is not in the log yet. Local-model evals (gateway "local",
-D-061) are logged as $0.00 and labelled local.
+Logs only when the command actually ran the eval, the agent test or the recorder (common.spend_command),
+one row per report or recording produced in the last 24 hours that is not in the log yet (so a shell
+loop of agent tests logs every run). Local-model runs (gateway "local", D-061) are logged as $0 and
+labelled local.
 """
 import datetime
 import json
+import sys
+import time
 
 from common import PROJECT, emit, read_payload, spend_command
 
+CATCH_UP = "--catch-up" in sys.argv  # Stop hook: runs started in the background finish after PostToolUse fired
 payload = read_payload()
 cmd = ((payload.get("tool_input") or {}).get("command") or "")
-kind = spend_command(cmd)
-if not kind:
+kinds = ["eval", "agent", "record"] if CATCH_UP else [k for k in [spend_command(cmd)] if k]
+if not kinds:
     emit({})
 
 spend = PROJECT / "eval" / "SPEND.md"
 logged = spend.read_text() if spend.exists() else ""
+recent = time.time() - 24 * 3600
 
 
-def newest(paths):
-    paths = [p for p in paths if p.is_file()]
-    return max(paths, key=lambda p: p.stat().st_mtime) if paths else None
+def fresh(paths):
+    return sorted((p for p in paths if p.is_file() and p.stat().st_mtime >= recent), key=lambda p: p.stat().st_mtime)
 
 
-calls, cost, source_ref, label = None, None, None, kind
-if kind == "eval":
-    reports = PROJECT / "eval" / "reports"
-    source = newest(list(reports.glob("*.json")) + list((reports / "local").glob("*.json")))
-    if source is None:
-        emit({})
-    source_ref = source.relative_to(PROJECT).as_posix()
-    try:
-        rep = json.loads(source.read_text())
-    except Exception:
-        rep = {}
-    calls, cost = rep.get("totalLlmCalls"), rep.get("totalEstimatedCostUsd")
-    if rep.get("gateway") == "local":
-        label, cost = "eval (local model, not the organizer key)", 0.0
-else:
-    source = newest(list((PROJECT / "data" / "recorded").glob("*.ndjson")))
-    if source is None:
-        emit({})
-    recorded_at = None
-    try:
-        lines = source.read_text().splitlines()
-        recorded_at = (json.loads(lines[0]) if lines else {}).get("recordedAt")
-        for line in reversed(lines):
-            ev = json.loads(line)
-            if ev.get("type") == "run_completed":
-                calls, cost = ev.get("llmCalls"), ev.get("estimatedCostUsd")
-                break
-    except Exception:
-        pass
-    source_ref = source.relative_to(PROJECT).as_posix() + (f"@{recorded_at}" if recorded_at else "")
+rows = []  # (label, source_ref, calls, cost)
+reports = PROJECT / "eval" / "reports"
+for kind in kinds:
+    if kind == "record":
+        continue
+    prefix = "agent-" if kind == "agent" else "2"
+    for source in fresh(p for p in list(reports.glob("*.json")) + list((reports / "local").glob("*.json")) if p.name.startswith(prefix)):
+        try:
+            rep = json.loads(source.read_text())
+        except Exception:
+            rep = {}
+        label = f"agent test ({rep.get('agent', '?')})" if kind == "agent" else "eval"
+        cost = rep.get("totalEstimatedCostUsd")
+        if rep.get("gateway") == "local":
+            label, cost = f"{label} (local model, not the organizer key)", 0.0
+        rows.append((label, source.relative_to(PROJECT).as_posix(), rep.get("totalLlmCalls"), cost))
+if "record" in kinds:
+    for source in fresh((PROJECT / "data" / "recorded").glob("*.ndjson")):
+        calls = cost = recorded_at = None
+        try:
+            lines = source.read_text().splitlines()
+            recorded_at = (json.loads(lines[0]) if lines else {}).get("recordedAt")
+            for line in reversed(lines):
+                ev = json.loads(line)
+                if ev.get("type") == "run_completed":
+                    calls, cost = ev.get("llmCalls"), ev.get("estimatedCostUsd")
+                    break
+        except Exception:
+            pass
+        rows.append(("record", source.relative_to(PROJECT).as_posix() + (f"@{recorded_at}" if recorded_at else ""), calls, cost))
 
-# Nothing new was produced (the run failed early, or this artifact is already logged).
-if f"| {source_ref} |" in logged:
+# Only artifacts not logged yet (a run that failed early produced nothing new).
+rows = [r for r in rows if f"| {r[1]} |" not in logged]
+if not rows:
     emit({})
 
 spend.parent.mkdir(parents=True, exist_ok=True)
 if not spend.exists():
-    spend.write_text("# Model spend log\n\nAppended automatically after `npm run eval` and `npm run record` (specs/16 §3, D-062, D-066).\n\n| When | Kind | Source | LLM calls | Est. cost (USD) |\n|---|---|---|---|---|\n")
+    spend.write_text("# Model spend log\n\nAppended automatically after `npm run eval`, `npm run agent` and `npm run record` (specs/16 §3–§4, D-062, D-066).\n\n| When | Kind | Source | LLM calls | Est. cost (USD) |\n|---|---|---|---|---|\n")
 when = datetime.datetime.now().isoformat(timespec="minutes")
-shown_cost = f"{cost:.4f}" if isinstance(cost, (int, float)) else "?"
+shown = []
 with spend.open("a") as f:
-    f.write(f"| {when} | {label} | {source_ref} | {calls if calls is not None else '?'} | {shown_cost} |\n")
-emit({"hookSpecificOutput": {"hookEventName": "PostToolUse",
-      "additionalContext": f"Spend logged in eval/SPEND.md: {label}, calls {calls}, est. ${shown_cost}. Report it to the owner."}})
+    for label, ref, calls, cost in rows:
+        c = f"{cost:.4f}" if isinstance(cost, (int, float)) else "?"
+        f.write(f"| {when} | {label} | {ref} | {calls if calls is not None else '?'} | {c} |\n")
+        shown.append(f"{label}: {calls} calls, ${c}")
+message = "Spend logged in eval/SPEND.md — " + "; ".join(shown) + ". Report it to the owner."
+if CATCH_UP:
+    emit({"systemMessage": message})
+emit({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": message}})

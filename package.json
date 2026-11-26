@@ -18,6 +18,7 @@
     "seed": "tsx scripts/seed.ts",
     "eval": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/eval.ts",
     "record": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/record-run.ts",
+    "agent": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/agent-probe.ts",
     "accuracy": "tsx scripts/accuracy.ts"
   },
   "dependencies": {

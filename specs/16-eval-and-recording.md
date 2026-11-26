@@ -28,7 +28,17 @@ Ratios are numbers in [0, 1] rounded to 3 decimals; displayed as percentages wit
 - Writes `eval/reports/<ISO timestamp>-<sha7>.json` (`EvalReport`) and one NDJSON run log per source beside it. Reports are committed (evidence for COMPLIANCE J-1/J-3). `gateway` is `local` when `LITELLM_BASE_URL` points at this machine (localhost, 127.0.0.1, ::1; the URL itself is never written): those reports go to `eval/reports/local/` (git-ignored) and are never evidence (D-061).
 - Prints one line, e.g. `recall 13/15 · precision 13/14 · owner 12/13 · deadline 12/13 · traps 11/11 · injection ok · 118 calls · ~$0.84 · 312 s`.
 - Exit code non-zero if any run failed; targets are reported, not enforced (the owner decides).
-- Budget: every eval on the organizer gateway spends budget — the post-run hook logs it in `eval/SPEND.md` (date, calls, estimated cost) against the allocation in `specs/10` §4 (D-062). Local runs are logged as $0.00 and labelled local. The hook logs only when the command actually ran the eval or recorder and produced a report or recording not yet in the log (D-066).
+- Budget: every eval on the organizer gateway spends budget — the post-run hook logs it in `eval/SPEND.md` (date, calls, estimated cost) against the allocation in `specs/10` §4 (D-062). Local runs are logged as $0.00 and labelled local. The hook logs only when the command actually ran the eval or recorder and produced a report or recording not yet in the log (D-066); a catch-up pass at the end of each agent turn (Stop hook) logs runs that were started in the background and finished after the post-run hook fired.
+
+## 3a. Single-agent test (`scripts/agent-probe.ts`, D-067)
+- **Command:** `npm run agent -- <agentId> [--commitment C-03] [--tool-mode native|json]` — a plumbing test for one agent at a time, not an eval (no accuracy numbers).
+- Runs the agent's real workflow in process through the same step handlers as `/api/step`. Only the named agent calls the configured model (its tier, `specs/10` §4); every other agent in the workflow answers from the scripted T1 scenario used by the unit tests (`tests/state/t1.scenario.ts`), so a later agent can be tested even if an earlier one fails on the model.
+  - Extraction agents (Planner, Scout, Classifier, Investigator, Attributor, Timekeeper, Skeptic): WF-1 on T1. For the Investigator the scripted plan adds one context question so its step runs.
+  - Auditor: WF-2 on a seed commitment reported done (default C-03).
+  - Scribe: WF-3 on the first candidate of a fully scripted T1 run, with a fixed clarification question.
+  - Sentinel: not testable until WF-4 (SHOULD) is wired into the runner; the command says so.
+- Prints the named agent's steps: attempts, tool calls with arguments, validation issues, dropped items, the final output (truncated) and its model calls and cost. Exit code non-zero if its step did not complete.
+- Writes `eval/reports/[local/]agent-<ISO timestamp>-<agentId>.json` (`kind: "agent"`, `gateway`, the named agent's calls and cost, its events). The budget hooks treat it like an eval run (`eval/SPEND.md`, D-066): on the organizer key one step costs ≈ $0.001 (fast tier) to $0.02 (strong tier).
 
 ## 4. Recording script (`scripts/record-run.ts`)
 - **Command:** `npm run record -- --base-url https://<domain> --workflow extraction --subject T1 --id rec-wf1-t1` (likewise `T2 → rec-wf1-t2`, `verification C-02 → rec-wf2-c02`, `C-03 → rec-wf2-c03`).

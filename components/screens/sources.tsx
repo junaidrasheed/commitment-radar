@@ -1,13 +1,14 @@
 "use client";
 // specs/15 §3.5 — Source library and source detail with transcript, evidence highlights and observations.
-import { ShieldAlert } from "lucide-react";
+import * as Tabs from "@radix-ui/react-tabs";
+import { ChevronRight, FileText, ShieldAlert, Ticket } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState } from "react";
-import type { Source } from "@/lib/schemas";
+import type { Artifact, Source } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
-import { projectById, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
-import { fmtDateTime, SPEECH_ACT } from "@/lib/client/format";
+import { artifacts, projectById, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
+import { fmtDateTime, personName, SPEECH_ACT } from "@/lib/client/format";
 import { Button, Card, Chip, Empty, Modal, PageHeader, ReasonButton } from "../ui";
 
 function useSourceStatus() {
@@ -22,12 +23,33 @@ function useSourceStatus() {
   };
 }
 
+const TAB_CLS = "-mb-px border-b-2 border-transparent px-3 py-2 text-[13.5px] text-muted-text data-[state=active]:border-accent data-[state=active]:font-semibold data-[state=active]:text-text";
+
+/** specs/15 §3.5 (D-068): Meetings (transcripts the agents process) and Evidence (what completion is checked against). */
 export function SourcesScreen() {
+  const params = useSearchParams();
+  const router = useRouter();
+  const tab = params.get("tab") === "evidence" ? "evidence" : "meetings";
+  return (
+    <>
+      <PageHeader title="Sources" subtitle="Meeting transcripts the agents process, and the documents and tickets completion is checked against. All fictional demo data." />
+      <Tabs.Root value={tab} onValueChange={(v) => router.replace(v === "evidence" ? "/sources?tab=evidence" : "/sources", { scroll: false })}>
+        <Tabs.List aria-label="Source types" className="mb-4 flex flex-wrap gap-1 border-b border-border">
+          <Tabs.Trigger value="meetings" data-testid="tab-meetings" className={TAB_CLS}>Meetings ({sources.length})</Tabs.Trigger>
+          <Tabs.Trigger value="evidence" data-testid="tab-evidence" className={TAB_CLS}>Evidence ({artifacts.length})</Tabs.Trigger>
+        </Tabs.List>
+        <Tabs.Content value="meetings"><MeetingsTable /></Tabs.Content>
+        <Tabs.Content value="evidence"><EvidenceList /></Tabs.Content>
+      </Tabs.Root>
+    </>
+  );
+}
+
+function MeetingsTable() {
   const s = useStore();
   const status = useSourceStatus();
   return (
     <>
-      <PageHeader title="Sources" subtitle="Meeting transcripts the agents can process. All fictional demo data." />
       <div className="overflow-x-auto rounded-[12px] border border-border bg-surface">
         <table className="w-full text-[13px]">
           <thead className="bg-bg text-left text-[12px] text-muted-text">
@@ -52,6 +74,103 @@ export function SourcesScreen() {
         </table>
       </div>
     </>
+  );
+}
+
+const VERSION_STATUS: Record<Artifact["versions"][number]["status"], { label: string; tone: "neutral" | "warning" | "success" }> = {
+  draft: { label: "Draft", tone: "warning" }, in_review: { label: "In review", tone: "neutral" }, final: { label: "Final", tone: "success" },
+};
+const ticketState = (st: string) => st.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
+const ticketTone = (st: string) => (st === "done" ? "success" : st === "to_do" ? "neutral" : st.startsWith("waiting") || st === "blocked" ? "warning" : "info") as "success" | "neutral" | "warning" | "info";
+
+/** An artifact as the Auditor's tools see it at the demo clock: later versions, shares and state changes are hidden. */
+function asOf(a: Artifact, now: number) {
+  const at = (iso: string) => new Date(iso).getTime() <= now;
+  return {
+    versions: a.versions.filter((v) => at(v.createdAt)),
+    shares: a.shares.filter((x) => at(x.at)),
+    states: (a.ticket?.stateHistory ?? []).filter((x) => at(x.at)),
+  };
+}
+
+/** specs/15 §3.5 Evidence tab (D-068): read-only mock document store and tracker, as of the demo clock. */
+function EvidenceList() {
+  const s = useStore();
+  const now = new Date(s.now).getTime();
+  const citedBy = (id: string) => [...new Set(s.eff.verifications
+    .filter((v) => v.perCriterion.some((c) => c.evidence.some((e) => e.artifactId === id)))
+    .map((v) => v.commitmentId))];
+  const docs = artifacts.filter((a) => a.kind === "document");
+  const tickets = artifacts.filter((a) => a.kind === "ticket");
+  const cited = (id: string) => {
+    const ids = citedBy(id);
+    if (!ids.length) return null;
+    return (
+      <p className="mt-2 text-[12.5px]">Cited by {ids.map((cid, i) => (
+        <span key={cid}>{i > 0 && ", "}<Link className="text-accent-text underline" href={`/commitments/${cid}`}>{s.eff.commitments.find((c) => c.id === cid)?.title ?? cid}</Link></span>
+      ))}</p>
+    );
+  };
+  return (
+    <div data-testid="evidence-list" className="space-y-4">
+      <p className="text-[13px] text-muted-text">Fictional document store and issue tracker. The Auditor checks reported completions against these; a real deployment would connect the firm&apos;s drive and tracker. Shown as of {fmtDateTime(s.now)}.</p>
+      <Card title={<span className="inline-flex items-center gap-2"><FileText className="size-4" aria-hidden />Documents</span>} testId="evidence-docs">
+        <ul className="divide-y divide-border">
+          {docs.map((a) => {
+            const v = asOf(a, now);
+            const latest = v.versions.at(-1);
+            return (
+              <li key={a.id} className="py-2">
+                <details data-testid={`evidence-${a.id}`} className="group">
+                  <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
+                    <ChevronRight className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" aria-hidden />
+                    <span className="font-medium">{a.title}</span>
+                    {latest ? <Chip tone={VERSION_STATUS[latest.status].tone}>v{latest.version} · {VERSION_STATUS[latest.status].label}</Chip> : <Chip>No versions yet</Chip>}
+                    <span className="text-[12.5px] text-muted-text">{projectById(a.projectId)?.name} · {v.shares.length ? `Shared with ${[...new Set(v.shares.map((x) => personName(x.toPersonId) ?? x.toPersonId))].join(", ")}` : "Not shared"} · {v.versions.length} version{v.versions.length === 1 ? "" : "s"}</span>
+                  </summary>
+                  <div className="mt-2 space-y-2 pl-6 text-[13px]">
+                    {v.versions.slice().reverse().map((ver) => (
+                      <div key={ver.version} className="rounded-[8px] border border-border bg-bg px-3 py-2">
+                        <div className="flex flex-wrap items-center gap-2"><strong>v{ver.version}</strong><Chip tone={VERSION_STATUS[ver.status].tone}>{VERSION_STATUS[ver.status].label}</Chip><span className="text-[12px] text-muted-text">{personName(ver.authorPersonId)} · {fmtDateTime(ver.createdAt)}</span></div>
+                        <p className="mt-1 text-muted-text">{ver.excerpt}</p>
+                      </div>
+                    ))}
+                    {v.shares.length > 0 && <p><span className="font-medium">Shares:</span> {v.shares.map((x) => `${personName(x.toPersonId) ?? x.toPersonId} (${fmtDateTime(x.at)})`).join(" · ")}</p>}
+                    {cited(a.id)}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+      <Card title={<span className="inline-flex items-center gap-2"><Ticket className="size-4" aria-hidden />Tracker tickets</span>} testId="evidence-tickets">
+        <ul className="divide-y divide-border">
+          {tickets.map((a) => {
+            const v = asOf(a, now);
+            const current = v.states.at(-1);
+            return (
+              <li key={a.id} className="py-2">
+                <details data-testid={`evidence-${a.id}`} className="group">
+                  <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
+                    <ChevronRight className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" aria-hidden />
+                    <span className="font-medium">{a.title}</span>
+                    {current ? <Chip tone={ticketTone(current.state)}>{ticketState(current.state)}</Chip> : <Chip>Not created yet</Chip>}
+                    <span className="text-[12.5px] text-muted-text">{projectById(a.projectId)?.name} · {a.ticket?.assigneePersonId ? personName(a.ticket.assigneePersonId) : "Unassigned"}{current ? ` · last change ${fmtDateTime(current.at)}` : ""}</span>
+                  </summary>
+                  <div className="mt-2 pl-6 text-[13px]">
+                    <ol className="space-y-1">
+                      {v.states.map((x, i) => <li key={i} className="flex flex-wrap items-center gap-2"><Chip tone={ticketTone(x.state)}>{ticketState(x.state)}</Chip><span className="text-[12px] text-muted-text">{fmtDateTime(x.at)}</span></li>)}
+                    </ol>
+                    {cited(a.id)}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
+    </div>
   );
 }
 

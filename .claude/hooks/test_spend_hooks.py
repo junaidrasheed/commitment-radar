@@ -27,6 +27,10 @@ CASES = [
     ("python3 - <<'EOF'\nprint('npm run eval')\nEOF", None),
     ("cat > notes.md <<EOF\nthen run npm run record\nEOF", None),
     ('git commit -m "docs: explain npm run eval"', None),
+    ("npm run agent -- classification", "agent"),
+    ("npx tsx --conditions=react-server scripts/agent-probe.ts discovery", "agent"),
+    ("sed -n 1,20p scripts/agent-probe.ts", None),
+    ("for a in discovery deadline; do npm run agent -- $a 2>&1 | tail -3; done", "agent"),
     ("npm run evaluate", None),
     ("npm run check", None),
 ]
