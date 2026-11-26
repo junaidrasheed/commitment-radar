@@ -412,6 +412,12 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** dedupe only; keeping the strict behaviour.
 - **Consequences:** `specs/10` §1.3, `specs/12` §8, `specs/14` §1.7–§1.8 updated.
 
+## D-066 — Spend hook logs only real runs; local runs logged as $0
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("fix spend hook first")
+- **Context:** the budget hooks matched any command that mentioned `npm run eval`, `scripts/eval.ts` or `scripts/record-run.ts` (reading or grepping a file, text in a heredoc), and the post-run hook logged the newest old report even when nothing ran — fake rows appeared in `eval/SPEND.md` several times. Local Ollama runs (D-061) were logged with an unknown cost.
+- **Decision:** one shared detector (`.claude/hooks/common.py`) matches only commands that execute the eval or recorder (after removing quoted text and heredocs; leading `cd`, env assignments and `time` allowed). The pre-run guard still asks when such a command is hidden in `sh -c`, `bash -c`, `xargs` or `eval`. The post-run hook logs only a report or recording not already in the log. Eval reports record `gateway: organizer | local` (no URL); local runs go to `eval/reports/local/` (git-ignored) and are logged as $0.00, labelled local.
+- **Consequences:** `specs/16` §2–§3 updated; the guard message now cites the $25 budget (D-062).
+
 ---
 
 ## Open decisions

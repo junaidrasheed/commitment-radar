@@ -6,7 +6,7 @@ import { RunEvent } from "@/lib/schemas";
 import { AnswerKey } from "@/lib/schemas/eval";
 import { applyRun, emptyOverlay } from "@/lib/state/reducer";
 import { parseRecording, replayTo } from "@/lib/state/replay";
-import { runEval, summaryLine } from "@/scripts/eval-core";
+import { gatewayKind, runEval, summaryLine } from "@/scripts/eval-core";
 import { toRecording } from "@/scripts/record-run";
 import { agentLlm, final, type Handlers } from "../state/scenario";
 import { t1Handlers } from "../state/t1.scenario";
@@ -32,6 +32,17 @@ describe("eval (specs/16 §3) with a scripted model", () => {
     // 3 calls per scripted run: T2 (0 + 45 ≤ 50) and T3 (3 + 45 ≤ 50) start; T5 (6 + 45 > 50) does not.
     expect(report.runs.map((r) => r.sourceId)).toEqual(["T2", "T3"]);
     expect(report.aborted).toBe(true);
+  });
+});
+
+describe("gateway kind (specs/16 §3, D-066)", () => {
+  it("only a gateway on this machine counts as local", () => {
+    for (const u of ["http://localhost:11434/v1", "http://127.0.0.1:4000", "http://[::1]:11434/v1", "http://ollama.localhost/v1"]) expect(gatewayKind(u)).toBe("local");
+    for (const u of ["https://gateway.example.com/v1", "https://localhost.example.com", "not a url"]) expect(gatewayKind(u)).toBe("organizer");
+  });
+  it("reports default to the organizer gateway", async () => {
+    const { report } = await runEval({ llm: agentLlm(noop), sources: ["T2"], maxLlmCalls: 50, toolMode: "native", commit: "abc1234", env: {}, sleep: async () => {} });
+    expect(report.gateway).toBe("organizer");
   });
 });
 

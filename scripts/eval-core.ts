@@ -13,15 +13,26 @@ import { AnswerKey } from "@/lib/schemas/eval";
 import { applyRun, emptyOverlay } from "@/lib/state/reducer";
 import { WorkflowRun } from "@/lib/state/runner";
 
+export type Gateway = "organizer" | "local";
+/** "local" when the gateway runs on this machine (D-061, D-066); only the kind is recorded, never the URL. */
+export function gatewayKind(baseURL: string): Gateway {
+  try {
+    const host = new URL(baseURL).hostname.replace(/^\[|\]$/g, "");
+    return host === "localhost" || host === "127.0.0.1" || host === "::1" || host.endsWith(".localhost") ? "local" : "organizer";
+  } catch {
+    return "organizer";
+  }
+}
+
 export type EvalReport = {
-  commit: string; promptVersion: string; model: string; toolMode: ToolMode | "auto"; startedAt: string; durationMs: number;
+  commit: string; promptVersion: string; model: string; gateway: Gateway; toolMode: ToolMode | "auto"; startedAt: string; durationMs: number;
   runs: { sourceId: string; runId: string; status: string; llmCalls: number; toolCalls: number; estimatedCostUsd: number | null; steps: { id: string; ms: number; llmCalls: number; toolCalls: number; status: string }[] }[];
   accuracy: AccuracyReport; totalLlmCalls: number; totalEstimatedCostUsd: number | null; aborted: boolean;
 };
 
 export type EvalOptions = {
   /** One client, or a per-agent picker (model tiers); `model` labels the report and run headers. */
-  llm: LlmClient | LlmFor; model?: string; sources: string[]; maxLlmCalls: number; toolMode: ToolMode | "auto"; commit: string;
+  llm: LlmClient | LlmFor; model?: string; gateway?: Gateway; sources: string[]; maxLlmCalls: number; toolMode: ToolMode | "auto"; commit: string;
   env?: Record<string, string | undefined>; sleep?: (ms: number) => Promise<void>; now?: () => number; log?: (line: string) => void;
 };
 
@@ -64,7 +75,7 @@ export async function runEval(o: EvalOptions, root = process.cwd()): Promise<{ r
   }
 
   const report: EvalReport = {
-    commit: o.commit, promptVersion: PROMPT_VERSION, model: modelLabel(o), toolMode: o.toolMode, startedAt: new Date(started).toISOString(), durationMs: now() - started,
+    commit: o.commit, promptVersion: PROMPT_VERSION, model: modelLabel(o), gateway: o.gateway ?? "organizer", toolMode: o.toolMode, startedAt: new Date(started).toISOString(), durationMs: now() - started,
     runs, accuracy: totals(reports), totalLlmCalls: total, totalEstimatedCostUsd: cost === null ? null : Math.round(cost * 10000) / 10000, aborted,
   };
   return { report, logs };

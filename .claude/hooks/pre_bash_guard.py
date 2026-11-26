@@ -11,7 +11,7 @@
 import re
 import shlex
 
-from common import HOOKS, SECRET_ENV_NAMES, emit, npm_scripts, pre_decision, read_payload, run
+from common import HOOKS, SECRET_ENV_NAMES, emit, maybe_hidden_spend_command, npm_scripts, pre_decision, read_payload, run, spend_command
 
 payload = read_payload()
 cmd = ((payload.get("tool_input") or {}).get("command") or "").strip()
@@ -76,8 +76,8 @@ for segment in re.split(r"&&|\|\||;|\||(?<![>&])&(?![>&])", cmd):
         pre_decision("deny", f"Not an approved dependency: {', '.join(blocked)}. Adding packages needs the owner's approval and a DECISIONS.md entry, then a line in .claude/hooks/allowed-deps.txt (AGENTS.md §3, D-049).")
 
 # --- Budget --------------------------------------------------------------------------------
-if re.search(r"npm\s+run\s+(eval|record)\b|scripts/(eval|record-run)\.ts", cmd):
-    pre_decision("ask", "This spends the ~$5–10 model budget (Q-5, D-037). Confirm the run is needed, that call caps are set, and note the spend in eval/SPEND.md (the post-run hook appends it).")
+if spend_command(cmd) or maybe_hidden_spend_command(cmd):
+    pre_decision("ask", "This may spend the one-off $25 model budget (Q-5, D-062; free on a local model, D-061). Confirm the run is needed and that call caps are set; the post-run hook logs it in eval/SPEND.md (D-066).")
 
 # --- Commit gate ---------------------------------------------------------------------------
 if re.search(r"(^|[\s;&|(])git\s+commit\b", cmd) and "check" in npm_scripts():

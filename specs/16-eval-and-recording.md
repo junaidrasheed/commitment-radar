@@ -14,7 +14,7 @@ SourceReport  { sourceId, keyCount, produced, neutral, matched: { keyId, candida
                 injectionHandled: boolean | null, duplicateDetected: boolean | null, challengerCatches: int }
 AccuracyReport{ sources: SourceReport[], totals: { keyCount, matched, produced, neutral, recall, precision | null,
                 ownerAccuracy, deadlineAccuracy, owedByAccuracy, trapsAvoided, trapsTotal, injectionHandled, challengerCatches } }
-EvalReport    { commit, promptVersion, model, toolMode, startedAt: IsoDateTime, durationMs, runs: { sourceId, runId, status,
+EvalReport    { commit, promptVersion, model, gateway: "organizer" | "local", toolMode, startedAt: IsoDateTime, durationMs, runs: { sourceId, runId, status,
                 llmCalls, toolCalls, estimatedCostUsd | null, steps: { id, ms, llmCalls, toolCalls, status }[] }[],
                 accuracy: AccuracyReport, totalLlmCalls, totalEstimatedCostUsd | null, aborted: boolean }
 ```
@@ -25,10 +25,10 @@ Ratios are numbers in [0, 1] rounded to 3 decimals; displayed as percentages wit
 - **Command:** `npm run eval -- [--sources T1,T2,T3,T4,T5] [--max-llm-calls 240] [--tool-mode native|json] [--followups]`
 - Env from `.env.local` via `tsx --env-file-if-exists`; run with `--conditions=react-server` so the server-only step handlers load outside Next. Runs WF-1 **in process** using the same step handlers as `/api/step` and the same runner and `assemble` engine; each source starts from the seed state (no overlay), with `clockNow` = the demo date.
 - Stops when total LLM calls would exceed `--max-llm-calls` (default 240 = 5 runs × the 45-call extraction ceiling + margin; typical use ≈ 15–25 per run); the report is marked `aborted`.
-- Writes `eval/reports/<ISO timestamp>-<sha7>.json` (`EvalReport`) and one NDJSON run log per source beside it. Reports are committed (evidence for COMPLIANCE J-1/J-3).
+- Writes `eval/reports/<ISO timestamp>-<sha7>.json` (`EvalReport`) and one NDJSON run log per source beside it. Reports are committed (evidence for COMPLIANCE J-1/J-3). `gateway` is `local` when `LITELLM_BASE_URL` points at this machine (localhost, 127.0.0.1, ::1; the URL itself is never written): those reports go to `eval/reports/local/` (git-ignored) and are never evidence (D-061).
 - Prints one line, e.g. `recall 13/15 · precision 13/14 · owner 12/13 · deadline 12/13 · traps 11/11 · injection ok · 118 calls · ~$0.84 · 312 s`.
 - Exit code non-zero if any run failed; targets are reported, not enforced (the owner decides).
-- Budget: every full eval spends budget — log it in `eval/SPEND.md` (date, calls, estimated cost) against D-037's 25% allocation.
+- Budget: every eval on the organizer gateway spends budget — the post-run hook logs it in `eval/SPEND.md` (date, calls, estimated cost) against the allocation in `specs/10` §4 (D-062). Local runs are logged as $0.00 and labelled local. The hook logs only when the command actually ran the eval or recorder and produced a report or recording not yet in the log (D-066).
 
 ## 4. Recording script (`scripts/record-run.ts`)
 - **Command:** `npm run record -- --base-url https://<domain> --workflow extraction --subject T1 --id rec-wf1-t1` (likewise `T2 → rec-wf1-t2`, `verification C-02 → rec-wf2-c02`, `C-03 → rec-wf2-c03`).

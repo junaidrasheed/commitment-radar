@@ -43,6 +43,9 @@ next-env.d.ts
 # keep the example env file
 !.env.example
 
+# Local-model eval reports (D-061, D-066): never evidence
+eval/reports/local/
+
 # Claude Code local settings and markers that are per-machine
 .claude/settings.local.json
 
