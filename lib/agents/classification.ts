@@ -10,8 +10,8 @@ import type { AgentDef, ItemError } from "./types";
 
 export const classification: AgentDef<ClassifyInput, ClassificationOutput, ClassificationResult> = {
   id: "classification",
-  tools: ["get_segments", "search_source"],
-  toolCap: 4,
+  tools: [], // D-069: the transcript and spans are in its input
+  toolCap: 0,
   maxTokens: 8000,
   output: ClassificationOutput,
   render: ({ input, ctx }) => {
@@ -54,6 +54,7 @@ export const classification: AgentDef<ClassifyInput, ClassificationOutput, Class
       const rule = isCandidate(s.speechAct, s.acceptance.status);
       if (rule !== s.isCandidate) corrections.push({ spanId: s.spanId, field: "isCandidate", from: String(s.isCandidate), to: String(rule) });
       if (rule && s.proposedCriteria.length === 0) { itemErrors.push({ itemRef: s.spanId, reason: "a commitment needs 1–3 proposed completion criteria" }); continue; }
+      if (rule && (s.title === "" || s.action === "")) { itemErrors.push({ itemRef: s.spanId, reason: "a commitment needs a title and an action" }); continue; }
       got.set(s.spanId, {
         spanId: s.spanId, statement: span.evidence, speakerLabel: span.speakerLabel, speechAct: s.speechAct, condition, trigger,
         acceptance: { status: s.acceptance.status, evidence: accEvidence }, isCandidate: rule, title: s.title, action: s.action,

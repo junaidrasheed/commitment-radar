@@ -17,3 +17,6 @@ Appended automatically after `npm run eval` and `npm run record` (specs/16 §3, 
 | 2026-11-26T18:28 | agent test (challenger) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-26-38-581Z-challenger.json | 4 | 0.0000 |
 | 2026-11-26T18:28 | agent test (verification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-27-06-069Z-verification.json | 7 | 0.0000 |
 | 2026-11-26T18:28 | agent test (drafting) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T13-27-24-037Z-drafting.json | 4 | 0.0000 |
+| 2026-11-26T19:06 | agent test (classification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T14-06-42-864Z-classification.json | 2 | 0.0000 |
+| 2026-11-26T19:08 | agent test (classification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T14-08-51-726Z-classification.json | 1 | 0.0000 |
+| 2026-11-26T19:12 | eval (local model, not the organizer key) | eval/reports/local/2026-11-26T14-09-18-983Z-61a21b0.json | 25 | 0.0000 |

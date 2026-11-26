@@ -27,13 +27,15 @@ export const ClassifiedSpanResult = z
     trigger: Trigger.nullable(),
     acceptance: Acceptance,
     isCandidate: z.boolean(),
-    title: Text80,
-    action: Text200,
+    // Empty for non-candidates (D-064); a candidate needs both.
+    title: z.union([Text80, z.literal("")]),
+    action: z.union([Text200, z.literal("")]),
     proposedCriteria: z.array(Text200).max(3),
     certainty: Certainty,
     reason: Text200,
   })
-  .refine((s) => !s.isCandidate || s.proposedCriteria.length >= 1, "a candidate needs 1–3 proposed criteria");
+  .refine((s) => !s.isCandidate || s.proposedCriteria.length >= 1, "a candidate needs 1–3 proposed criteria")
+  .refine((s) => !s.isCandidate || (s.title !== "" && s.action !== ""), "a candidate needs a title and an action");
 
 export const UpdateProposalResult = z.strictObject({
   commitmentId: CommitmentId, kind: UpdateKind, proposedChange: Text200, newDeadline: Deadline.nullable(), evidence: Evidence,

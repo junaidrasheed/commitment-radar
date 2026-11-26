@@ -433,6 +433,14 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** a separate Evidence page in the navigation; leaving it inside verification results.
 - **Consequences:** no new data or tools; `specs/15` §3.5 updated.
 
+## D-069 — The Classifier has no tools
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (chose "Remove its tools")
+- **Context:** the Classifier's input already contains the full transcript and the spans, yet it was offered `get_segments` and `search_source`. On the local model (D-061) it wrote its whole answer plus a tool call in one response; the gateway (Ollama) kept only the tool call, so the answer was lost and the agent then looped on repeat calls until its call cap (single-agent test, D-067).
+- **Decision:** the Classifier gets no tools: T 0, C 2 (the answer and one repair). Quotes are still verified by its post-check against the transcript.
+- **Alternatives:** forcing the JSON action protocol for it (the model could still loop on tool requests).
+- **Consequences:** no tool loop is possible; on the organizer key each extraction run saves one or two Sonnet calls. `specs/10` §3.3 updated; the WF-1 call cap (45) is unchanged.
+- **Result (local qwen2.5:7b):** the Classifier completes in one call; the first full T1 run on the local model completed end to end (25 calls; 1/5 found — the Scout's recall and the Timekeeper skipping the date tool are the 7B model's limits). The fix also exposed that `ClassifiedSpanResult` still required a title for non-candidates (now aligned with D-064) and the runner's validation error now names the failing field.
+
 ---
 
 ## Open decisions

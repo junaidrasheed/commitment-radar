@@ -6,7 +6,7 @@ export const WORKFLOW_CAPS: Record<Workflow, number> = { extraction: 45, verific
 
 /** Tool caps per agent (specs/10 §3); step cap = toolCap + 2. */
 export const TOOL_CAPS: Record<AgentId, number> = {
-  supervisor: 3, discovery: 6, classification: 4, contextInvestigator: 6, ownership: 6, deadline: 6, challenger: 8,
+  supervisor: 3, discovery: 6, classification: 0, contextInvestigator: 6, ownership: 6, deadline: 6, challenger: 8,
   verification: 8, drafting: 3, riskEscalation: 6,
 };
 export const stepCap = (agent: AgentId) => TOOL_CAPS[agent] + 2;

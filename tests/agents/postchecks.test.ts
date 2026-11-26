@@ -5,7 +5,7 @@ import { runTool } from "@/lib/tools/registry";
 import { resolveDate } from "@/lib/engines/dates";
 import { lookupPerson } from "@/lib/engines/directory";
 import { data } from "@/lib/server/data";
-import type { ClassifiedSpanResult } from "@/lib/schemas";
+import { ClassifiedSpanResult } from "@/lib/schemas";
 import { cand, cspan, vspan } from "../fixtures";
 import { ctxFor } from "./fakeLlm";
 
@@ -40,6 +40,16 @@ describe("classification", () => {
     expect(r.result.spans[0]).toMatchObject({ isCandidate: true, condition: null, statement: { segmentId: "T1-004" }, speakerLabel: "Maya" });
     expect(r.itemErrors.map((e) => e.itemRef)).toEqual(["SP-001.condition", "SP-002"]);
     expect(r.result.spans[1]).toMatchObject({ spanId: "SP-002", speechAct: "unclear", isCandidate: false });
+  });
+  it("a span the rule makes a candidate needs a title and action (D-064)", () => {
+    const span = { spanId: "SP-001", speechAct: "promise", condition: null, trigger: null, acceptance: { status: "not_applicable", segmentId: null, quote: null },
+      isCandidate: false, title: "", action: "", proposedCriteria: ["Review held"], certainty: "low", reason: "r" } as const;
+    const nonCandidate = { ...span, spanId: "SP-002", speechAct: "discussion", proposedCriteria: [] } as const;
+    const r = AGENTS.classification.postCheck({ spans: [span, nonCandidate], updateProposals: [], notes: "" },
+      { input: { plan: { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "r" }, spans: [vspan("SP-001", "T1-004"), vspan("SP-002", "T1-001")], projectCommitments: [] }, ctx: t1, ledger: [] });
+    expect(r.itemErrors.find((e) => e.itemRef === "SP-001")?.reason).toBe("a commitment needs a title and an action");
+    expect(r.result.spans[1]).toMatchObject({ spanId: "SP-002", isCandidate: false, title: "" });
+    expect(ClassifiedSpanResult.safeParse(r.result.spans[1]).success).toBe(true);
   });
 });
 

@@ -257,7 +257,12 @@ export class WorkflowRun {
         let ev = { ...e, runId: this.run.id, t: stepStart + e.t, seq: this.run.events.length } as RunEvent;
         if (ev.type === "output") {
           const schema = OUTPUT_SCHEMAS[d.id];
-          if (schema && !schema.safeParse(ev.output).success) { failure = appError("OUTPUT_INVALID", "The step output failed validation in the browser"); continue; }
+          const check = schema?.safeParse(ev.output);
+          if (check && !check.success) {
+            const issue = check.error.issues[0];
+            failure = appError("OUTPUT_INVALID", `The step output failed validation in the browser${issue ? ` (${issue.path.join(".")}: ${issue.message})` : ""}`.slice(0, 200));
+            continue;
+          }
         }
         if (ev.type === "step_completed" && failure) ev = { ...ev, type: "step_failed", error: failure } as unknown as RunEvent;
         if (ev.type === "step_failed") failure = ev.error;

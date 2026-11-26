@@ -82,8 +82,8 @@ Caps: **T** = max tool calls; **C** = max LLM calls for the step (T + 2 for the 
 
 ### 3.3 Classification — WF-1, MUST
 - **Purpose:** decide what each span is and describe the action.
-- **Input:** discovered spans, plan.
-- **Tools:** `get_segments`, `search_source`. **T 4, C 6.**
+- **Input:** discovered spans, plan, and the full transcript (segments with IDs).
+- **Tools:** none (D-069): everything it needs is in its input. **T 0, C 2** (the answer and one repair).
 - **Output `ClassificationOutput`** (`specs/11` §5): per span speech act, condition/trigger/acceptance (each with segment ID and quote), `isCandidate`, title (≤ 80), action, 1–3 proposed criteria, certainty, reason; with FOLLOWUP_UPDATES (S) also update proposals.
 - **Post-checks:** `isCandidate` must equal the deterministic candidate rule for the speech act and acceptance (ARCHITECTURE §9) — mismatches are corrected by code and noted; evidence quotes verified; every span classified exactly once.
 - **Failure:** step failure stops the run (retryable).
