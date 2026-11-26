@@ -51,6 +51,15 @@ describe("classification", () => {
     expect(r.result.spans[1]).toMatchObject({ spanId: "SP-002", isCandidate: false, title: "" });
     expect(ClassifiedSpanResult.safeParse(r.result.spans[1]).success).toBe(true);
   });
+  it("reads a null or omitted acceptance as not applicable (D-064 amendment)", () => {
+    const base = { spanId: "SP-001", speechAct: "promise", condition: null, trigger: null, isCandidate: true, title: "Send the plan", action: "Send the plan", proposedCriteria: ["Plan sent"], certainty: "high", reason: "r" } as const;
+    const parsed = AGENTS.classification.output.parse({ spans: [{ ...base, acceptance: null }, { ...base, spanId: "SP-002" }], updateProposals: [], notes: "" });
+    const r = AGENTS.classification.postCheck(parsed,
+      { input: { plan: { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "r" }, spans: [vspan("SP-001", "T1-015"), vspan("SP-002", "T1-004")], projectCommitments: [] }, ctx: t1, ledger: [] });
+    expect(r.itemErrors).toEqual([]);
+    expect(r.result.spans.map((x: ClassifiedSpanResult) => x.acceptance)).toEqual([{ status: "not_applicable", evidence: null }, { status: "not_applicable", evidence: null }]);
+    expect(r.result.spans.every((x: ClassifiedSpanResult) => x.isCandidate)).toBe(true);
+  });
 });
 
 describe("ownership", () => {

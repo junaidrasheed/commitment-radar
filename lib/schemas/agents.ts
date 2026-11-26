@@ -39,7 +39,7 @@ export const ClassifiedSpan = z.strictObject({
   speechAct: SpeechAct,
   condition: z.strictObject({ text: Text200, segmentId: SegmentId, quote: z.string().min(1), date: IsoDate.nullable().default(null) }).nullable().default(null),
   trigger: z.strictObject({ text: Text200, segmentId: SegmentId, quote: z.string().min(1) }).nullable().default(null),
-  acceptance: z.strictObject({ status: AcceptanceStatus, segmentId: SegmentId.nullable().default(null), quote: z.string().nullable().default(null) }),
+  acceptance: z.strictObject({ status: AcceptanceStatus, segmentId: SegmentId.nullable().default(null), quote: z.string().nullable().default(null) }).nullable().default(null),
   isCandidate: z.boolean(),
   // Empty is allowed for non-candidates (D-064); candidates need both.
   title: z.union([Text80, z.literal("")]).default(""),

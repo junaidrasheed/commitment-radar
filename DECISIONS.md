@@ -404,6 +404,7 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Decision:** after a schema failure the runtime validates each element of the output's top-level arrays on its own; invalid elements are item errors (repair once, then dropped with a visible `dropped` event, the existing item fallback). Only a wrong overall shape fails the step. Omitted nullable fields default to `null`; `ClassifiedSpan.title`/`action` may be empty when the span is not a candidate.
 - **Alternatives:** only relaxing those fields; keeping strict whole-step failure and testing with a larger local model.
 - **Consequences:** a weak answer costs an item, not a run. Dropped items are visible in the run view and count against recall in the eval. `specs/10` §1.4, `specs/11` §5 and `specs/12` §8 updated.
+- **Amendment (2026-11-26, owner: "fix the classifier"):** the longer T1 run on the local model lost two commitments the Scout had found because the Classifier wrote `"acceptance": null` for statements with no acceptance; the repair did not fix it and the items fell back to unclassified. `ClassifiedSpan.acceptance` may now be null or omitted and is read as `not_applicable` (`specs/11` §5).
 
 ## D-065 — Identical repeat tool calls are not re-run; one last chance after the tool budget
 - **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (chose "Dedupe + one last chance")

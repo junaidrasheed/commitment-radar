@@ -45,19 +45,21 @@ export const classification: AgentDef<ClassifyInput, ClassificationOutput, Class
         if (typeof ev === "string") itemErrors.push({ itemRef: `${s.spanId}.trigger`, reason: ev });
         else trigger = { text: s.trigger.text, evidence: ev };
       }
+      // Null or omitted acceptance reads as not applicable (specs/11 §5, D-064 amendment).
+      const acc = s.acceptance ?? { status: "not_applicable" as const, segmentId: null, quote: null };
       let accEvidence = null;
-      if (s.acceptance.segmentId && s.acceptance.quote) {
-        const ev = verifyQuote(ctx, s.acceptance.segmentId, s.acceptance.quote, "acceptance");
+      if (acc.segmentId && acc.quote) {
+        const ev = verifyQuote(ctx, acc.segmentId, acc.quote, "acceptance");
         if (typeof ev === "string") itemErrors.push({ itemRef: `${s.spanId}.acceptance`, reason: ev });
         else accEvidence = ev;
       }
-      const rule = isCandidate(s.speechAct, s.acceptance.status);
+      const rule = isCandidate(s.speechAct, acc.status);
       if (rule !== s.isCandidate) corrections.push({ spanId: s.spanId, field: "isCandidate", from: String(s.isCandidate), to: String(rule) });
       if (rule && s.proposedCriteria.length === 0) { itemErrors.push({ itemRef: s.spanId, reason: "a commitment needs 1–3 proposed completion criteria" }); continue; }
       if (rule && (s.title === "" || s.action === "")) { itemErrors.push({ itemRef: s.spanId, reason: "a commitment needs a title and an action" }); continue; }
       got.set(s.spanId, {
         spanId: s.spanId, statement: span.evidence, speakerLabel: span.speakerLabel, speechAct: s.speechAct, condition, trigger,
-        acceptance: { status: s.acceptance.status, evidence: accEvidence }, isCandidate: rule, title: s.title, action: s.action,
+        acceptance: { status: acc.status, evidence: accEvidence }, isCandidate: rule, title: s.title, action: s.action,
         proposedCriteria: rule ? s.proposedCriteria.slice(0, 3) : [], certainty: s.certainty, reason: s.reason,
       });
     }
