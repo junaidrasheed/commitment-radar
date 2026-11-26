@@ -35,6 +35,7 @@ Every agent has a unique one-word name, a one-line role and an avatar: a solid b
 **Provenance tags** (which agents worked on a record) are derived only from what the record shows, never assumed (honest-demo rule):
 - Candidate, and a commitment confirmed from one: Scout and Classifier always; Investigator if it has context facts; Attributor unless owner resolution failed; Timekeeper unless deadline resolution failed; Skeptic if it has a challenge result.
 - Commitment: Auditor if a verification record from an agent run (`runId` set) exists for it; Scribe if an agent-run draft (`runId` set) exists for it or its candidate.
+- Each tag says what that agent did **on this record** (D-073), built only from what the record stores: Scout — the statement it found and its segment; Classifier — the speech act and certainty; Investigator — the context facts and answers; Attributor — the owner, basis and certainty (or why it stayed unresolved); Timekeeper — the deadline phrase and the date it resolved to (or why not); Skeptic — its verdict and reason; Auditor — the verdict and rationale of the latest agent verification; Scribe — the draft's subject and recipient. The general role description stays in the run view and the agent table.
 - Records with none of these (the bundled commitments C-01…C-10, manager attestations, bundled verifications) show no agent tags; the detail drawer says "Tracked before the demo — no agent has worked on it yet".
 
 ## 2. Tool catalogue (read-only, deterministic)

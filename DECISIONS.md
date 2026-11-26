@@ -462,6 +462,12 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** original bot characters (most memorable, unreadable at stack size, needs faces); two-letter monograms (legible, says less about the role).
 - **Consequences:** `specs/10` §1a, `specs/15` §3.1 and `DESIGN.md` §5 updated. Supersedes D-060's avatar look; names, roles and provenance rules unchanged.
 
+## D-073 — Agent tags say what each agent did on this record
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("shouldn't it display which agent verified which on this commitment?")
+- **Context:** the agent tags' tooltips (D-060) showed each agent's general role, identical on every row, so they said nothing about the commitment in front of the manager.
+- **Decision:** tooltips and the drawer's "Worked on by" list show each agent's contribution to that record, built only from stored fields (statement, speech act, context facts, owner proposal, deadline proposal, challenge, agent verification, draft) — `specs/10` §1a. The general role stays in the run view and the agent table.
+- **Consequences:** no data changes; `specs/10` §1a and `specs/15` §3.1, §3.4 updated.
+
 ---
 
 ## Open decisions

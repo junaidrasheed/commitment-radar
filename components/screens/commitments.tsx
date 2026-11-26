@@ -14,7 +14,9 @@ import { artifacts, clientById, people, projectById, projects, recordedFor, sour
 import { fmtDateTime, fmtDeadline, isClientPerson, ownerName, personName, STATE } from "@/lib/client/format";
 import { EvidenceQuote } from "../evidence";
 import { Button, Card, Chip, Empty, Field, inputCls, Modal, PageHeader, ReasonButton, RiskChip, StateChip } from "../ui";
-import { AgentName, AgentStack, agentsForCommitment } from "../agents";
+import { AgentAvatar, CommitmentAgents, agentsForCommitment } from "../agents";
+import { commitmentContributions } from "@/lib/client/contributions";
+import { AGENT } from "@/lib/client/format";
 
 const METRIC_LABEL: Record<string, string> = {
   open: "Open", dueSoon: "Due soon", overdue: "Overdue", doneWithoutProof: "Done without proof", verifiedThisWeek: "Verified this week", owedByClients: "Owed by clients",
@@ -70,7 +72,7 @@ export function CommitmentsScreen({ openId }: { openId?: string }) {
                 const src = c.evidence[0] ? sourceById(c.evidence[0].sourceId) : undefined;
                 return (
                   <tr key={c.id} className="hover:bg-bg">
-                    <td className="px-3 py-2"><span className="flex items-center justify-between gap-2"><Link id={`row-${c.id}`} href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link><AgentStack agents={agentsForCommitment(s.eff, c)} /></span></td>
+                    <td className="px-3 py-2"><span className="flex items-center justify-between gap-2"><Link id={`row-${c.id}`} href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link><CommitmentAgents eff={s.eff} c={c} /></span></td>
                     <td className="px-3 py-2">{ownerName(c.owner) ?? <span className="text-critical-text">No owner</span>}{c.owner.personId && isClientPerson(c.owner.personId) && <> <Chip tone="info">client</Chip></>}</td>
                     <td className="px-3 py-2">{p?.name} · {p && clientById(p.clientId)?.name}</td>
                     <td className="px-3 py-2" title={c.deadline.phrase ?? undefined}>{fmtDeadline(c.deadline)}</td>
@@ -87,7 +89,7 @@ export function CommitmentsScreen({ openId }: { openId?: string }) {
               <li key={c.id} className="rounded-[10px] border border-border bg-surface p-3">
                 <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
                 <p className="text-[12.5px] text-muted-text">{ownerName(c.owner) ?? "No owner"} · due {fmtDeadline(c.deadline)}</p>
-                <div className="mt-1 flex items-center gap-1"><StateChip state={c.state} /><RiskChip level={r.level} /><span className="ml-auto"><AgentStack agents={agentsForCommitment(s.eff, c)} /></span></div>
+                <div className="mt-1 flex items-center gap-1"><StateChip state={c.state} /><RiskChip level={r.level} /><span className="ml-auto"><CommitmentAgents eff={s.eff} c={c} /></span></div>
               </li>
             ))}
           </ul>
@@ -142,7 +144,7 @@ function CommitmentDetail({ c }: { c: Commitment }) {
         <Dialog.Title className="text-[22px] font-semibold">{c.title}</Dialog.Title>
         <div className="mt-2 flex flex-wrap gap-1.5"><StateChip state={c.state} attested={latest?.method === "manager_attestation"} /><RiskChip level={r.level} count={r.flags.length} />{c.owedBy === "client" && <Chip tone="info">Owed by the client</Chip>}</div>
         {c.stateReason && <p className="mt-1 text-[13px] text-muted-text">{c.stateReason}</p>}
-        <WorkedOnBy agents={agentsForCommitment(s.eff, c)} />
+        <WorkedOnBy agents={agentsForCommitment(s.eff, c)} notes={commitmentContributions(c, s.eff)} />
       </header>
 
       <Card title="What was promised">
@@ -308,13 +310,21 @@ function EditForm({ c, open, onClose, onDone }: { c: Commitment; open: boolean; 
 
 
 /** specs/15 §3.4 — the agents that worked on this commitment, or why there are none. */
-function WorkedOnBy({ agents }: { agents: ReturnType<typeof agentsForCommitment> }) {
+function WorkedOnBy({ agents, notes }: { agents: ReturnType<typeof agentsForCommitment>; notes: ReturnType<typeof commitmentContributions> }) {
+  if (agents.length === 0) {
+    return <p data-testid="agent-tags" data-agents="" className="mt-3 text-[13px] text-muted-text">Worked on by — tracked before the demo; no agent has worked on it yet.</p>;
+  }
   return (
-    <div data-testid="agent-tags" data-agents={agents.join(" ")} className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[13px]">
-      <span className="text-muted-text">Worked on by</span>
-      {agents.length === 0
-        ? <span className="text-muted-text">— tracked before the demo; no agent has worked on it yet.</span>
-        : agents.map((a) => <AgentName key={a} agent={a} />)}
+    <div data-testid="agent-tags" data-agents={agents.join(" ")} className="mt-3 rounded-[10px] border border-border bg-bg px-3 py-2 text-[13px]">
+      <p className="mb-1 text-[12px] font-medium uppercase tracking-wide text-muted-text">Worked on by</p>
+      <ul className="space-y-1.5">
+        {agents.map((a) => (
+          <li key={a} className="flex items-start gap-2">
+            <AgentAvatar agent={a} size="xs" className="mt-px" />
+            <span><span className="font-medium">{AGENT[a]}</span>{notes[a] && <span className="text-muted-text"> — {notes[a]}</span>}</span>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

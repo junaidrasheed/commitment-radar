@@ -10,7 +10,7 @@ import { fmtClock, fmtDateTime, fmtDeadline, ownerName } from "@/lib/client/form
 import { Card, Empty, InfoTip, PageHeader, ReasonButton, RiskChip, StateChip, CandidateChip } from "../ui";
 import { ResetDialog } from "../shell";
 import { artifacts, sources } from "@/lib/client/data";
-import { AgentStack, agentsForCandidate, agentsForCommitment } from "../agents";
+import { CandidateAgents, CommitmentAgents } from "../agents";
 
 const CARDS: { key: keyof Omit<Metrics, "headline" | "atRisk">; label: string; def: string; href: string; tone?: string }[] = [
   { key: "open", label: "Open", def: "Commitments that are open, in progress, blocked or disputed.", href: "/commitments?metric=open" },
@@ -78,7 +78,7 @@ export function OverviewScreen() {
                 <li key={c.id} className="py-2">
                   <div className="flex items-start justify-between gap-2">
                     <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
-                    <span className="flex items-center gap-2"><AgentStack agents={agentsForCommitment(s.eff, c)} /><RiskChip level={r.level} count={r.flags.length} /></span>
+                    <span className="flex items-center gap-2"><CommitmentAgents eff={s.eff} c={c} /><RiskChip level={r.level} count={r.flags.length} /></span>
                   </div>
                   <p className="text-[12.5px] text-muted-text">{ownerName(c.owner) ?? "No owner"} · due {fmtDeadline(c.deadline)}</p>
                   <p className="text-[12.5px]">{r.flags.map((f) => f.reason).join(" · ")}</p>
@@ -96,7 +96,7 @@ export function OverviewScreen() {
                     <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
                     <p className="text-[12.5px] text-muted-text">{c.doneReport ? `Reported done ${fmtDateTime(c.doneReport.at)}` : "Disputed by verification"}</p>
                   </div>
-                  <span className="flex items-center gap-2"><AgentStack agents={agentsForCommitment(s.eff, c)} /><StateChip state={c.state} /></span>
+                  <span className="flex items-center gap-2"><CommitmentAgents eff={s.eff} c={c} /><StateChip state={c.state} /></span>
                 </li>
               ))}
             </ul>
@@ -108,7 +108,7 @@ export function OverviewScreen() {
               {awaiting.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-2 py-2">
                   <Link href={`/review?candidate=${c.id}`} className="font-medium hover:underline">{c.title}</Link>
-                  <span className="flex items-center gap-2"><AgentStack agents={agentsForCandidate(s.eff, c)} /><CandidateChip status={c.status} /></span>
+                  <span className="flex items-center gap-2"><CandidateAgents eff={s.eff} c={c} /><CandidateChip status={c.status} /></span>
                 </li>
               ))}
             </ul>
@@ -120,7 +120,7 @@ export function OverviewScreen() {
               {verified.map((c) => (
                 <li key={c.id} className="flex items-center justify-between gap-2 py-2">
                   <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
-                  <span className="flex items-center gap-2"><AgentStack agents={agentsForCommitment(s.eff, c)} /><StateChip state="verified" attested={s.eff.verifications.some((v) => v.commitmentId === c.id && v.method === "manager_attestation")} /></span>
+                  <span className="flex items-center gap-2"><CommitmentAgents eff={s.eff} c={c} /><StateChip state="verified" attested={s.eff.verifications.some((v) => v.commitmentId === c.id && v.method === "manager_attestation")} /></span>
                 </li>
               ))}
             </ul>

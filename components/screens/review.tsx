@@ -13,6 +13,7 @@ import { fmtDay, fmtDeadline, isClientPerson, ownerName, personName, randomId, R
 import { EvidenceQuote } from "../evidence";
 import { Button, CandidateChip, Chip, cx, Empty, Field, inputCls, Modal, PageHeader } from "../ui";
 import { AgentName, AgentStack, agentsForCandidate } from "../agents";
+import { candidateContributions } from "@/lib/client/contributions";
 
 const TABS = [
   { id: "pending", label: "Awaiting review", match: (c: Candidate) => c.status === "pending_review", testId: "tab-pending" },
@@ -102,7 +103,7 @@ export function CandidateCard({ c }: { c: Candidate }) {
         <div>
           <h2 className="text-[17px] font-semibold">{c.title}</h2>
           <p className="text-[12.5px] text-muted-text">
-            <span className="inline-flex items-center gap-1.5 align-middle"><Chip tone="violet" icon={<Sparkles className="size-3.5" aria-hidden />}>Suggested by agents</Chip><AgentStack agents={agents} /></span>{" "}
+            <span className="inline-flex items-center gap-1.5 align-middle"><Chip tone="violet" icon={<Sparkles className="size-3.5" aria-hidden />}>Suggested by agents</Chip><AgentStack agents={agents} notes={candidateContributions(c, s.eff.drafts)} /></span>{" "}
             {src && <Link href={`/sources/${src.id}`} className="underline">{src.title} · {fmtDay(src.startedAt)}</Link>}
           </p>
         </div>

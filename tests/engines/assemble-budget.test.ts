@@ -143,6 +143,23 @@ describe("applyChallenge (specs/12 §7)", () => {
   });
 });
 
+describe("agent contributions (specs/10 §1a, D-073)", () => {
+  it("say what each agent did on this record, from stored fields only", async () => {
+    const { candidateContributions, commitmentContributions } = await import("@/lib/client/contributions");
+    const cands = assemble(t1Input()).candidates;
+    const [challenged] = applyChallenge([cands[0]!], { items: [{ candidateId: cands[0]!.id, verdict: "flag", issues: [{ field: "deadline", problem: "Afternoon is vague" }], evidence: [], reason: "r" }], notes: "" });
+    const n = candidateContributions(challenged!);
+    expect(n.discovery).toMatch(/^Found “I'll send the revised API integration plan/);
+    expect(n.ownership).toMatch(/^Owner: Omar Siddiqui \(the speaker\)/);
+    expect(n.deadline).toMatch(/^“Thursday afternoon” → /);
+    expect(n.challenger).toBe("Flagged: Afternoon is vague");
+    expect(candidateContributions(cands[4]!).ownership).toMatch(/^Owner unresolved/);
+    const c = { ...seedBase().commitments[2]!, candidateId: challenged!.id };
+    const v = { ...seedBase().verifications[0]!, id: "V-x", commitmentId: c.id, runId: "run-0a1b2c3d", verdict: "conflicting" as const, rationale: "Only an internal draft exists." };
+    expect(commitmentContributions(c, { candidates: [challenged!], verifications: [v], drafts: [] }).verification).toBe("Conflicting evidence: Only an internal draft exists.");
+  });
+});
+
 describe("agent provenance (specs/10 §1a, D-060)", () => {
   const cands = assemble(t1Input()).candidates;
   const [first, , , , last] = cands;

@@ -7,6 +7,7 @@ import type { AgentId, Candidate, Commitment } from "@/lib/schemas";
 import { candidateAgents, commitmentAgents } from "@/lib/engines/provenance";
 import type { EffectiveState } from "@/lib/engines/effective";
 import { AGENT, AGENT_ROLE } from "@/lib/client/format";
+import { candidateContributions, commitmentContributions } from "@/lib/client/contributions";
 import { Tip, cx } from "./ui";
 
 export type AgentKey = AgentId | "assemble";
@@ -38,12 +39,12 @@ export function AgentAvatar({ agent, size = "sm", className }: { agent: AgentKey
   );
 }
 
-/** Tooltip body: name, role, and "no AI" for the engine. */
-export function AgentCard({ agent }: { agent: AgentKey }) {
+/** Tooltip body: name, and what it did on this record (D-073) or, without a record, its general role. */
+export function AgentCard({ agent, note }: { agent: AgentKey; note?: string }) {
   return (
     <span className="block">
-      <span className="font-semibold">{AGENT[agent]}</span>{agent === "assemble" ? " (no AI)" : " agent"}
-      <span className="block opacity-90">{AGENT_ROLE[agent]}</span>
+      <span className="font-semibold">{AGENT[agent]}</span>{agent === "assemble" ? " (no AI)" : note ? "" : " agent"}
+      <span className="block opacity-90">{note ?? AGENT_ROLE[agent]}</span>
     </span>
   );
 }
@@ -61,11 +62,11 @@ export function AgentName({ agent, size = "xs", className }: { agent: AgentKey; 
 }
 
 /** Overlapping avatars of the agents that worked on a record; renders nothing when there are none. */
-export function AgentStack({ agents, testId = "agent-tags" }: { agents: AgentKey[]; testId?: string }) {
+export function AgentStack({ agents, notes, testId = "agent-tags" }: { agents: AgentKey[]; notes?: Partial<Record<AgentKey, string>>; testId?: string }) {
   if (agents.length === 0) return null;
   const names = agents.map((a) => AGENT[a]).join(", ");
   return (
-    <Tip content={<span className="block space-y-1.5">{agents.map((a) => <AgentCard key={a} agent={a} />)}</span>}>
+    <Tip content={<span className="block space-y-1.5">{agents.map((a) => <AgentCard key={a} agent={a} note={notes?.[a]} />)}</span>}>
       <span tabIndex={0} role="img" aria-label={`Worked on by ${names}`} data-testid={testId} data-agents={agents.join(" ")}
         className="inline-flex shrink-0 items-center rounded-full">
         {agents.map((a, i) => <AgentAvatar key={a} agent={a} size="xs" className={cx("ring-2 ring-surface", i > 0 && "-ml-1")} />)}
@@ -77,3 +78,11 @@ export function AgentStack({ agents, testId = "agent-tags" }: { agents: AgentKey
 type Eff = Pick<EffectiveState, "candidates" | "verifications" | "drafts">;
 export const agentsForCommitment = (eff: Eff, c: Commitment) => commitmentAgents(c, eff);
 export const agentsForCandidate = (eff: Eff, c: Candidate) => candidateAgents(c, eff.drafts);
+
+/** Avatar stack for a record, with each agent's contribution to it in the tooltip (D-073). */
+export function CommitmentAgents({ eff, c }: { eff: Eff; c: Commitment }) {
+  return <AgentStack agents={commitmentAgents(c, eff)} notes={commitmentContributions(c, eff)} />;
+}
+export function CandidateAgents({ eff, c }: { eff: Eff; c: Candidate }) {
+  return <AgentStack agents={candidateAgents(c, eff.drafts)} notes={candidateContributions(c, eff.drafts)} />;
+}
