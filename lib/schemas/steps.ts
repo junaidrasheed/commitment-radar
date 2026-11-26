@@ -2,7 +2,8 @@
 import { z } from "zod";
 import { CommitmentState, Certainty, OwedBy, SpeechAct, UpdateKind } from "./enums";
 import { ChallengeItem, ContextFact, DiscoveredSpan, ExtractionPlan, OwnerItem } from "./agents";
-import { CommitmentId, IsoDate, PersonId, SpanId, Text200, Text600, Text80 } from "./primitives";
+import { CandidateId, CommitmentId, IsoDate, PersonId, SpanId, Text200, Text600, Text80 } from "./primitives";
+import { Candidate, Commitment, RiskFlag } from "./records";
 import { Acceptance, Condition, Deadline, Evidence, Trigger } from "./values";
 
 const notes = Text600.or(z.literal("")).default("");
@@ -19,6 +20,8 @@ export const DiscoveryResult = z.strictObject({ spans: z.array(VerifiedSpan), in
 export const ClassifiedSpanResult = z
   .strictObject({
     spanId: SpanId,
+    statement: Evidence,
+    speakerLabel: z.string(),
     speechAct: SpeechAct,
     condition: Condition.nullable(),
     trigger: Trigger.nullable(),
@@ -67,3 +70,31 @@ export type OwnershipResultItem = z.infer<typeof OwnershipResultItem>;
 export type OwnershipResult = z.infer<typeof OwnershipResult>;
 export type DeadlineResult = z.infer<typeof DeadlineResult>;
 export type ChallengeStepResult = z.infer<typeof ChallengeStepResult>;
+
+// ---- Step inputs (specs/12 §2). Client-supplied records are re-validated here and against bundled data by the step handler.
+const Summaries = z.array(CommitmentSummary).max(50);
+export const PlanInput = z.strictObject({ projectCommitments: Summaries });
+export const DiscoverInput = z.strictObject({ plan: ExtractionPlan });
+export const ClassifyInput = z.strictObject({ plan: ExtractionPlan, spans: z.array(VerifiedSpan).max(40), projectCommitments: Summaries });
+export const ContextInput = z.strictObject({ questions: ExtractionPlan.shape.contextQuestions, candidates: z.array(ClassifiedSpanResult).max(40), projectCommitments: Summaries });
+export const OwnerInput = z.strictObject({ candidates: z.array(ClassifiedSpanResult).max(40), contextFacts: z.array(ContextFact), participantsToResolve: z.array(z.string()).max(10) });
+export const DeadlineInput = z.strictObject({ candidates: z.array(ClassifiedSpanResult).max(40), contextFacts: z.array(ContextFact) });
+export const ChallengeInput = z.strictObject({
+  candidates: z.array(Candidate).max(40), candidatePairs: z.array(z.tuple([CandidateId, CandidateId])), projectCommitments: Summaries,
+});
+export const VerifyInput = z.strictObject({ commitment: Commitment });
+export const DraftClarificationInput = z.strictObject({ kind: z.literal("clarification"), candidate: Candidate, question: Text600, projectCommitments: Summaries });
+export const RiskNotesInput = z.strictObject({ items: z.array(z.strictObject({ commitment: Commitment, flags: z.array(RiskFlag) })).min(1).max(5), projectCommitments: Summaries });
+export const DraftRiskInput = z.strictObject({ kind: z.enum(["reminder", "escalation"]), commitment: Commitment, flags: z.array(RiskFlag) });
+
+export type PlanInput = z.infer<typeof PlanInput>;
+export type DiscoverInput = z.infer<typeof DiscoverInput>;
+export type ClassifyInput = z.infer<typeof ClassifyInput>;
+export type ContextInput = z.infer<typeof ContextInput>;
+export type OwnerInput = z.infer<typeof OwnerInput>;
+export type DeadlineInput = z.infer<typeof DeadlineInput>;
+export type ChallengeInput = z.infer<typeof ChallengeInput>;
+export type VerifyInput = z.infer<typeof VerifyInput>;
+export type DraftClarificationInput = z.infer<typeof DraftClarificationInput>;
+export type RiskNotesInput = z.infer<typeof RiskNotesInput>;
+export type DraftRiskInput = z.infer<typeof DraftRiskInput>;

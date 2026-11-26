@@ -57,7 +57,7 @@ Terminal errors (`LLM_AUTH`, `LLM_BUDGET`, `NO_ACCESS`, `RUN_LIMIT`, `LIVE_DISAB
 | `context` | `{ questions: ExtractionPlan.contextQuestions, candidates: ClassifiedSpanResult[] (isCandidate only), projectCommitments }` | `ContextResult` |
 | `owner` | `{ candidates: ClassifiedSpanResult[], contextFacts: ContextFact[], participantsToResolve: string[] }` | `OwnershipResult` |
 | `deadline` | `{ candidates: ClassifiedSpanResult[], contextFacts: ContextFact[] }` | `DeadlineResult` |
-| `challenge` | `{ candidates: Candidate[], projectCommitments }` | `ChallengeResult` (list) |
+| `challenge` | `{ candidates: Candidate[], candidatePairs: [CandidateId, CandidateId][], projectCommitments }` (pairs from `assemble`, `specs/13` §8; D-057) | `ChallengeResult` (list) |
 | `verify` | `{ commitment: Commitment }` | `VerificationOutput` |
 | `draft` (WF-3) | `{ kind: "clarification", candidate: Candidate, question: Text600, projectCommitments }` | `DraftOutput` |
 | `risk_notes` | `{ items: { commitment: Commitment, flags: RiskResult.flags }[] (≤ 5), projectCommitments }` | `RiskNoteOutput` |
@@ -68,7 +68,7 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 ## 3. Verified step outputs (server post-check results; added to `specs/11` §5a)
 - `PlanResult = { plan: ExtractionPlan (validated), defaulted: boolean, droppedEntries: string[] }`
 - `VerifiedSpan = DiscoveredSpan & { evidence: Evidence }` (Discovery `notes` are kept: `assemble` reads span IDs from them for the injection flag, `specs/13` §7) — `DiscoveryResult = { spans: VerifiedSpan[], injectionSuspected, notes }`
-- `ClassifiedSpanResult = ClassifiedSpan with condition/trigger/acceptance carrying full `Evidence` (offsets computed), and `isCandidate` replaced by the deterministic rule's value` — `ClassificationResult = { spans: ClassifiedSpanResult[], updateProposals: UpdateProposal-shaped drafts with Evidence, corrections: { spanId, field, from, to }[], notes }`
+- `ClassifiedSpanResult = ClassifiedSpan with condition/trigger/acceptance carrying full `Evidence` (offsets computed), `isCandidate` replaced by the deterministic rule's value, plus `statement: Evidence` and `speakerLabel` copied from the verified span so later steps know where the candidate was said (D-057)` — `ClassificationResult = { spans: ClassifiedSpanResult[], updateProposals: UpdateProposal-shaped drafts with Evidence, corrections: { spanId, field, from, to }[], notes }`
 - `ContextResult = { facts: ContextFact[] (citations verified) , notes }`
 - `OwnershipResult = { items: (OwnerItem & { evidence: Evidence | null })[], notes }` — ambiguity enforced (`specs/13` §4)
 - `DeadlineResult = { items: { spanId, deadline: Deadline, isMeetingDateNotDeadline }[], notes }` — `Deadline` built by code from the referenced `resolve_date` call

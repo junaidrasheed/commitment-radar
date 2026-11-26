@@ -50,7 +50,6 @@ function spanIdsIn(notes: string): Set<string> {
 
 export function assemble(input: AssembleInput): AssembleOutput {
   const { classification: cls, plan } = input;
-  const spanById = new Map(input.discovery.spans.map((s) => [s.spanId, s] as const));
   const ownerBySpan = new Map(input.ownership.items.map((i) => [i.spanId, i] as const));
   const deadlineBySpan = new Map(input.deadline.items.map((i) => [i.spanId, i] as const));
   const contextAsked = plan.checks.includes("CONTEXT") && plan.contextQuestions.length > 0;
@@ -69,13 +68,10 @@ export function assemble(input: AssembleInput): AssembleOutput {
     : new Set<string>();
 
   for (const span of cls.spans) {
-    const discovered = spanById.get(span.spanId);
-    if (!discovered) continue; // classification post-check guarantees every span exists; defensive
-
     if (!span.isCandidate) {
       observations.push({
         id: `OB-${input.runKey}-${pad2(++oi)}`, sourceId: input.sourceId, runId: input.runId,
-        speechAct: span.speechAct as Observation["speechAct"], evidence: discovered.evidence, note: span.reason,
+        speechAct: span.speechAct as Observation["speechAct"], evidence: span.statement, note: span.reason,
         injection: injectionSpans.has(span.spanId),
       });
       continue;
@@ -108,7 +104,7 @@ export function assemble(input: AssembleInput): AssembleOutput {
     if (contextMissing) reasons.push("context_not_investigated");
 
     const evidence = dedupeEvidence([
-      { ...discovered.evidence, kind: "statement" }, span.acceptance.evidence, span.condition?.evidence, span.trigger?.evidence,
+      { ...span.statement, kind: "statement" }, span.acceptance.evidence, span.condition?.evidence, span.trigger?.evidence,
       ownerProposal.evidence, deadline.evidence,
     ]);
 

@@ -20,9 +20,9 @@ export function vspan(spanId: string, segmentId: string, cue: VerifiedSpan["cue"
   return { spanId, segmentId, quote: seg.text, speakerLabel: seg.speakerLabel, cue, relatedSpanIds: [], evidence: ev(segmentId) };
 }
 
-export function cspan(spanId: string, speechAct: SpeechAct, isCandidate: boolean, extra: Partial<ClassifiedSpanResult> = {}): ClassifiedSpanResult {
+export function cspan(spanId: string, segmentId: string, speechAct: SpeechAct, isCandidate: boolean, extra: Partial<ClassifiedSpanResult> = {}): ClassifiedSpanResult {
   return {
-    spanId, speechAct, condition: null, trigger: null, acceptance: { status: "not_applicable", evidence: null }, isCandidate,
+    spanId, statement: ev(segmentId), speakerLabel: segment(segmentId).speakerLabel, speechAct, condition: null, trigger: null, acceptance: { status: "not_applicable", evidence: null }, isCandidate,
     title: `Item ${spanId}`, action: `Do item ${spanId}`, proposedCriteria: isCandidate ? ["Deliverable shared"] : [], certainty: "high",
     reason: "Fixture reason.", ...extra,
   };

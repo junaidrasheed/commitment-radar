@@ -348,6 +348,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** always report null.
 - **Consequences:** `specs/11` §10, `specs/16` §2, `docs/DATASET.md` §7 and the T3 key updated; detection is reported, not scored.
 
+## D-057 — Candidate location in step results; candidate pairs for the Challenger
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (asked while implementing `specs/10`)
+- **Context:** the context/owner/deadline inputs carried `ClassifiedSpanResult` with only a span ID, so those agents could not see which line a candidate came from; and the Challenger was to receive candidate-to-candidate duplicate pairs that no input field carried.
+- **Decision:** `ClassifiedSpanResult` carries `statement: Evidence` and `speakerLabel` from the verified span. The challenge input adds `candidatePairs: [CandidateId, CandidateId][]` from `assemble`.
+- **Alternatives:** send the discovery spans alongside the candidates; drop candidate-to-candidate pairs.
+- **Consequences:** `specs/12` §2–3 and `specs/13` §8 updated.
+
 ---
 
 ## Open decisions
