@@ -4,7 +4,7 @@ Status: **Implementation spec v1 (2026-11-25).** Decisions: D-045…D-049. Appli
 
 ## 1. Bootstrap (P1-1)
 1. `create-next-app` with TypeScript, ESLint, Tailwind, App Router, no `src/`, import alias `@/*`. Record Next.js/React versions in DECISIONS.
-2. Install only the approved dependencies (D-049): runtime `openai`, `zod`, `luxon`, the Radix primitives needed (dialog, tabs, tooltip, dropdown-menu), one icon set; dev `typescript`, `eslint`, `vitest`, `@playwright/test`, `tsx`, `@types/luxon`. Anything else needs approval.
+2. Install only the approved dependencies (D-049): runtime `openai`, `zod`, `luxon`, the Radix primitives needed (dialog, tabs, tooltip, dropdown-menu), one icon set; dev `typescript`, `eslint`, `vitest`, `tsx`, `@types/luxon`. Anything else needs approval.
 3. Node 24.x (current LTS, supported by Vercel); pinned with `engines` and `.nvmrc` (D-054). Tailwind v4 runs through `@tailwindcss/postcss` (`postcss.config.mjs`).
 4. Copy `AGENTS.md`, docs and specs into the repo; add `CLAUDE.md` containing only `@AGENTS.md`.
 5. Public GitHub repo under the owner's personal account; import into Vercel Hobby.
@@ -30,7 +30,7 @@ data/
   answer-keys/  T1.json … T5.json            (eval only; never imported by lib/agents or lib/tools)
   recorded/     rec-*.ndjson, accuracy.json
 scripts/ build-data.ts, seed.ts, eval.ts, record-run.ts, accuracy.ts, check-secrets.ts, check-prompts.ts (check:data is `build-data.ts --check`), dataset/kestrel.ts (authored records; transcripts are parsed verbatim from docs/DATASET.md §5)
-tests/ (vitest)  e2e/ (playwright)  eval/reports/  docs/  specs/
+tests/ (vitest)  eval/reports/  docs/  specs/
 ```
 Server-only modules start with `import "server-only"`.
 
@@ -41,7 +41,6 @@ Server-only modules start with `import "server-only"`.
 | `typecheck` | `tsc --noEmit` |
 | `lint` | `eslint .` |
 | `test` | `vitest run` |
-| `e2e` | `playwright test` |
 | `data` | `tsx scripts/build-data.ts` — builds `data/datasets/kestrel` from the authored transcript/artifact sources, computes segments and checksums |
 | `prompts` | `tsx scripts/gen-prompts.ts` — regenerates `lib/agents/prompts/**` verbatim from `specs/14`; a unit test fails if they drift |
 | `seed` | `tsx scripts/seed.ts` — builds `data/seed/seed.json` from `seed-base.json` plus the T2 candidates/observations in `rec-wf1-t2` |
@@ -78,7 +77,7 @@ Framework Next.js; production branch `main`; Node per §1.3; env vars for Produc
 1. Freeze agents/tools/engines/schemas/data after the final eval (that eval's report feeds `npm run accuracy`).
 2. `npm run check && npm run build`; push to `main`; wait for Ready.
 3. `npm run record` for each recorded run → `npm run seed` → `npm run accuracy`; commit (only `data/recorded`, `data/seed` change).
-4. On that commit: `npm run check && npm run build && npm run e2e`; paste outputs into COMPLIANCE; push; wait for Ready.
+4. On that commit: `npm run check && npm run build`, then the browser checklist (`specs/17` §3); paste outputs into COMPLIANCE; push; wait for Ready.
 5. `/api/health`: version = HEAD, `liveEnabled: true`; recording gate (`specs/16` §4) passes.
 6. Incognito checks (`specs/17` §5).
 7. Summary ≤ 600 chars from `data/recorded/accuracy.json` + access code; submit; record confirmation and spend to date.

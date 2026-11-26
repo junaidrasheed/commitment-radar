@@ -9,7 +9,6 @@
     "typecheck": "next typegen && tsc --noEmit",
     "lint": "eslint .",
     "test": "vitest run",
-    "e2e": "playwright test",
     "data": "tsx scripts/build-data.ts",
     "check:secrets": "tsx scripts/check-secrets.ts",
     "check:prompts": "tsx scripts/check-prompts.ts",
@@ -36,7 +35,6 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
-    "@playwright/test": "^1.65.1",
     "@tailwindcss/postcss": "^4.3.5",
     "@types/luxon": "^3.7.6",
     "@types/node": "^24.19.4",

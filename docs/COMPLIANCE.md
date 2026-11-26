@@ -43,7 +43,7 @@ Only what the site says each criterion looks for; no assumed weighting.
 
 | ID | Site's wording | How Commitment Radar answers it | Requirements | Verification | Evidence | Status |
 |---|---|---|---|---|---|---|
-| J-1 | Works end to end; orchestration; "planning, using tools, checking each other's results" | Bounded Supervisor plan; specialists with tools; Challenger checks every candidate; Verification agent checks completion claims against artifacts; all visible in the activity timeline | FR-01…FR-09, FR-12, FR-16, FR-17 | Source → candidates → review → commitment → done → verification → overview, with no manual fixes, 3 runs in a row; e2e on recorded runs | | ⬜ |
+| J-1 | Works end to end; orchestration; "planning, using tools, checking each other's results" | Bounded Supervisor plan; specialists with tools; Challenger checks every candidate; Verification agent checks completion claims against artifacts; all visible in the activity timeline | FR-01…FR-09, FR-12, FR-16, FR-17 | Source → candidates → review → commitment → done → verification → overview, with no manual fixes, 3 runs in a row; browser checklist on recorded runs (`specs/17` §3) | | ⬜ |
 | J-2 | "Is the idea fresh and specific?" | Promise assurance for client delivery: verifies fulfilment with evidence instead of just listing action items; a skeptic agent; honest accuracy panel | SPECS §1, FR-08, FR-14 | Owner review of pitch against generic meeting-assistant features | | ⬜ |
 | J-3 | "Clean build, sensible agents, API key kept out of the code" | Validated agent outputs, verified quotes, deterministic dates/state/risk, tests, secrets scan, measured accuracy | SPECS §5, `specs/10` | Typecheck/lint/test/build outputs; secrets scan; eval report | | ⬜ |
 | J-4 | "Live on Vercel and easy to demo" | Recorded runs play with one click; "judge in 60 seconds" guide; demo clock; reset; works at 768 px | FR-15, DESIGN §9 | Cold-start incognito demo by someone who hasn't seen it, timed | | ⬜ |
@@ -52,7 +52,7 @@ Only what the site says each criterion looks for; no assumed weighting.
 ## 4. Release gate (CP-4): all must be ✅ with evidence
 - [ ] Live rules site re-checked; snapshot and matrix updated.
 - [ ] Every R-, L- and J- row above is ✅ with evidence.
-- [ ] Typecheck, lint, unit tests, build, e2e and secrets scan pass on the commit deployed to production (outputs pasted).
+- [ ] Typecheck, lint, unit tests, build and secrets scan pass on the commit deployed to production (outputs pasted); browser checklist (`specs/17` §3) done on the production domain.
 - [ ] Eval numbers recorded and the in-app Accuracy panel shows the same numbers.
 - [ ] Recorded runs were produced from the deployed code version; label, date and model visible.
 - [ ] Incognito on the production domain: primary journeys complete at 1280 px and 768 px; a live run with the access code completes.

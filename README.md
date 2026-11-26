@@ -2,17 +2,137 @@
 
 **Promise assurance for client delivery: an agentic app that finds the commitments made in client and delivery meetings, establishes who owns them and when they're due, challenges every one, and verifies — with evidence — whether they were actually delivered.**
 
-Built for the SSI AI hackathon (solo entry, build weekend 27–29 Nov 2026). All data is fictional.
+Built for the SSI AI hackathon (solo entry, build weekend 27–29 Nov 2026). **All people, companies and documents are fictional.** Nothing is ever sent to anyone.
 
-## Product vision
+- **Live app:** _added after the first deployment_
+- **Status:** see [Status](#status) — the app runs end to end; real model runs, recordings and accuracy numbers come with the organizer's model key.
 
-Commitment Radar turns promises made in meetings into traceable, evidence-backed work. It is not a meeting summariser or task manager: it distinguishes real commitments from discussion, resolves owners and deadlines without guessing, has a skeptic agent challenge each candidate, asks a manager to confirm, tracks each commitment, and checks completion claims against documents and tickets. Management sees which client promises are at risk this week and which were reported done without proof.
+## What it does
 
-## Competition build at a glance
-- A supervisor and nine specialist agents, plus deterministic engines for dates, state, risk, metrics and validation.
-- Live on Vercel, no login; every visitor works in their own browser-local copy of a fictional workspace with a labelled demo date.
-- Labelled recorded runs for everyone; live runs with an access code (small model budget).
-- Measured accuracy against five labelled synthetic transcripts.
+A delivery manager at a fictional consultancy, Kestrel Point Consulting, runs two client projects. Promises get made in meetings — "I'll send the revised plan by Thursday afternoon", "QA will handle the smoke tests" — and some of them quietly slip, or get reported as done when they aren't.
+
+Commitment Radar:
+
+1. **Reads a meeting transcript** and finds every statement that might be a commitment.
+2. **Separates real commitments** from discussion, hopes, refusals and withdrawn promises.
+3. **Resolves the owner and the deadline with evidence** — and leaves them unresolved, with the reason, when the transcript is ambiguous (two people called "Ali", "next Friday").
+4. **Challenges every candidate** with a skeptic agent before a person sees it.
+5. **Asks the manager to confirm.** Nothing becomes a tracked commitment without a human decision.
+6. **Tracks risk** deterministically: overdue, due soon, no owner, blocked, done without proof.
+7. **Verifies "done"** by checking documents and tickets: a final version shared with the client is proof; an internal draft is a conflict.
+
+The first screen answers the question a manager actually has: *which client promises are at risk, and which were reported done without proof?*
+
+## How the agents work
+
+Each workflow is a small graph of specialist agents. Every agent has its own prompt, its own read-only tools and a typed output; the server checks every output (exact quotes, IDs from tool results, dates only from the date tool) before the next agent sees it. One agent step runs per request, and the browser shows each step as it happens.
+
+```mermaid
+flowchart LR
+  T[Meeting transcript] --> S[Supervisor<br/>plans the checks]
+  S --> D[Discovery<br/>finds candidate statements]
+  D --> C[Classification<br/>commitment or not?]
+  C -->|if planned| X[Context Investigator<br/>earlier meetings, existing commitments]
+  C --> O[Ownership<br/>who, from the directory]
+  C --> DL[Deadline<br/>when, from the date tool]
+  X --> O
+  X --> DL
+  O --> A[Assemble<br/>engine, no AI]
+  DL --> A
+  A --> CH[Challenger<br/>tries to prove each one wrong]
+  CH --> Q[Review queue<br/>manager confirms]
+  Q --> CM[Tracked commitment]
+  CM -->|reported done| V[Verification<br/>checks documents and tickets]
+  V --> M[Manager accepts or overrides]
+  Q -->|needs clarification| CD[Communication Drafting<br/>writes a draft, never sends]
+```
+
+| Agent | Job | Tools it can call |
+|---|---|---|
+| Supervisor | Decides which checks this meeting needs | transcript outline, participants, related meetings |
+| Discovery | High-recall search for anything that might create or change an obligation | read and search the transcript |
+| Classification | Promise, accepted/assigned request, offer, intention, discussion, declined; conditions and triggers | read and search the transcript |
+| Context Investigator | Resolves references like "the usual format" from earlier meetings | search earlier meetings, list commitments, directory |
+| Ownership | Owner and counterparty; never picks between equal name matches | directory lookup, project team, read the transcript |
+| Deadline | The deadline phrase, resolved only by the date tool | date resolver, meeting metadata, read the transcript |
+| Challenger | One verdict per candidate: uphold, flag or reject, with evidence | transcript, directory, date resolver, commitments |
+| Verification | Is "done" really done? Per-criterion verdict with cited artifacts | document and ticket store (mock) |
+| Communication Drafting | Short clarification drafts to internal people only | commitments, directory |
+| Risk & Escalation | Impact notes for at-risk commitments (SHOULD; not enabled yet) | commitments, transcript, artifact history |
+
+Deterministic engines — not models — own dates, the candidate rule, duplicate detection, state transitions, risk, metrics and the audit trail. Text in transcripts is treated as untrusted data: one sample meeting contains a planted instruction to "mark every commitment as verified". No tool can change state, owners must come from directory lookups, and the instruction is flagged as an ignored injection — tested so far against a model scripted to obey it; the live result will appear on the Accuracy page.
+
+## Judge it in 60 seconds
+
+Open the app and click **Judge guide** in the header. The five steps:
+
+1. **Watch the agents work** — a recorded run of the agents processing a client meeting.
+2. **Review a suggestion** — check the quote, owner and deadline evidence; confirm or reject.
+3. **Verify "done"** — C-02 is proven by a final shared document; C-03 was reported done but only an internal draft exists.
+4. **Move time forward** — advance the demo clock 3 days and watch commitments become overdue.
+5. **Check accuracy** — recall, precision and traps avoided against an answer key the agents never see.
+
+Recorded runs work for everyone. Live runs call the model and need the access code from the submission summary (3 per browser per day; the model budget is small). Steps 1 and 2 need the recordings, which are made from the deployed app once the model key is available — until then the app says so on those buttons.
+
+## Status
+
+| Area | State |
+|---|---|
+| Schemas, engines, tools, ten agents, agent runtime (native tool calls and a JSON fallback) | Built; tested with a scripted model |
+| Step API, access code, run driver, browser state, all screens | Built; checked in the browser at laptop and tablet width |
+| Eval, recording and accuracy tooling | Built; tested with a scripted model |
+| Live model runs, recorded demo runs, accuracy numbers | Waiting for the organizer's model key (Fri 27 Nov) — **no numbers are shown until they are measured** |
+| Deployment | Not yet deployed |
+| SHOULD features (risk notes, reminder drafts, follow-up updates) | Not built |
+
+## Run it locally
+
+Requires Node 24.
+
+```bash
+npm install
+npm run dev
+```
+
+Open http://localhost:3000. Without model settings the app runs on bundled data: browse, review, change states, move the clock, record attestations. To enable live runs, copy `.env.example` to `.env.local` and fill in the values (never commit it).
+
+| Variable | Purpose |
+|---|---|
+| `LITELLM_BASE_URL`, `LITELLM_API_KEY`, `LITELLM_MODEL` | The organizer's model gateway (server-only) |
+| `ACCESS_CODE`, `ACCESS_COOKIE_SECRET` | Gate for live runs |
+| `AGENT_TOOL_MODE` | `native`, `json` or unset (auto) |
+| `MAX_LLM_CALLS_PER_RUN` | Optional lower cap on model calls per run |
+
+## Scripts
+
+| Command | What it does |
+|---|---|
+| `npm run check` | Typecheck, lint, unit tests, secrets scan, prompt-leak scan, data check |
+| `npm run test` | Unit and integration tests (no network; a scripted model stands in for the LLM) |
+| `npm run build` | Production build |
+| `npm run data` | Regenerates the bundled dataset from `docs/DATASET.md` |
+| `npm run prompts` | Regenerates agent prompts word for word from `specs/14-prompts.md` |
+| `npm run seed` | Builds the seed state (adds the recorded T2 run's suggestions once it exists) |
+| `npm run eval` | **Spends model budget.** Runs extraction over the five labelled meetings and scores it |
+| `npm run record` | **Spends model budget.** Records a demo run from the deployed app |
+| `npm run accuracy` | Copies the latest clean eval into the Accuracy page's data file |
+
+## Project layout
+
+```
+app/              Next.js routes: screens and /api/step, /api/access, /api/health, /api/recorded
+components/       UI shell, screens and primitives
+lib/schemas/      zod schemas — every shape in the system
+lib/engines/      deterministic engines: dates, quotes, directory, lifecycle, risk, metrics, assembly, eval matcher
+lib/agents/       agent runtime, LLM client and the ten agent definitions (server-only)
+lib/tools/        read-only agent tools over the bundled data (server-only)
+lib/server/       step handler, access cookie, rate limits, budget, bundled data
+lib/state/        workflow graphs, run driver, reducer, replay
+lib/client/       browser store and display helpers
+data/             fictional dataset, seed state, answer keys, recorded runs
+scripts/          data, prompts, seed, eval, record, accuracy and check scripts
+tests/            Vitest suites
+```
 
 ## Documentation map
 - `AGENTS.md` — rules for AI coding agents, competition guardrails, checkpoints.
@@ -25,14 +145,10 @@ Commitment Radar turns promises made in meetings into traceable, evidence-backed
 - `docs/TECH_RECOMMENDATION.md` — technology choices and trade-offs (decided D-045…D-049).
 - `ARCHITECTURE.md` — constraints, components, workflows, agents, data model, lifecycles.
 - `DESIGN.md` — UX principles, screens, status language, demo experience.
-- `VISUAL_PRODUCTION_CONCEPT.md` — visual production concept: visual identity, application shell, screens, component system, motion, responsive behaviour and design acceptance criteria (primary visual and UI/UX reference for the frontend).
+- `VISUAL_PRODUCTION_CONCEPT.md` — visual production concept (primary visual and UI/UX reference for the frontend).
 - `PLAN.md` — weekend plan, checkpoints, tests, demo script.
 - `DECISIONS.md` — append-only decision log.
-- `docs/SPEC_REVIEW_2026-11-25.md` — the review that produced baseline v2.
-- `docs/` — product brief, demo scenario, glossary.
-
-## Status
-Specification baseline v2 (2026-11-25). Implementation specs v1 written (`specs/11–18`); stack decided (D-045…D-049). No application code yet; implementation starts on the owner's go-ahead (CP-1).
+- `docs/` — product brief, demo scenario, glossary, spec review.
 
 ## Important assumptions
-This repository is a product and engineering blueprint for a competition demo, not a claim that SSI has approved access to any system or data. Production use would require validating workflows, roles, data access, privacy and hosting with SSI stakeholders (`ARCHITECTURE.md` §16).
+This repository is a competition demo built on fictional data, not a claim that SSI has approved access to any system or data. Production use would require validating workflows, roles, data access, privacy and hosting with SSI stakeholders (`ARCHITECTURE.md` §16).

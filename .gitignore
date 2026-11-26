@@ -46,6 +46,3 @@ next-env.d.ts
 # Claude Code local settings and markers that are per-machine
 .claude/settings.local.json
 
-# playwright
-/test-results/
-/playwright-report/

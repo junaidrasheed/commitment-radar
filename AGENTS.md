@@ -158,7 +158,7 @@ Competition build (stateless, D-013/D-014): "persist state after each step" mean
 For each change:
 - Add or update unit tests for business rules and validation.
 - Add integration tests for persistence, authorization, and workflow orchestration.
-- Add end-to-end coverage for changed user journeys where the harness exists.
+- Check changed user journeys in a real browser (`specs/17` §3 checklist); there is no automated e2e suite (D-059).
 - Test ambiguous language, missing owner/deadline, duplicate inputs, conflicting evidence, malicious prompt injection, and agent failure.
 - Run relevant tests, lint, type checks, and build commands available in the repository.
 - Report exact commands and outcomes. Do not claim tests passed if they were not run.
@@ -192,7 +192,7 @@ A change is done only when:
 - Relevant documentation and decision records are updated.
 - No unrelated or unauthorized changes are included.
 
-Before saying anything is done, run and report: type check, lint, unit tests, build, secrets scan, prompt-leak scan (no dataset names/answers in prompts), e2e in recorded mode for changed journeys, and the live eval when prompts, tools or engines change (it spends budget: say so and report the call count). If a check fails, show the output; if one was skipped, say which and why.
+Before saying anything is done, run and report: type check, lint, unit tests, build, secrets scan, prompt-leak scan (no dataset names/answers in prompts), a browser check of changed journeys, and the live eval when prompts, tools or engines change (it spends budget: say so and report the call count). If a check fails, show the output; if one was skipped, say which and why.
 
 ## 13. Checkpoints (stop and wait for the owner)
 

@@ -362,6 +362,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** a generated JSON module imported by the client.
 - **Consequences:** `specs/16` §6 updated.
 
+## D-059 — No automated end-to-end tests
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("e2e is not needed for the competition")
+- **Context:** `specs/17` §3 planned a Playwright suite on recorded runs; the competition does not require it and the weekend is short.
+- **Decision:** drop the automated e2e suite and the Playwright dependency. The same scenarios (E1–E13) become a manual browser checklist, used for every changed journey and on the production domain before release.
+- **Alternatives:** keep a small Playwright smoke test.
+- **Consequences:** `AGENTS.md` §9/§12, `PLAN.md` P3-4, `docs/COMPLIANCE.md` (J-1, release gate), `specs/15` §6, `specs/17` and `specs/18` updated. The `docs/TECH_RECOMMENDATION.md` entry stays as history. Unit, integration and check-script gates are unchanged.
+
 ---
 
 ## Open decisions

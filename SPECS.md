@@ -110,7 +110,7 @@ Priority tags: **M** = MUST, **S** = SHOULD, **C** = COULD, **L** = later (post-
 | `specs/14-prompts.md` | Prompt text for every agent | Implementation v1 |
 | `specs/15-ui.md` | Routes, screens, components, copy, tokens, accessibility | Implementation v1 |
 | `specs/16-eval-and-recording.md` | Matcher, eval script, recordings, replay, accuracy bundle | Implementation v1 |
-| `specs/17-testing.md` | Unit, check scripts, e2e, live eval, manual checks | Implementation v1 |
+| `specs/17-testing.md` | Unit, check scripts, browser checklist, live eval, manual checks | Implementation v1 |
 | `specs/18-repo-and-ops.md` | Bootstrap, layout, scripts, conventions, env, Vercel, release, operations | Implementation v1 |
 | `docs/DATASET.md` | Workspace, full transcripts, seed, artifacts, answer key, scoring | Implementation v1 |
 

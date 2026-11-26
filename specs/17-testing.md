@@ -1,6 +1,6 @@
 # SPEC-17 — Testing
 
-Status: **Implementation spec v1 (2026-11-25).** Tools: Vitest (unit/integration, no network), Playwright (e2e on recorded runs, no LLM), tsx scripts (eval, checks) (D-049). Gates: `AGENTS.md` §12 and `docs/COMPLIANCE.md`. Fixtures come from `docs/DATASET.md`.
+Status: **Implementation spec v1 (2026-11-25).** Tools: Vitest (unit/integration, no network), tsx scripts (eval, checks) (D-049), and a manual browser checklist (§3; automated e2e dropped, D-059). Gates: `AGENTS.md` §12 and `docs/COMPLIANCE.md`. Fixtures come from `docs/DATASET.md`.
 
 ## 1. Unit tests (`npm run test`)
 | Suite | Required cases |
@@ -34,8 +34,8 @@ Status: **Implementation spec v1 (2026-11-25).** Tools: Vitest (unit/integration
 - `check:prompts` — fails if `lib/agents/**` contains any person/client/project/firm name or alias from `docs/DATASET.md`, any string matching the ID patterns in `specs/11` §1 except the `SpanId` format, or any 6-word sequence (case-insensitive) from the transcripts.
 - `check:data` — data files match `docs/DATASET.md` (regenerated and diffed), checksums correct, segment offsets valid, every seed commitment's evidence verifies.
 
-## 3. End-to-end (`npm run e2e`, Playwright, recorded mode, no LLM)
-Runs against `npm run build && npm run start` with live env vars unset. Viewports 1280×800 and 768×1024.
+## 3. Browser checklist (manual; no automated e2e, D-059)
+Walked in a real browser (dev server while building, the production URL before release), at 1280×800 and 768×1024, with live env vars unset unless stated. Every change to a user journey is checked in the browser for the scenarios it touches; the release gate needs all of them on the production domain.
 | ID | Scenario |
 |---|---|
 | E1 | First visit: headline visible; "Watch the agents…" plays `rec-wf1-t1`; Skip to end; "Open the review queue (n new)" |
@@ -52,10 +52,10 @@ Runs against `npm run build && npm run start` with live env vars unset. Viewport
 | E12 | No horizontal scroll at both viewports on every route |
 | E13 | Accuracy page: the T4 row shows the injection as handled and lists the trap outcomes |
 
-`e2e/live.smoke.ts` (manual, `LIVE=1`): one live WF-1 run on T1 against a deployed URL with the code from env.
+Live smoke (manual): one live WF-1 run on T1 on the deployed URL with the access code.
 
 ## 4. Live eval
 `npm run eval` per `specs/16` §3: Friday smoke on T1 only; Saturday full run after prompt changes (budget permitting); Sunday final run on the release commit. Gap analysis in `eval/NOTES.md` when below targets; never tune prompts with dataset-specific content.
 
 ## 5. Manual release checks
-Incognito E1–E7 on the production domain at laptop and tablet width; one live run with the code; repo opened in incognito (public, README renders, GitHub search for `sk-` empty); VoiceOver quick pass (headline, nav, review card, run status).
+Incognito E1–E13 on the production domain at laptop and tablet width; one live run with the code; repo opened in incognito (public, README renders, GitHub search for `sk-` empty); VoiceOver quick pass (headline, nav, review card, run status).

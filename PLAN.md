@@ -25,7 +25,7 @@ A live, login-free competition MVP that shows the complete lifecycle:
 | P0-5 | Prompt text per agent per `specs/14` (contracts in `specs/10`) | Each names its tools, schema and caps |
 Q-1 allows code before kickoff; implementation starts only on the owner's explicit go-ahead (given 2026-11-26, CP-1).
 
-**Status 2026-11-26:** P0-3 data generated (`npm run data`; owner review and the name-clash web search still open). P1-1 scaffold and scripts done locally (git repo, no remote or deploy yet). P1-3 agent runtime (both tool modes, caps, validation) and all ten agents with post-checks, tested with a scripted model. P1-4 engines done. Step API (`/api/step`, `/api/access`, `/api/health`), run driver and overlay reducer done. UI (`specs/15`) built and checked in the browser (all screens, lifecycle actions, clock, replay controls, 768 px). Not yet: keyboard shortcuts (COULD), Playwright e2e (`specs/17`), recorded runs and accuracy numbers (need the key). WF-4 (SHOULD) not built. Next: eval/recording tooling (`specs/16`); live model calls wait for the key (Fri 27 Nov).
+**Status 2026-11-26:** P0-3 data generated (`npm run data`; owner review and the name-clash web search still open). P1-1 scaffold and scripts done locally (git repo, no remote or deploy yet). P1-3 agent runtime (both tool modes, caps, validation) and all ten agents with post-checks, tested with a scripted model. P1-4 engines done. Step API (`/api/step`, `/api/access`, `/api/health`), run driver and overlay reducer done. UI (`specs/15`) built and checked in the browser (all screens, lifecycle actions, clock, replay controls, 768 px). Not yet: keyboard shortcuts (COULD), recorded runs and accuracy numbers (need the key). WF-4 (SHOULD) not built. Next: eval/recording tooling (`specs/16`); live model calls wait for the key (Fri 27 Nov).
 
 ## 4. Phase 1 — Walking skeleton (Fri 27 Nov) → CP-2
 | Task | Deliverable | Acceptance |
@@ -55,7 +55,7 @@ Q-1 allows code before kickoff; implementation starts only on the owner's explic
 | P3-1 | Recorded runs from the production build (WF-1 on T1 and T2, WF-2 on C-02 and C-03); regenerate seed | Replay works with the key unset |
 | P3-2 | Accuracy panel from the latest eval report (`specs/16` §5) | Same numbers as the eval report |
 | P3-3 | Judge guide, labels, empty/error states, 768 px layout, keyboard pass | Checklist done |
-| P3-4 | E2E tests on recorded mode at 1280 and 768 px | Passing |
+| P3-4 | Browser checklist (`specs/17` §3) on recorded mode at 1280 and 768 px (automated e2e dropped, D-059) | All scenarios pass |
 | P3-5 | README with agent diagram and "judge in 60 seconds" | Owner review |
 | P3-6 | SHOULD items if time remains, in order: FR-19 duplicates → FR-10 reminder drafts → FR-20 risk notes → FR-18 follow-up updates | Each meets its acceptance; no MUST regressions |
 
@@ -79,7 +79,7 @@ Q-1 allows code before kickoff; implementation starts only on the owner's explic
 ## 9. Test strategy
 Unit (no network): date normaliser; quote verifier; directory matcher; candidate rule; lifecycle transitions; risk rules and clock boundaries; metrics reconciliation; plan validator; post-checks per agent; tool isolation (no answer-key access); access-code checks; caps.
 Integration: step endpoint (validation, auth, caps, timeout, events); WF-1/WF-2 with a fake LLM; replay equals live reducer.
-End-to-end (recorded mode, no LLM): judge path; review a candidate; verify C-02 and C-03; advance the clock; accuracy panel; reset; live gate without code; failure state; keyboard; no horizontal scroll at 768 px.
+Browser checklist (recorded mode, no LLM; manual, D-059): judge path; review a candidate; verify C-02 and C-03; advance the clock; accuracy panel; reset; live gate without code; failure state; keyboard; no horizontal scroll at 768 px.
 Live eval (spends budget, capped): WF-1 on T1–T5.
 Adversarial: injection in T4; fake names and dates; withdrawn commitments; conditional/trigger language; ambiguous names; malformed output; timeout; repeated processing.
 
