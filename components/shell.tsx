@@ -135,7 +135,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
       </button>
       <div className="mr-auto flex items-center gap-2">
         <span className="text-[15px] font-semibold">{title}</span>
-        <span data-testid="hdr-workspace" title="All people, companies, meetings and documents are fictional." className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warning/50 bg-warning/15 py-0.5 pl-1.5 pr-2 text-[11.5px] font-semibold text-warning-text"><FlaskConical className="size-3.5" aria-hidden />Demo only</span>
+        <span data-testid="hdr-workspace" title="All people, companies, meetings and documents are fictional." className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warning/50 bg-warning/15 py-0.5 pl-1.5 pr-2 text-[11.5px] font-semibold text-warning-text"><FlaskConical className="size-3.5" aria-hidden />Demo Mode</span>
       </div>
       <Menu.Root>
         <Menu.Trigger data-testid="clock-chip" className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-border px-2.5 text-[12.5px] hover:bg-bg">
