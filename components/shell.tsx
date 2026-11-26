@@ -3,7 +3,7 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, PanelLeftClose, PanelLeftOpen, Radar, RotateCcw, Zap,
+  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, ChevronLeft, ChevronRight, Radar, RotateCcw, Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -35,6 +35,7 @@ export function AppShell({ children }: { children: ReactNode }) {
 function Shell({ children }: { children: ReactNode }) {
   const [collapsed, setCollapsed] = useState(false);
   const [overlayNav, setOverlayNav] = useState(false);
+  const [guideOpen, setGuideOpen] = useState(false);
   useEffect(() => {
     try {
       const saved = window.localStorage.getItem("cr-sidebar");
@@ -50,7 +51,7 @@ function Shell({ children }: { children: ReactNode }) {
   };
   return (
     <div className="flex min-h-screen">
-      <Sidebar collapsed={collapsed && !overlayNav} onToggle={toggle} overlay={overlayNav} onClose={() => setOverlayNav(false)} />
+      <Sidebar collapsed={collapsed && !overlayNav} onToggle={toggle} overlay={overlayNav} onClose={() => setOverlayNav(false)} onGuide={() => setGuideOpen(true)} />
       <div className="flex min-w-0 flex-1 flex-col">
         <Header onMenu={() => setOverlayNav((x) => !x)} />
         <Notice />
@@ -58,11 +59,12 @@ function Shell({ children }: { children: ReactNode }) {
         <Footer />
       </div>
       <Toasts />
+      <JudgeGuide open={guideOpen} onOpenChange={setGuideOpen} />
     </div>
   );
 }
 
-function Sidebar({ collapsed, onToggle, overlay, onClose }: { collapsed: boolean; onToggle: () => void; overlay: boolean; onClose: () => void }) {
+function Sidebar({ collapsed, onToggle, overlay, onClose, onGuide }: { collapsed: boolean; onToggle: () => void; overlay: boolean; onClose: () => void; onGuide: () => void }) {
   const path = usePathname();
   const { metrics, ready } = useStore();
   return (
@@ -71,6 +73,14 @@ function Sidebar({ collapsed, onToggle, overlay, onClose }: { collapsed: boolean
       aria-label="Main"
       className={cx("sticky top-0 z-30 flex h-screen shrink-0 flex-col border-r border-border bg-surface transition-[width]", collapsed ? "w-[68px]" : "w-[240px]", overlay && "fixed left-0 shadow-xl")}
     >
+      {!overlay && (
+        <Tip content={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
+          <button data-testid="sidebar-toggle" type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
+            className="absolute -right-3 top-[26px] z-40 inline-flex size-6 items-center justify-center rounded-full border border-border bg-surface text-muted-text shadow-sm hover:bg-bg hover:text-text">
+            {collapsed ? <ChevronRight className="size-3.5" aria-hidden /> : <ChevronLeft className="size-3.5" aria-hidden />}
+          </button>
+        </Tip>
+      )}
       <div className={cx("flex items-center gap-2 px-4 py-4", collapsed && "justify-center px-0")}>
         <span className="inline-flex size-9 items-center justify-center rounded-[10px] bg-primary text-white"><Radar className="size-5" aria-hidden /></span>
         {!collapsed && (
@@ -110,11 +120,33 @@ function Sidebar({ collapsed, onToggle, overlay, onClose }: { collapsed: boolean
           );
         })}
       </ul>
-      <button data-testid="sidebar-toggle" type="button" onClick={onToggle} aria-label={collapsed ? "Expand sidebar" : "Collapse sidebar"}
-        className="m-2 inline-flex min-h-10 items-center justify-center gap-2 rounded-[8px] text-[13px] text-muted-text hover:bg-bg">
-        {collapsed ? <PanelLeftOpen className="size-4" aria-hidden /> : <><PanelLeftClose className="size-4" aria-hidden /> Collapse</>}
-      </button>
+      <SidebarFoot collapsed={collapsed} onGuide={() => { onClose(); onGuide(); }} />
     </nav>
+  );
+}
+
+const DEMO_NOTE = "All people, companies, meetings and documents are fictional.";
+
+/** specs/15 §2 (D-082): judge guide and the Demo Mode label at the foot of the sidebar. */
+function SidebarFoot({ collapsed, onGuide }: { collapsed: boolean; onGuide: () => void }) {
+  const guide = (
+    <button data-testid="judge-guide-open" type="button" onClick={onGuide} aria-label={collapsed ? "How to judge in 60 seconds" : undefined}
+      className={cx("flex min-h-10 w-full items-center gap-3 rounded-[8px] px-3 text-left text-[13.5px] font-medium text-accent-text hover:bg-accent-soft", collapsed && "justify-center px-0")}>
+      <HelpCircle className="size-[18px] shrink-0" aria-hidden />{!collapsed && "How to judge in 60 seconds"}
+    </button>
+  );
+  const demo = (
+    <span data-testid="hdr-workspace" title={collapsed ? undefined : DEMO_NOTE} tabIndex={collapsed ? 0 : undefined}
+      className={cx("inline-flex items-center gap-1.5 rounded-full border border-warning/50 bg-warning/15 text-[12px] font-semibold text-warning-text",
+        collapsed ? "size-8 justify-center" : "py-1 pl-2 pr-2.5")}>
+      <FlaskConical className="size-3.5 shrink-0" aria-hidden />{collapsed ? <span className="sr-only">Demo Mode</span> : "Demo Mode"}
+    </span>
+  );
+  return (
+    <div className={cx("space-y-2 border-t border-border px-2 py-3", collapsed && "flex flex-col items-center")}>
+      {collapsed ? <Tip content="How to judge in 60 seconds">{guide}</Tip> : guide}
+      <div className={cx(!collapsed && "px-3")}>{collapsed ? <Tip content={`Demo Mode — ${DEMO_NOTE}`}>{demo}</Tip> : demo}</div>
+    </div>
   );
 }
 
@@ -125,7 +157,6 @@ function Header({ onMenu }: { onMenu: () => void }) {
   const { now, overlay, setClockOffset } = useStore();
   const [accessOpen, setAccessOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
-  const [guideOpen, setGuideOpen] = useState(false);
   const title = TITLES.find(([re]) => re.test(path))?.[1] ?? "Commitment Radar";
   return (
     <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-border bg-surface/95 px-4 py-2 backdrop-blur md:px-6">
@@ -134,7 +165,6 @@ function Header({ onMenu }: { onMenu: () => void }) {
       </button>
       <div className="mr-auto flex items-center gap-2">
         <span className="text-[15px] font-semibold">{title}</span>
-        <span data-testid="hdr-workspace" title="All people, companies, meetings and documents are fictional." className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warning/50 bg-warning/15 py-0.5 pl-1.5 pr-2 text-[11.5px] font-semibold text-warning-text"><FlaskConical className="size-3.5" aria-hidden />Demo Mode</span>
       </div>
       <Menu.Root>
         <Menu.Trigger data-testid="clock-chip" className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-border px-2.5 text-[12.5px] hover:bg-bg">
@@ -152,10 +182,8 @@ function Header({ onMenu }: { onMenu: () => void }) {
       </Menu.Root>
       <LiveSwitch onNeedCode={() => setAccessOpen(true)} />
       <Button data-testid="reset-demo" variant="ghost" onClick={() => setResetOpen(true)}><RotateCcw className="size-4" aria-hidden /> Reset</Button>
-      <Button data-testid="judge-guide-open" variant="ghost" onClick={() => setGuideOpen(true)}><HelpCircle className="size-4" aria-hidden /><span className="hidden 2xl:inline">How to judge in 60 seconds</span><span className="2xl:hidden">Judge guide</span></Button>
       <AccessDialog open={accessOpen} onOpenChange={setAccessOpen} />
       <ResetDialog open={resetOpen} onOpenChange={setResetOpen} />
-      <JudgeGuide open={guideOpen} onOpenChange={setGuideOpen} />
     </header>
   );
 }

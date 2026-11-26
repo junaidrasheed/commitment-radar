@@ -36,7 +36,7 @@ Top header (always visible):
 - **Demo date chip** ("As of Wed 25 Nov 2026, 18:00 PKT") with "Advance 1 day / 3 days" and "Back to demo date".
 - **Live runs** switch: on/off with its state beside it (n left today / off · recorded only / unavailable); switching on asks for the access code the first time.
 - **Reset demo**.
-- **How to judge in 60 seconds** (opens the guide).
+- Sidebar bottom: **How to judge in 60 seconds** (opens the guide) and the **Demo Mode** label; the collapse control sits on the sidebar's edge.
 
 Later sections (post-competition): Teams & ownership, Integrations, Reports, Settings.
 

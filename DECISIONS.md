@@ -525,6 +525,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** keeping the button with a clearer label; asking for the code inline in the header (cramped at 768 px).
 - **Consequences:** presentation and client gating only; budget caps and server access checks unchanged.
 
+## D-082 — Sidebar edge toggle; Demo Mode and judge guide at the sidebar's foot
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("Move the collapse button on the edge instead of here. And bring the Demo Mode label in bottom of the sidebar, along with How to Judge button")
+- **Context:** the collapse control took a full-width row at the bottom of the sidebar, and the header carried the page title, Demo Mode label, clock, live switch, reset and judge guide, wrapping to three rows at 1280 px.
+- **Decision:** the collapse control is a small round button on the sidebar's right edge; the judge guide button and the Demo Mode label sit at the bottom of the sidebar (icons with tooltips when collapsed). The header keeps the title, clock, live switch and reset (`specs/15` §2).
+- **Alternatives:** keeping the judge guide in the header for visibility (it is the judges' entry point; the sidebar is always on screen, so it stays one click away).
+- **Consequences:** presentation only.
+
 ---
 
 ## Open decisions
