@@ -10,7 +10,7 @@ export const deadline: AgentDef<DeadlineInput, DeadlineOutput, DeadlineResult> =
   id: "deadline",
   tools: ["resolve_date", "get_source_metadata", "get_segments"],
   toolCap: 6,
-  maxTokens: 1200,
+  maxTokens: 4000,
   output: DeadlineOutput,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);

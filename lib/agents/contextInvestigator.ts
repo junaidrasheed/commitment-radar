@@ -8,7 +8,7 @@ export const contextInvestigator: AgentDef<ContextInput, ContextOutput, ContextR
   id: "contextInvestigator",
   tools: ["find_related_sources", "search_sources", "list_commitments", "lookup_person"],
   toolCap: 6,
-  maxTokens: 1200,
+  maxTokens: 4000,
   output: ContextOutput,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);

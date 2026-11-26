@@ -12,7 +12,7 @@ export const classification: AgentDef<ClassifyInput, ClassificationOutput, Class
   id: "classification",
   tools: ["get_segments", "search_source"],
   toolCap: 4,
-  maxTokens: 2500,
+  maxTokens: 8000,
   output: ClassificationOutput,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);

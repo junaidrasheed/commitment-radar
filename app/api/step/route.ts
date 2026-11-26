@@ -1,5 +1,5 @@
 // POST /api/step — specs/12 §4. One agent step per request, streamed as NDJSON.
-import { createLiveClient, liveEnv } from "@/lib/agents/llm";
+import { liveClients, liveEnv } from "@/lib/agents/llm";
 import { appError, MAX_STEP_REQUEST_BYTES, StepRequest, type AppError, type ToolMode } from "@/lib/schemas";
 import { FIRST_STEP } from "@/lib/state/graphs";
 import { LIVE_RUNS_PER_DAY } from "@/lib/engines/budget";
@@ -59,7 +59,7 @@ export async function POST(request: Request): Promise<Response> {
   const stream = new ReadableStream<Uint8Array>({
     async start(controller) {
       try {
-        await runStep(prepared.prepared, { llm: createLiveClient(live), toolMode, signal: abort.signal }, (e) => controller.enqueue(encoder.encode(JSON.stringify(e) + "\n")));
+        await runStep(prepared.prepared, { llm: liveClients(live), toolMode, signal: abort.signal }, (e) => controller.enqueue(encoder.encode(JSON.stringify(e) + "\n")));
       } finally {
         clearTimeout(timer);
         controller.close();

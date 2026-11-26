@@ -8,7 +8,7 @@ export const challenger: AgentDef<ChallengeInput, ChallengeOutput, ChallengeStep
   id: "challenger",
   tools: ["get_segments", "search_source", "lookup_person", "resolve_date", "list_commitments"],
   toolCap: 8,
-  maxTokens: 2000,
+  maxTokens: 8000,
   output: ChallengeOutput,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);

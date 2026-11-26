@@ -144,8 +144,9 @@ Tool-level errors (`BAD_ARGS`, `NOT_FOUND`, `OUT_OF_SCOPE`) are returned to the 
 Runs that end `failed` or `cancelled` apply nothing except the run record (partial results are visible in the run view only). Runs with degraded steps complete normally and apply their results with the fallbacks above.
 
 ## 8. Agent runtime (`lib/agents/runtime.ts`, server-only)
-- **Client:** `openai` SDK, `baseURL = LITELLM_BASE_URL`, `apiKey = LITELLM_API_KEY`, `timeout = 60 s`, `maxRetries = 0`; `model = LITELLM_MODEL`; `temperature = 0` (dropped with a `note` if the gateway rejects it).
-- **`max_tokens` per agent:** supervisor 800 · discovery 2000 · classification 2500 · contextInvestigator 1200 · ownership 1500 · deadline 1200 · challenger 2000 · verification 1500 · drafting 600 · riskEscalation 1200.
+- **Client:** `openai` SDK, `baseURL = LITELLM_BASE_URL`, `apiKey = LITELLM_API_KEY`, `timeout = 60 s`, `maxRetries = 0`; `temperature = 0` (dropped with a `note` if the gateway rejects it, and not sent again for that model while the server instance lives — Claude 5.5 models reject non-default sampling).
+- **Model per agent (D-062):** each agent has a tier (`specs/10` §4): **strong** → `LITELLM_MODEL` (Claude Sonnet 5.5), **fast** → `LITELLM_MODEL_FAST` (Claude Haiku 5.5; falls back to `LITELLM_MODEL` when unset, e.g. a single local model). Health and run headers report the model mix as `strong + fast` (or one name when they are equal).
+- **`max_tokens` per agent** (includes the models' built-in thinking, so it is set well above the answer size; cost is per token used, not per cap): supervisor 3000 · discovery 6000 · classification 8000 · contextInvestigator 4000 · ownership 4000 · deadline 4000 · challenger 8000 · verification 6000 · drafting 2500 · riskEscalation 4000.
 - **Tool mode:** `AGENT_TOOL_MODE` = `native` | `json`; default `auto` = try native on the first call; if the gateway returns 400 mentioning tools/functions, switch to `json` for the rest of the step and emit a `note`. The chosen mode is recorded in `run_header`/health.
 - **Loop:**
   ```

@@ -45,7 +45,7 @@ export const drafting: AgentDef<DraftInput, DraftOutput, DraftOutput> = {
   id: "drafting",
   tools: ["get_commitment", "lookup_person", "get_project_team"],
   toolCap: 3,
-  maxTokens: 600,
+  maxTokens: 2500,
   output: DraftOutput,
   render: ({ input, ctx }) => {
     const base = { kind: input.kind, projectId: ctx.projectId, ...people(input, ctx) };

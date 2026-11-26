@@ -3,7 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createLiveClient, liveEnv } from "@/lib/agents/llm";
+import { liveClients, liveEnv, modelMix } from "@/lib/agents/llm";
 import type { ToolMode } from "@/lib/schemas";
 import { runEval, summaryLine } from "./eval-core";
 
@@ -22,7 +22,7 @@ async function main() {
   const commit = execFileSync("git", ["rev-parse", "--short=7", "HEAD"]).toString().trim();
   const dirty = execFileSync("git", ["status", "--porcelain", "--", "lib", "data/datasets", "data/answer-keys"]).toString().trim();
 
-  const { report, logs } = await runEval({ llm: createLiveClient(live), sources, maxLlmCalls, toolMode, commit: dirty ? `${commit}-dirty` : commit, log: (l) => console.log(l) });
+  const { report, logs } = await runEval({ llm: liveClients(live), model: modelMix(live), sources, maxLlmCalls, toolMode, commit: dirty ? `${commit}-dirty` : commit, log: (l) => console.log(l) });
   const dir = join(process.cwd(), "eval/reports");
   mkdirSync(dir, { recursive: true });
   const stamp = `${report.startedAt.replace(/[:.]/g, "-")}-${commit}`;

@@ -8,7 +8,7 @@ Status: **Baseline v2 (2026-11-25).** Stack: Next.js + TypeScript (D-045), `open
 2. **Human-accountable:** agents propose; the manager confirms, edits, rejects and accepts verdicts.
 3. **Agents reason, code decides:** LLMs interpret language and investigate; deterministic code owns dates, state, risk, metrics, validation and caps (D-004).
 4. **Real agent collaboration:** a planner, specialists with tools, and agents that check other agents' work (Challenger, Verification).
-5. **Stateless and cheap:** fits Vercel Hobby and a $5–10 model budget (L-1…L-6).
+5. **Stateless and cheap:** fits Vercel Hobby and a $25 one-off model budget (L-1…L-6, D-062).
 6. **Honest demo:** what judges see is what the product does; recorded runs are real and labelled.
 7. **Demo-to-production path:** the domain model keeps tenant, permission and provenance concepts so the later architecture (§16) can be added without redesign.
 
@@ -19,7 +19,7 @@ Status: **Baseline v2 (2026-11-25).** Stack: Next.js + TypeScript (D-045), `open
 | Next.js or FastAPI/Flask, deployed on Vercel Hobby | R-13, R-14, R-24 | Serverless functions only; no always-on worker or queue |
 | 5 min per request; no state between requests; 4.5 MB payloads | L-1, L-2, L-3 | One agent step per request; the browser drives the run; bundled data loaded server-side |
 | LiteLLM key, server-only, model list arrives Friday | R-10, R-20, R-21, Q-2 | Single model gateway; runtime works with or without native tool calling |
-| ~$5–10 total model budget | Q-5, L-4 | Per-step and per-run call caps; recorded runs for normal viewing; live runs behind an access code |
+| $25 one-off total model budget | Q-5, L-4, D-062 | Per-step and per-run call caps; recorded runs for normal viewing; live runs behind an access code |
 | Made-up data only | R-12 | All data bundled from `docs/DATASET.md`; no paste or upload |
 | No server-side writes (owner decision) | D-013 | No database, no object storage; visitor state in browser storage (D-014) |
 

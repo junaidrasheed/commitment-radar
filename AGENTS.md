@@ -22,7 +22,7 @@ When this file conflicts with a task prompt, this file wins unless the owner exp
 - **Stack:** Next.js or FastAPI/Flask on Vercel Hobby; no Streamlit/Gradio; no always-on servers, background workers or databases (R-14, D-013, D-031).
 - **No runtime server writes:** all data is bundled; visitor state lives in browser storage (D-013, D-014).
 - **Honest demo:** anything shown to evaluators is what the product does. Recorded runs come from real runs of the deployed code and are labelled. Never hard-code agent output, findings or metrics to look good.
-- **Budget:** the model budget is ~$5–10 for the whole competition (Q-5). Enforce call caps in code; don't run live evals or recordings casually; report spend.
+- **Budget:** the model budget is **$25 in total, a one-off cap** for the whole competition (Q-5 update, D-062). Agent iteration happens on a local model (D-061); the real key is spent only on the probe, one eval and the recordings, each with the owner's yes. Enforce call caps in code; report spend.
 - **Timing and authorization:** pre-kickoff code is allowed by the organizers (Q-1), but implementation in this repository starts only on the owner's explicit go-ahead.
 - **Safe agent settings:** work in Accept Edits mode (R-22); no destructive shell commands; no pushes, deploys or Vercel/GitHub setting changes unless the owner asks.
 - **Scope:** build only MUST items (`PLAN.md` §8) until all pass; SHOULD in order; COULD only with owner approval. Every feature must trace to a judging criterion in `docs/COMPLIANCE.md`.

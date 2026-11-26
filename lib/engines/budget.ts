@@ -11,6 +11,13 @@ export const TOOL_CAPS: Record<AgentId, number> = {
 };
 export const stepCap = (agent: AgentId) => TOOL_CAPS[agent] + 2;
 
+/** Model tier per agent (specs/10 §4, D-062): strong = LITELLM_MODEL (Sonnet 5.5), fast = LITELLM_MODEL_FAST (Haiku 5.5). */
+export type ModelTier = "strong" | "fast";
+export const MODEL_TIER: Record<AgentId, ModelTier> = {
+  supervisor: "fast", discovery: "fast", classification: "strong", contextInvestigator: "fast", ownership: "fast",
+  deadline: "fast", challenger: "strong", verification: "strong", drafting: "fast", riskEscalation: "fast",
+};
+
 export const RESERVED_CALLS_PER_PENDING_STEP = 2;
 export const LIVE_RUNS_PER_DAY = 3;
 

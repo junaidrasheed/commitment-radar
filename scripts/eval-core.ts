@@ -2,7 +2,7 @@
 // Lives in scripts/ (it reads answer keys, which lib/agents and lib/tools may never import).
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
-import type { LlmClient } from "@/lib/agents/llm";
+import type { LlmClient, LlmFor } from "@/lib/agents/llm";
 import { PROMPT_VERSION } from "@/lib/agents/prompts";
 import { WORKFLOW_CAPS } from "@/lib/engines/budget";
 import { match, totals, type AccuracyReport } from "@/lib/engines/evalMatch";
@@ -20,9 +20,12 @@ export type EvalReport = {
 };
 
 export type EvalOptions = {
-  llm: LlmClient; sources: string[]; maxLlmCalls: number; toolMode: ToolMode | "auto"; commit: string;
+  /** One client, or a per-agent picker (model tiers); `model` labels the report and run headers. */
+  llm: LlmClient | LlmFor; model?: string; sources: string[]; maxLlmCalls: number; toolMode: ToolMode | "auto"; commit: string;
   env?: Record<string, string | undefined>; sleep?: (ms: number) => Promise<void>; now?: () => number; log?: (line: string) => void;
 };
+
+const modelLabel = (o: EvalOptions) => o.model ?? (typeof o.llm === "function" ? "mixed" : o.llm.model);
 
 const keyFor = (root: string, id: string) => AnswerKey.parse(JSON.parse(readFileSync(join(root, "data/answer-keys", `${id}.json`), "utf8")));
 
@@ -45,7 +48,7 @@ export async function runEval(o: EvalOptions, root = process.cwd()): Promise<{ r
     const runner = new WorkflowRun({
       subject: { workflow: "extraction", sourceId, projectId: src.projectId, workspaceId: d.workspace.id, timezone: src.timezone, projectCommitments: d.seedCommitments.filter((c) => c.projectId === src.projectId) },
       transport: inProcessTransport(o.llm, { toolMode: o.toolMode, env: o.env ?? process.env, sleep: o.sleep }),
-      clockNow: demo, sleep: o.sleep, now: o.now, meta: { commit: o.commit, promptVersion: PROMPT_VERSION, model: o.llm.model },
+      clockNow: demo, sleep: o.sleep, now: o.now, meta: { commit: o.commit, promptVersion: PROMPT_VERSION, model: modelLabel(o) },
     });
     const run = await runner.start();
     total += run.llmCalls;
@@ -61,7 +64,7 @@ export async function runEval(o: EvalOptions, root = process.cwd()): Promise<{ r
   }
 
   const report: EvalReport = {
-    commit: o.commit, promptVersion: PROMPT_VERSION, model: o.llm.model, toolMode: o.toolMode, startedAt: new Date(started).toISOString(), durationMs: now() - started,
+    commit: o.commit, promptVersion: PROMPT_VERSION, model: modelLabel(o), toolMode: o.toolMode, startedAt: new Date(started).toISOString(), durationMs: now() - started,
     runs, accuracy: totals(reports), totalLlmCalls: total, totalEstimatedCostUsd: cost === null ? null : Math.round(cost * 10000) / 10000, aborted,
   };
   return { report, logs };

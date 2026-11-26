@@ -8,7 +8,7 @@ export const discovery: AgentDef<DiscoverInput, DiscoveryOutput, DiscoveryResult
   id: "discovery",
   tools: ["get_segments", "search_source"],
   toolCap: 6,
-  maxTokens: 2000,
+  maxTokens: 6000,
   output: DiscoveryOutput,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);

@@ -236,7 +236,7 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Decision:** One tool adapter with native tool calls and a strict JSON action fallback; same events either way.
 
 ## D-037 — Budget allocation and call caps
-- **Date:** 2026-11-25 · **Status:** Accepted (caps amended by D-051) (numbers pending exact budget, O-009) · **By:** proposed by Claude, confirmed by owner 2026-11-25 (Q-5)
+- **Date:** 2026-11-25 · **Status:** Accepted (caps amended by D-051; budget and allocation superseded by D-062) · **By:** proposed by Claude, confirmed by owner 2026-11-25 (Q-5)
 - **Decision:** Caps per `specs/10` §4 (extraction ≤ 30 calls, verification ≤ 8, clarification ≤ 2, risk review ≤ 12), reset to 1.3× the Friday measurement; allocation: development 30%, evaluation 25%, recordings 10%, judges' live runs 35%; ≤ 3 live runs per session per day.
 
 ## D-038 — Challenger-rejected candidates stay visible and restorable
@@ -384,6 +384,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** a scripted-model mode in the app (proves plumbing only); waiting for the key.
 - **Consequences:** `.env.example` documents the local setup; findings feed prompt or post-check fixes through `specs/14` / `specs/10` first.
 
+## D-062 — Sonnet for judgement, Haiku for tool work; $25 one-off budget
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (organizer feedback: the gateway offers Claude Sonnet 5.5 and Haiku; "$25 is the overall product budget"; chose "Split by judgement" and "Probe, one eval, recordings")
+- **Context:** the budget is now known: $25 in total, a one-off cap, so the agents cannot be tuned on the key. Sonnet 5.5 costs $2/$10 per million input/output tokens, Haiku 5.5 $0.10/$0.50. Both think by default and thinking counts toward `max_tokens`.
+- **Decision:** a model tier per agent (`specs/10` §4): Sonnet 5.5 for Classifier, Skeptic and Auditor; Haiku 5.5 for the other agents, via `LITELLM_MODEL` and `LITELLM_MODEL_FAST`. `max_tokens` raised so thinking cannot truncate answers (`specs/12` §8). Temperature is not re-sent to a model that rejected it. The key is used only for a probe, one eval and the four recordings, each after the owner's yes; prompt iteration happens on a local model (D-061). The eval and recordings use the same mix judges get.
+- **Alternatives:** all Sonnet (~$0.45 per extraction run, ~40 judge runs of headroom); all Haiku (cheapest, weaker judgement on the hard cases).
+- **Consequences:** amends D-037 (allocation now in `specs/10` §4) and resolves O-009; O-010 narrows to probing tool calling and the cost header on Friday. `AGENTS.md`, `PLAN.md`, `ARCHITECTURE.md`, `docs/RULES_SNAPSHOT.md` (Q-2, Q-5 updates), `specs/12` §8, `specs/18` §5 and `.env.example` updated.
+
 ---
 
 ## Open decisions
@@ -398,7 +405,7 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 | O-006 | Retention/privacy rules for transcripts | Not applicable to the competition build (fictional data, no server storage, D-044); needed before any real data |
 | O-007 | Integrations approved for a demo | Resolved: none; mock artifact store (D-028) |
 | O-008 | Acceptable completion evidence | Resolved for MVP: agent-proposed, reviewer-confirmed criteria (D-029) checked against artifacts or attestation (D-028, D-035) |
-| O-009 | Exact model budget | Pending: owner to share the figure; sets D-037 caps |
-| O-010 | Model list and tool-calling support | Pending: Friday 27 Nov probe (Q-2) |
+| O-009 | Exact model budget | Resolved: $25 in total, one-off (D-062) |
+| O-010 | Model list and tool-calling support | Models: Claude Sonnet 5.5 and Haiku (D-062); tool calling and cost header confirmed by the Friday probe |
 | O-011 | Owner confirmation of Proposed decisions D-032…D-044 | Resolved: confirmed 2026-11-25 |
 | O-012 | Approval of D-049 (remaining technical recommendations and dependency list) | Resolved: approved 2026-11-25 |

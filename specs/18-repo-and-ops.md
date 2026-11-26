@@ -62,7 +62,8 @@ Server-only modules start with `import "server-only"`.
 ## 5. Environment variables (`.env.example`)
 | Name | Required | Notes |
 |---|---|---|
-| `LITELLM_BASE_URL`, `LITELLM_API_KEY`, `LITELLM_MODEL` | live | From the organizers (Fri 27 Nov) |
+| `LITELLM_BASE_URL`, `LITELLM_API_KEY`, `LITELLM_MODEL` | live | From the organizers (Fri 27 Nov); `LITELLM_MODEL` = the strong model (Claude Sonnet 5.5) |
+| `LITELLM_MODEL_FAST` | optional | The fast model (Claude Haiku 5.5) for fast-tier agents (`specs/10` §4); unset → `LITELLM_MODEL` |
 | `ACCESS_CODE` | live | Letters and digits, ≥ 12 chars; printed in the submission summary |
 | `ACCESS_COOKIE_SECRET` | live | ≥ 32 random bytes, hex |
 | `AGENT_TOOL_MODE` | optional | `native` / `json`; default `auto` |

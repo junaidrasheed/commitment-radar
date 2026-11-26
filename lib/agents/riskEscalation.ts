@@ -10,7 +10,7 @@ export const riskEscalation: AgentDef<RiskNotesInput, RiskNoteOutput, RiskNoteOu
   id: "riskEscalation",
   tools: ["get_commitment", "get_segments", "list_commitments", "get_artifact_history"],
   toolCap: 6,
-  maxTokens: 1200,
+  maxTokens: 4000,
   output: RiskNoteOutput,
   render: ({ input, ctx }) => inputBlock({
     projectId: ctx.projectId,

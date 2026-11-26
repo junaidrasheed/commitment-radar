@@ -9,7 +9,7 @@ export const supervisor: AgentDef<PlanInput, ExtractionPlan, PlanResult> = {
   id: "supervisor",
   tools: ["get_source_outline", "list_participants", "find_related_sources"],
   toolCap: 3,
-  maxTokens: 800,
+  maxTokens: 3000,
   output: ExtractionPlan,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);

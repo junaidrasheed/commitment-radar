@@ -1,6 +1,6 @@
 # PLAN.md — Delivery plan
 
-Status: **Baseline v2 (2026-11-25).** All times PKT. Phases end at checkpoints (CP). A phase is done only when its acceptance criteria are verified and the evidence is in `docs/COMPLIANCE.md`. Budget: 20–35 build hours (owner, A3); model budget ~$5–10 (Q-5).
+Status: **Baseline v2 (2026-11-25).** All times PKT. Phases end at checkpoints (CP). A phase is done only when its acceptance criteria are verified and the evidence is in `docs/COMPLIANCE.md`. Budget: 20–35 build hours (owner, A3); model budget $25 total, one-off (Q-5 update, D-062).
 
 ## 1. Delivery objective
 A live, login-free competition MVP that shows the complete lifecycle:

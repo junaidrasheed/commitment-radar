@@ -11,7 +11,7 @@ export const verification: AgentDef<VerifyInput, VerificationOutput, Verificatio
   id: "verification",
   tools: ["search_artifacts", "get_artifact", "get_artifact_history", "get_ticket", "get_commitment"],
   toolCap: 8,
-  maxTokens: 1500,
+  maxTokens: 6000,
   output: VerificationOutput,
   render: ({ input, ctx }) => {
     const c = input.commitment;

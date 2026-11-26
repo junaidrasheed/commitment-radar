@@ -65,7 +65,7 @@ Each rule has an ID used by `COMPLIANCE.md`, `SPECS.md` and `PLAN.md`.
 | Q | Question | Answer |
 |---|---|---|
 | Q-1 | Is pre-kickoff work allowed, including code? | **Yes.** Code may be written before 27 Nov. (Implementation in this repo still waits for the owner's explicit go-ahead.) |
-| Q-2 | Which models are enabled; tool calling / JSON mode? | **LiteLLM only; the key (and model list) will be shared on Friday 27 Nov.** Tool-calling and JSON-mode support unknown until then. |
+| Q-2 | Which models are enabled; tool calling / JSON mode? | **LiteLLM only; the key (and model list) will be shared on Friday 27 Nov.** Tool-calling and JSON-mode support unknown until then. **Update 2026-11-26 (organizer feedback, relayed by the owner):** the gateway will offer Claude Sonnet 5.5 and Haiku models. |
 | Q-3 | Is a clearly labelled recorded run acceptable as a demo fallback? | **Yes.** |
 | Q-4 | Is a live-run access code printed in the submission summary acceptable? | **Yes.** |
-| Q-5 | Key spend cap; active through December? | **Low: about $5–10 in total.** Exact figure to be shared by the owner. Treat as the budget for the whole competition, including evaluation. |
+| Q-5 | Key spend cap; active through December? | **Low: about $5–10 in total.** Exact figure to be shared by the owner. Treat as the budget for the whole competition, including evaluation. **Update 2026-11-26 (owner):** **$25 in total, a one-off spend cap** for the whole product (probe, evaluation, recordings and every judge's live run); no room for trial-and-error testing on the key. |

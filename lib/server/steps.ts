@@ -3,7 +3,7 @@
 import "server-only";
 import { z } from "zod";
 import { AGENTS } from "@/lib/agents";
-import type { LlmClient } from "@/lib/agents/llm";
+import type { LlmClient, LlmFor } from "@/lib/agents/llm";
 import { runAgent, StepFailure, type EmitBody } from "@/lib/agents/runtime";
 import { locateQuote } from "@/lib/engines/quotes";
 import {
@@ -131,7 +131,8 @@ function handoff(stepId: string, output: unknown): EmitBody | null {
   }
 }
 
-export type StepDeps = { llm: LlmClient; toolMode: ToolMode | "auto"; signal?: AbortSignal; sleep?: (ms: number) => Promise<void>; now?: () => number };
+/** `llm` is one client for every agent (tests, a single local model) or a per-agent picker (model tiers, D-062). */
+export type StepDeps = { llm: LlmClient | LlmFor; toolMode: ToolMode | "auto"; signal?: AbortSignal; sleep?: (ms: number) => Promise<void>; now?: () => number };
 
 /** Run a prepared step; every event is passed to `write` already framed (runId, stepId, seq; t = ms since step start). */
 export async function runStep(p: Prepared, deps: StepDeps, write: (e: RunEvent) => void): Promise<{ status: "completed" | "failed" }> {
@@ -142,7 +143,7 @@ export async function runStep(p: Prepared, deps: StepDeps, write: (e: RunEvent) 
   emit({ type: "step_started", agent: p.agent, attempt: p.req.attempt });
   try {
     const r = await runAgent(AGENTS[p.agent], {
-      input: p.input, ctx: p.ctx, llm: deps.llm, emit, callLimit: p.limit, toolMode: deps.toolMode, signal: deps.signal, sleep: deps.sleep,
+      input: p.input, ctx: p.ctx, llm: typeof deps.llm === "function" ? deps.llm(p.agent) : deps.llm, emit, callLimit: p.limit, toolMode: deps.toolMode, signal: deps.signal, sleep: deps.sleep,
     });
     if (p.req.stepId === "plan") {
       const pr = r.output as { plan: never; defaulted: boolean; droppedEntries: string[] };

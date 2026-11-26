@@ -8,7 +8,7 @@ export const ownership: AgentDef<OwnerInput, OwnershipOutput, OwnershipResult> =
   id: "ownership",
   tools: ["lookup_person", "get_project_team", "get_segments"],
   toolCap: 6,
-  maxTokens: 1500,
+  maxTokens: 4000,
   output: OwnershipOutput,
   render: ({ input, ctx }) => {
     const src = currentSource(ctx);
