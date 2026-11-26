@@ -1,6 +1,8 @@
 import { describe, expect, it } from "vitest";
 import { applyChallenge, assemble, type AssembleInput } from "@/lib/engines/assemble";
 import { allowedCalls, canStart, stepCap, WORKFLOW_CAPS } from "@/lib/engines/budget";
+import { candidateAgents, commitmentAgents } from "@/lib/engines/provenance";
+import type { Draft, VerificationRecord } from "@/lib/schemas";
 import { runCap, stepBudget } from "@/lib/server/budget";
 import { Candidate, Observation } from "@/lib/schemas";
 import { cspan, deadline, ev, owner, vspan } from "../fixtures";
@@ -138,6 +140,32 @@ describe("applyChallenge (specs/12 §7)", () => {
   });
   it("a failed challenge step sends everything to the queue as not challenged", () => {
     expect(applyChallenge(cands, null).every((c) => c.status === "pending_review" && c.reviewReasons.includes("not_challenged"))).toBe(true);
+  });
+});
+
+describe("agent provenance (specs/10 §1a, D-060)", () => {
+  const cands = assemble(t1Input()).candidates;
+  const [first, , , , last] = cands;
+  it("tags only agents whose output the candidate carries", () => {
+    // SP-002 has owner and deadline items; nothing was challenged yet.
+    expect(candidateAgents(first!)).toEqual(["discovery", "classification", "ownership", "deadline"]);
+    // SP-007 has neither an owner nor a deadline item: resolution failed, so no Attributor or Timekeeper.
+    expect(last!.reviewReasons).toContain("resolution_failed");
+    expect(candidateAgents(last!)).toEqual(["discovery", "classification"]);
+    const [challenged] = applyChallenge([first!], { items: [{ candidateId: first!.id, verdict: "uphold", issues: [], evidence: [], reason: "Clear" }], notes: "" });
+    expect(candidateAgents(challenged!)).toContain("challenger");
+  });
+  it("bundled commitments get no tags; confirmed, verified and drafted ones get real ones", () => {
+    const seed = seedBase().commitments;
+    const none = { candidates: cands, verifications: seedBase().verifications, drafts: [] as Draft[] };
+    for (const c of seed) expect(commitmentAgents(c, none)).toEqual([]);
+    const c = { ...seed[1]!, candidateId: first!.id };
+    const verif = { ...seedBase().verifications[0]!, id: "V-x", commitmentId: c.id, runId: "run-0a1b2c3d" } as VerificationRecord;
+    const draft = { id: "D-x", commitmentId: c.id, candidateId: null, runId: "run-0a1b2c3d" } as Draft;
+    expect(commitmentAgents(c, { candidates: cands, verifications: [verif], drafts: [draft] }))
+      .toEqual(["discovery", "classification", "ownership", "deadline", "verification", "drafting"]);
+    // A manager attestation (no run) does not make the Auditor appear.
+    expect(commitmentAgents(c, { candidates: cands, verifications: [{ ...verif, runId: null }], drafts: [] })).not.toContain("verification");
   });
 });
 

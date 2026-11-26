@@ -6,8 +6,9 @@ import { useRouter } from "next/navigation";
 import type { RunEvent, RunState, StepState } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { RECORDED_RUNS, sourceById } from "@/lib/client/data";
-import { AGENT, errorMessage, fmtDateTime, personName, WORKFLOW } from "@/lib/client/format";
+import { AGENT, AGENT_ROLE, errorMessage, fmtDateTime, personName, WORKFLOW } from "@/lib/client/format";
 import { Button, Card, Chip, cx, Empty, PageHeader, ReasonButton } from "../ui";
+import { AgentAvatar } from "../agents";
 
 const subjectLabel = (r: Pick<RunState, "workflow" | "subjectId">) =>
   r.workflow === "extraction" ? sourceById(r.subjectId)?.title ?? r.subjectId : r.subjectId;
@@ -79,7 +80,7 @@ function StepIcon({ status }: { status: StepState["status"] }) {
 function feedLine(e: RunEvent): { text: string; detail?: string; tone?: string } | null {
   const who = (id: string) => AGENT[id as keyof typeof AGENT] ?? id;
   switch (e.type) {
-    case "step_started": return { text: `${who(e.agent)} started${e.attempt > 1 ? ` (attempt ${e.attempt})` : ""}` };
+    case "step_started": return { text: `Started${e.attempt > 1 ? ` (attempt ${e.attempt})` : ""}` };
     case "plan": return { text: `Plan: ${e.plan.checks.join(", ")}${e.defaulted ? " (default plan used)" : ""}`, detail: e.plan.reason };
     case "tool_called": return { text: `Called ${e.tool}`, detail: e.argsSummary };
     case "tool_result": return { text: `${e.ok ? "Result" : "Tool error"}: ${e.resultSummary}`, tone: e.ok ? undefined : "text-warning-text" };
@@ -153,8 +154,8 @@ export function RunView({ id }: { id: string }) {
           <ol className="space-y-2">
             {run.steps.map((st) => (
               <li key={st.id} data-testid={`lane-${st.agent}`} className={cx("rounded-[8px] border px-3 py-2", st.status === "running" ? "border-accent bg-accent-soft" : "border-border")}>
-                <div className="flex items-center gap-2"><StepIcon status={st.status} /><span className="font-medium">{AGENT[st.agent as keyof typeof AGENT]}</span><span className="ml-auto text-[12px] text-muted-text">{STEP_LABEL[st.status]}</span></div>
-                <div className="mt-0.5 text-[12px] text-muted-text">{st.agent === "assemble" ? "Deterministic engine" : `${st.llmCalls} model · ${st.toolCalls} tool calls`}{st.startedAt && st.endedAt ? ` · ${((st.endedAt - st.startedAt) / 1000).toFixed(1)} s` : ""}</div>
+                <div className="flex items-center gap-2"><AgentAvatar agent={st.agent} size="md" /><span className="min-w-0"><span className="block font-medium">{AGENT[st.agent]}{st.agent === "assemble" && <span className="font-normal text-muted-text"> (no AI)</span>}</span><span className="block truncate text-[12px] text-muted-text" title={AGENT_ROLE[st.agent]}>{AGENT_ROLE[st.agent]}</span></span><span className="ml-auto flex shrink-0 items-center gap-1 text-[12px] text-muted-text"><StepIcon status={st.status} />{STEP_LABEL[st.status]}</span></div>
+                <div className="mt-1 pl-10 text-[12px] text-muted-text">{st.agent === "assemble" ? "Deterministic engine" : `${st.llmCalls} model · ${st.toolCalls} tool calls`}{st.startedAt && st.endedAt ? ` · ${((st.endedAt - st.startedAt) / 1000).toFixed(1)} s` : ""}</div>
                 {st.status === "failed" && st.error && (
                   <div className="mt-1 text-[12.5px] text-critical-text">{errorMessage(st.error.code)}
                     {run.mode === "live" && run.status === "running" && <Button data-testid="act-retry" className="ml-2" onClick={() => void s.retryStep(run.id, st.id)}>{st.attempt >= 5 ? "Retry limit reached" : "Retry"}</Button>}
@@ -173,7 +174,7 @@ export function RunView({ id }: { id: string }) {
               return (
                 <li key={e.seq} className={cx(e.type === "handoff" && "border-l-2 border-violet pl-2", l.tone)}>
                   <span className="mr-2 font-mono text-[11.5px] text-muted-text">{(e.t / 1000).toFixed(1)}s</span>
-                  {step && <span className="mr-1 text-[12px] text-muted-text">[{AGENT[step.agent as keyof typeof AGENT]}]</span>}
+                  {step && <span className="mr-1.5 inline-flex items-center gap-1 align-middle text-[12px] font-medium text-muted-text"><AgentAvatar agent={step.agent} size="xs" />{AGENT[step.agent]}</span>}
                   {l.detail ? <details className="inline"><summary className="inline cursor-pointer">{l.text}</summary><code className="mt-1 block rounded bg-bg px-2 py-1 font-mono text-[12px] text-text">{l.detail}</code></details> : l.text}
                 </li>
               );

@@ -6,12 +6,13 @@ import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useState } from "react";
 import { DateTime } from "luxon";
-import type { Candidate, Deadline, Draft } from "@/lib/schemas";
+import type { AgentId, Candidate, Deadline, Draft } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { people, personById, projectById, sourceById } from "@/lib/client/data";
 import { fmtDay, fmtDeadline, isClientPerson, ownerName, personName, randomId, REVIEW_REASON, SPEECH_ACT } from "@/lib/client/format";
 import { EvidenceQuote } from "../evidence";
 import { Button, CandidateChip, Chip, cx, Empty, Field, inputCls, Modal, PageHeader } from "../ui";
+import { AgentName, AgentStack, agentsForCandidate } from "../agents";
 
 const TABS = [
   { id: "pending", label: "Awaiting review", match: (c: Candidate) => c.status === "pending_review", testId: "tab-pending" },
@@ -92,6 +93,8 @@ export function CandidateCard({ c }: { c: Candidate }) {
   const act = (fn: () => string | null) => { const e = fn(); setError(e); if (!e) setDialog(null); };
   const draft = c.clarification?.draftId ? s.eff.drafts.find((d) => d.id === c.clarification!.draftId) : undefined;
   const open = c.status === "pending_review" || c.status === "needs_clarification";
+  const agents = agentsForCandidate(s.eff, c);
+  const by = (a: AgentId) => agents.includes(a) && <span className="ml-1.5 normal-case tracking-normal text-muted-text">· by <AgentName agent={a} className="text-text" /></span>;
 
   return (
     <article data-testid={`cand-${c.id}`} className="space-y-4 rounded-[12px] border border-border bg-surface p-4">
@@ -99,7 +102,7 @@ export function CandidateCard({ c }: { c: Candidate }) {
         <div>
           <h2 className="text-[17px] font-semibold">{c.title}</h2>
           <p className="text-[12.5px] text-muted-text">
-            <Chip tone="violet" icon={<Sparkles className="size-3.5" aria-hidden />}>Suggested by agents</Chip>{" "}
+            <span className="inline-flex items-center gap-1.5 align-middle"><Chip tone="violet" icon={<Sparkles className="size-3.5" aria-hidden />}>Suggested by agents</Chip><AgentStack agents={agents} /></span>{" "}
             {src && <Link href={`/sources/${src.id}`} className="underline">{src.title} · {fmtDay(src.startedAt)}</Link>}
           </p>
         </div>
@@ -119,13 +122,13 @@ export function CandidateCard({ c }: { c: Candidate }) {
 
       <dl className="grid gap-3 text-[13.5px] sm:grid-cols-2">
         <div>
-          <dt className="text-[12px] font-medium uppercase tracking-wide text-muted-text">Owner</dt>
+          <dt className="text-[12px] font-medium uppercase tracking-wide text-muted-text">Owner{by("ownership")}</dt>
           <dd>{ownerLine(c)}{c.ownerProposal.owner.personId && isClientPerson(c.ownerProposal.owner.personId) && <Chip tone="info"> client</Chip>}
             {c.ownerProposal.basis && <span className="text-muted-text"> · {c.ownerProposal.basis.replace(/_/g, " ")} · {c.fieldCertainty.owner} certainty</span>}</dd>
           <dd className="text-muted-text">To: {personName(c.counterpartyPersonId) ?? "not named"} · owed by {c.owedBy === "client" ? "the client" : "the firm"}</dd>
         </div>
         <div>
-          <dt className="text-[12px] font-medium uppercase tracking-wide text-muted-text">Deadline</dt>
+          <dt className="text-[12px] font-medium uppercase tracking-wide text-muted-text">Deadline{by("deadline")}</dt>
           <dd>{c.deadlineProposal.phrase && <>&ldquo;{c.deadlineProposal.phrase}&rdquo; → </>}{c.deadlineProposal.date ? `${fmtDeadline(c.deadlineProposal)} · PKT` : `Unresolved — ${c.deadlineProposal.unresolvedReason ?? "no deadline stated"}`}</dd>
           <dd className="text-muted-text">{c.fieldCertainty.deadline} certainty</dd>
         </div>
@@ -137,7 +140,7 @@ export function CandidateCard({ c }: { c: Candidate }) {
       </div>
 
       <div className="text-[13.5px]">
-        <h3 className="mb-1 text-[12px] font-medium uppercase tracking-wide text-muted-text">Challenger</h3>
+        <h3 className="mb-1 text-[12px] font-medium uppercase tracking-wide text-muted-text">Challenge{by("challenger")}</h3>
         {!c.challenge ? <p className="text-muted-text">Not challenged.</p>
           : c.challenge.verdict === "uphold" ? <p>Upheld — {c.challenge.reason}</p>
           : <p className={c.challenge.verdict === "reject" ? "text-critical-text" : "text-warning-text"}>{c.challenge.verdict === "reject" ? "Rejected" : "Flagged"}: {c.challenge.issues.map((i) => i.problem).join("; ") || c.challenge.reason}

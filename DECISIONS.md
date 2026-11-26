@@ -369,6 +369,21 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** keep a small Playwright smoke test.
 - **Consequences:** `AGENTS.md` §9/§12, `PLAN.md` P3-4, `docs/COMPLIANCE.md` (J-1, release gate), `specs/15` §6, `specs/17` and `specs/18` updated. The `docs/TECH_RECOMMENDATION.md` entry stays as history. Unit, integration and check-script gates are unchanged.
 
+## D-060 — Agent identities: one-word names and avatars
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("Use avatars along with one word names. Update DESIGN.md rule"; "Real provenance only")
+- **Context:** agents were shown only by their role label, so a manager could not easily see which agent did what; DESIGN.md ruled out agent avatars.
+- **Decision:** every agent gets a unique one-word name, a one-line role and a simple avatar (line icon on a violet-tinted circle) — table in `specs/10` §1a. Records show the agents that worked on them, derived only from what the record shows (context facts, resolution fallbacks, challenge result, agent-run verifications and drafts). The bundled commitments C-01…C-10 carry no agent tags because no agent produced them. Names are display-only; `AgentId`s and prompts are unchanged.
+- **Alternatives:** code + role chip without avatars; tagging bundled commitments too (rejected: invented provenance).
+- **Consequences:** `DESIGN.md` §5 rule changed; `specs/10` §1a and `specs/15` §3.1, §3.2, §3.4, §3.6 updated; README agent table shows names.
+
+## D-061 — Verify the agents locally with an open model before the organizer key
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (chose "Local real model (Ollama)")
+- **Context:** the agents had only run against a scripted model in unit tests; the owner wants to see them work with a real model before Friday.
+- **Decision:** point the existing gateway settings at a local Ollama server (OpenAI-compatible endpoint) in the local env file only, and run the real workflows in the local app and `npm run eval`. No code path changes: Ollama is just another OpenAI-compatible endpoint. Local runs cost nothing and are logged in `eval/SPEND.md` as $0.
+- **Limits:** results come from a small local model, not the organizer's model. They are never bundled as recordings, eval numbers or accuracy figures, and are not quoted in the README or summary. Production keeps using only the organizer gateway.
+- **Alternatives:** a scripted-model mode in the app (proves plumbing only); waiting for the key.
+- **Consequences:** `.env.example` documents the local setup; findings feed prompt or post-check fixes through `specs/14` / `specs/10` first.
+
 ---
 
 ## Open decisions

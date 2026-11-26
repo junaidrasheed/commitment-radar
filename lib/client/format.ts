@@ -43,9 +43,23 @@ export const REVIEW_REASON: Record<ReviewReason, string> = {
   challenger_flag: "Flagged by Challenger", not_challenged: "Not challenged", possible_duplicate: "Possible duplicate", resolution_failed: "Resolution failed",
 };
 export const WORKFLOW: Record<Workflow, string> = { extraction: "Find commitments", verification: "Verify completion", clarification: "Draft clarification", risk_review: "Risk review" };
+/** One-word agent names (specs/10 §1a, D-060). Display-only: AgentIds and prompts are unchanged. */
 export const AGENT: Record<AgentId | "assemble", string> = {
-  supervisor: "Supervisor", discovery: "Discovery", classification: "Classification", contextInvestigator: "Context Investigator", ownership: "Ownership",
-  deadline: "Deadline", challenger: "Challenger", verification: "Verification", drafting: "Communication Drafting", riskEscalation: "Risk & Escalation", assemble: "Engine (no AI)",
+  supervisor: "Planner", discovery: "Scout", classification: "Classifier", contextInvestigator: "Investigator", ownership: "Attributor",
+  deadline: "Timekeeper", challenger: "Skeptic", verification: "Auditor", drafting: "Scribe", riskEscalation: "Sentinel", assemble: "Engine",
+};
+export const AGENT_ROLE: Record<AgentId | "assemble", string> = {
+  supervisor: "Decides which checks a meeting needs and makes the plan visible",
+  discovery: "Finds every statement that might create or change an obligation",
+  classification: "Decides whether each statement is a real commitment, and its conditions",
+  contextInvestigator: "Resolves references using earlier meetings and existing commitments",
+  ownership: "Works out who owns it and who it's owed to, from the directory",
+  deadline: "Turns the deadline phrase into a date, only through the date tool",
+  challenger: "Tries to prove each suggestion wrong before a person sees it",
+  verification: "Checks documents and tickets to see whether \"done\" is really done",
+  drafting: "Writes short clarification drafts; never sends anything",
+  riskEscalation: "Writes impact notes for at-risk commitments",
+  assemble: "Deterministic engine, no AI: combines the agents' results into suggestions",
 };
 
 export function errorMessage(code: ErrorCode | string, where: "step" | "access" = "step"): string {

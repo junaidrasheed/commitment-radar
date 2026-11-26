@@ -102,7 +102,8 @@ A short overlay/panel: what the product does (2 sentences), a 5-step path (watch
 - Status chips always text + icon + colour (never colour alone).
 - Evidence quotes visually distinct (quote styling with highlighted span).
 - Dense but breathable tables.
-- Avoid gradients, glow, sparkles, animated dashboards, chat boxes as the main screen, agent avatars.
+- Avoid gradients, glow, sparkles, animated dashboards, chat boxes as the main screen.
+- Agents have a one-word name and a simple avatar (line icon on a violet-tinted circle, no faces or illustrations), so a manager can see which agent did what (D-060, `specs/10` §1a). Avatars always come with the name or an accessible label; they never stand alone as the only cue.
 - Light mode only for the competition build.
 
 ## 6. Status language

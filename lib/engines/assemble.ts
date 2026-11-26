@@ -7,6 +7,10 @@ import { needsAcceptanceReview } from "./candidateRule";
 import { noDeadline } from "./dates";
 import { possibleDuplicates, type DedupeItem } from "./dedupe";
 
+/** Fallback reasons when an agent produced no item for a span (also read by provenance.ts). */
+export const OWNER_RESOLUTION_FAILED = "Owner resolution failed";
+export const DEADLINE_RESOLUTION_FAILED = "Deadline resolution failed";
+
 export type AssembleInput = {
   runKey: string; // 8-hex suffix of the live run ID (specs/13 §7.1)
   runId: string;
@@ -85,14 +89,14 @@ export function assemble(input: AssembleInput): AssembleOutput {
           certainty: ownerItem.owner.personId === null && ownerItem.owner.teamId === null ? "low" : ownerItem.certainty,
           ambiguousBetween: ownerItem.ambiguousBetween, unresolvedReason: ownerItem.unresolvedReason,
         }
-      : { owner: { personId: null, teamId: null }, basis: null, evidence: null, certainty: "low", ambiguousBetween: [], unresolvedReason: "Owner resolution failed" };
+      : { owner: { personId: null, teamId: null }, basis: null, evidence: null, certainty: "low", ambiguousBetween: [], unresolvedReason: OWNER_RESOLUTION_FAILED };
     if (!ownerItem) reasons.push("resolution_failed");
     const ownerUnresolved = ownerProposal.owner.personId === null && ownerProposal.owner.teamId === null;
     if (ownerProposal.ambiguousBetween.length > 0) reasons.push("owner_ambiguous");
     else if (ownerUnresolved) reasons.push("owner_unresolved");
 
     const dItem = deadlineBySpan.get(span.spanId);
-    let deadline = dItem ? dItem.deadline : noDeadline(input.timezone, "Deadline resolution failed");
+    let deadline = dItem ? dItem.deadline : noDeadline(input.timezone, DEADLINE_RESOLUTION_FAILED);
     if (!dItem && !reasons.includes("resolution_failed")) reasons.push("resolution_failed");
     if (dItem?.isMeetingDateNotDeadline) deadline = noDeadline(input.timezone, "The date mentioned is the meeting date, not a deadline");
     if (deadline.alternatives.length > 0) reasons.push("deadline_ambiguous");
