@@ -1,0 +1,168 @@
+"use client";
+// Small UI primitives (specs/15; VISUAL_PRODUCTION_CONCEPT component system). Radix for dialog/tabs/tooltip/menu.
+import * as Dialog from "@radix-ui/react-dialog";
+import * as RTooltip from "@radix-ui/react-tooltip";
+import {
+  AlertTriangle, Check, CheckCircle2, Circle, CircleDot, CircleHelp, Copy, Info, PauseCircle, ShieldCheck, Slash, Strikethrough, X,
+} from "lucide-react";
+import type { ButtonHTMLAttributes, ReactNode } from "react";
+import type { CandidateStatus, CommitmentState, Severity } from "@/lib/schemas";
+import { CANDIDATE_STATUS, RISK, STATE } from "@/lib/client/format";
+
+export const cx = (...c: (string | false | null | undefined)[]) => c.filter(Boolean).join(" ");
+
+type Tone = "neutral" | "accent" | "success" | "warning" | "critical" | "info" | "violet";
+const TONE: Record<Tone, string> = {
+  neutral: "bg-bg text-muted-text border-border",
+  accent: "bg-accent-soft text-accent-text border-accent/30",
+  success: "bg-success/10 text-success-text border-success/30",
+  warning: "bg-warning/10 text-warning-text border-warning/40",
+  critical: "bg-critical/10 text-critical-text border-critical/30",
+  info: "bg-info/10 text-info-text border-info/30",
+  violet: "bg-violet/10 text-violet-text border-violet/30",
+};
+
+export function Chip({ tone = "neutral", icon, children, title, testId }: { tone?: Tone; icon?: ReactNode; children: ReactNode; title?: string; testId?: string }) {
+  return (
+    <span title={title} data-testid={testId} className={cx("inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[12px] font-medium leading-5 whitespace-nowrap", TONE[tone])}>
+      {icon}
+      {children}
+    </span>
+  );
+}
+
+const i = "size-3.5 shrink-0";
+export function StateChip({ state, attested }: { state: CommitmentState; attested?: boolean }) {
+  const map: Record<CommitmentState, [Tone, ReactNode]> = {
+    open: ["neutral", <Circle key="i" className={i} aria-hidden />],
+    in_progress: ["info", <CircleDot key="i" className={i} aria-hidden />],
+    blocked: ["warning", <PauseCircle key="i" className={i} aria-hidden />],
+    done_reported: ["accent", <CheckCircle2 key="i" className={i} aria-hidden />],
+    verified: ["success", <ShieldCheck key="i" className={i} aria-hidden />],
+    disputed: ["critical", <AlertTriangle key="i" className={i} aria-hidden />],
+    cancelled: ["neutral", <Slash key="i" className={i} aria-hidden />],
+  };
+  const [tone, icon] = map[state];
+  return <Chip tone={tone} icon={icon}>{state === "verified" && attested ? "Verified by attestation" : STATE[state]}</Chip>;
+}
+
+export function CandidateChip({ status }: { status: CandidateStatus }) {
+  const map: Record<CandidateStatus, [Tone, ReactNode]> = {
+    pending_review: ["violet", <Circle key="i" className="size-2 fill-current" aria-hidden />],
+    needs_clarification: ["warning", <CircleHelp key="i" className={i} aria-hidden />],
+    cleared: ["neutral", <Strikethrough key="i" className={i} aria-hidden />],
+    rejected: ["neutral", <X key="i" className={i} aria-hidden />],
+    duplicate: ["neutral", <Copy key="i" className={i} aria-hidden />],
+    confirmed: ["success", <Check key="i" className={i} aria-hidden />],
+  };
+  const [tone, icon] = map[status];
+  return <Chip tone={tone} icon={icon}>{CANDIDATE_STATUS[status]}</Chip>;
+}
+
+export function RiskChip({ level, count }: { level: Severity | null; count?: number }) {
+  if (!level) return <span className="text-[12px] text-muted-text">—</span>;
+  const tone: Tone = level === "high" ? "critical" : level === "medium" ? "warning" : "info";
+  return <Chip tone={tone} icon={<AlertTriangle className={i} aria-hidden />}>{RISK[level]}{count && count > 1 ? ` · ${count}` : ""}</Chip>;
+}
+
+type Variant = "primary" | "secondary" | "ghost" | "danger";
+export function Button({ variant = "secondary", className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
+  const v: Record<Variant, string> = {
+    primary: "bg-primary text-white hover:bg-primary/90 border-primary",
+    secondary: "bg-surface text-text border-border hover:bg-bg",
+    ghost: "bg-transparent border-transparent text-text hover:bg-bg",
+    danger: "bg-surface text-critical-text border-critical/40 hover:bg-critical/5",
+  };
+  return (
+    <button
+      type="button"
+      {...p}
+      className={cx("inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50", v[variant], className)}
+    />
+  );
+}
+
+export function Card({ title, action, children, className, testId }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; testId?: string }) {
+  return (
+    <section data-testid={testId} className={cx("rounded-[12px] border border-border bg-surface", className)}>
+      {(title || action) && (
+        <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
+          {title && <h2 className="text-[15px] font-semibold">{title}</h2>}
+          {action}
+        </header>
+      )}
+      <div className="p-4">{children}</div>
+    </section>
+  );
+}
+
+export function Empty({ children }: { children: ReactNode }) {
+  return <p className="rounded-[8px] border border-dashed border-border bg-bg px-3 py-4 text-center text-[13px] text-muted-text">{children}</p>;
+}
+
+export function Tip({ content, children }: { content: ReactNode; children: ReactNode }) {
+  return (
+    <RTooltip.Root delayDuration={200}>
+      <RTooltip.Trigger asChild>{children}</RTooltip.Trigger>
+      <RTooltip.Portal>
+        <RTooltip.Content sideOffset={6} className="z-50 max-w-xs rounded-[8px] bg-primary px-3 py-2 text-[12px] leading-5 text-white shadow-lg">
+          {content}
+          <RTooltip.Arrow className="fill-primary" />
+        </RTooltip.Content>
+      </RTooltip.Portal>
+    </RTooltip.Root>
+  );
+}
+
+export function InfoTip({ content, label }: { content: ReactNode; label: string }) {
+  return (
+    <Tip content={content}>
+      <button type="button" aria-label={label} className="inline-flex size-6 items-center justify-center rounded text-muted hover:text-text">
+        <Info className="size-3.5" aria-hidden />
+      </button>
+    </Tip>
+  );
+}
+
+export function Modal({ open, onOpenChange, title, description, children, testId, wide }: {
+  open: boolean; onOpenChange: (o: boolean) => void; title: string; description?: ReactNode; children: ReactNode; testId?: string; wide?: boolean;
+}) {
+  return (
+    <Dialog.Root open={open} onOpenChange={onOpenChange}>
+      <Dialog.Portal>
+        <Dialog.Overlay className="fixed inset-0 z-40 bg-primary/30" />
+        <Dialog.Content data-testid={testId} className={cx("fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[12px] border border-border bg-surface p-5 shadow-xl", wide ? "max-w-2xl" : "max-w-md")}>
+          <div className="mb-3 flex items-start justify-between gap-4">
+            <Dialog.Title className="text-[17px] font-semibold">{title}</Dialog.Title>
+            <Dialog.Close aria-label="Close" className="inline-flex size-8 items-center justify-center rounded-[8px] text-muted hover:bg-bg"><X className="size-4" aria-hidden /></Dialog.Close>
+          </div>
+          {description ? <Dialog.Description className="mb-3 text-[13px] text-muted-text">{description}</Dialog.Description> : <Dialog.Description className="sr-only">{title}</Dialog.Description>}
+          {children}
+        </Dialog.Content>
+      </Dialog.Portal>
+    </Dialog.Root>
+  );
+}
+
+export function Field({ label, children, hint }: { label: string; children: ReactNode; hint?: string }) {
+  return (
+    <label className="block text-[13px]">
+      <span className="mb-1 block font-medium">{label}</span>
+      {children}
+      {hint && <span className="mt-1 block text-[12px] text-muted-text">{hint}</span>}
+    </label>
+  );
+}
+export const inputCls = "w-full rounded-[8px] border border-muted/60 bg-surface px-3 py-2 text-[13px] focus:border-accent";
+
+export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+  return (
+    <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <h1 className="text-[28px] font-semibold leading-tight tracking-tight">{title}</h1>
+        {subtitle && <p className="mt-1 text-[14px] text-muted-text">{subtitle}</p>}
+      </div>
+      {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
+    </div>
+  );
+}

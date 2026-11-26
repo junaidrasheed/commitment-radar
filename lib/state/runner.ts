@@ -34,6 +34,8 @@ export type RunnerOptions = {
   sleep?: (ms: number) => Promise<void>;
   randomHex?: (n: number) => string;
   retryDelayMs?: number;
+  /** Resume a run saved before a reload: running steps become failed with INTERRUPTED (§5). */
+  resume?: RunState;
 };
 
 const OUTPUT_SCHEMAS: Record<string, z.ZodType> = {
@@ -56,7 +58,7 @@ type Body = RunEvent extends infer E ? (E extends RunEvent ? Omit<E, "runId" | "
 export class WorkflowRun {
   run: RunState;
   private readonly graph: StepDef[];
-  private readonly o: Required<Omit<RunnerOptions, "onUpdate" | "meta" | "runCap">> & Pick<RunnerOptions, "onUpdate" | "meta"> & { runCap: number };
+  private readonly o: Required<Omit<RunnerOptions, "onUpdate" | "meta" | "runCap" | "resume">> & Pick<RunnerOptions, "onUpdate" | "meta"> & { runCap: number };
   private readonly abort = new AbortController();
   private inFlight = new Map<string, Promise<void>>();
   private wake: (() => void) | null = null;
@@ -77,6 +79,18 @@ export class WorkflowRun {
       steps: this.graph.map((s): StepState => ({ id: s.id, agent: s.agent, status: "waiting", attempt: 1, output: null, error: null, startedAt: null, endedAt: null, llmCalls: 0, toolCalls: 0 })),
       events: [], model: opts.meta?.model ?? null, toolMode: null, llmCalls: 0, toolCalls: 0, estimatedCostUsd: null, correlationId: this.o.randomHex(16),
     };
+    if (opts.resume) {
+      const interrupted = appError("INTERRUPTED");
+      this.run = {
+        ...opts.resume,
+        steps: opts.resume.steps.map((s) => (s.status === "running" ? { ...s, status: "failed", error: interrupted } : s)),
+      };
+    }
+  }
+
+  /** True when a resumed run has a failed step the user can retry. */
+  get needsRetry(): boolean {
+    return this.run.status === "running" && this.run.steps.some((s) => s.status === "failed");
   }
 
   // ---------------- events ----------------

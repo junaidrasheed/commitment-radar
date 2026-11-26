@@ -1,0 +1,128 @@
+"use client";
+// specs/15 §3.1 — Overview.
+import { PlayCircle, X } from "lucide-react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import type { Metrics } from "@/lib/engines/metrics";
+import { useStore } from "@/lib/client/store";
+import { fmtClock, fmtDateTime, fmtDeadline, ownerName } from "@/lib/client/format";
+import { Button, Card, Empty, InfoTip, PageHeader, RiskChip, StateChip, CandidateChip } from "../ui";
+
+const CARDS: { key: keyof Omit<Metrics, "headline" | "atRisk">; label: string; def: string; href: string; tone?: string }[] = [
+  { key: "open", label: "Open", def: "Commitments that are open, in progress, blocked or disputed.", href: "/commitments?metric=open" },
+  { key: "dueSoon", label: "Due soon", def: "Open commitments due within the next 48 hours.", href: "/commitments?metric=dueSoon", tone: "text-warning-text" },
+  { key: "overdue", label: "Overdue", def: "Commitments past their deadline that are not done, verified or cancelled.", href: "/commitments?metric=overdue", tone: "text-critical-text" },
+  { key: "doneWithoutProof", label: "Done without proof", def: "Reported done more than 24 hours ago and not verified, or disputed by verification.", href: "/commitments?metric=doneWithoutProof", tone: "text-critical-text" },
+  { key: "awaitingReview", label: "Awaiting review", def: "Commitments suggested by the agents and waiting for your decision.", href: "/review?tab=pending" },
+  { key: "verifiedThisWeek", label: "Verified this week", def: "Commitments verified in the last 7 days.", href: "/commitments?metric=verifiedThisWeek", tone: "text-success-text" },
+  { key: "owedByClients", label: "Owed by clients", def: "Open commitments the client owes the firm.", href: "/commitments?metric=owedByClients" },
+];
+
+export function OverviewScreen() {
+  const s = useStore();
+  const router = useRouter();
+  const [banner, setBanner] = useState(false);
+  useEffect(() => {
+    // Per-viewer first-visit banner, read after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    try { setBanner(window.localStorage.getItem("cr-banner") !== "dismissed"); } catch { setBanner(true); }
+  }, []);
+  const dismiss = () => { setBanner(false); try { window.localStorage.setItem("cr-banner", "dismissed"); } catch { /* ignore */ } };
+  const byId = new Map(s.eff.commitments.map((c) => [c.id, c] as const));
+  const atRisk = s.metrics.atRisk.recordIds.map((id) => byId.get(id)!).map((c) => ({ c, r: s.risk(c) }))
+    .sort((a, b) => (b.r.level === "high" ? 3 : b.r.level === "medium" ? 2 : 1) - (a.r.level === "high" ? 3 : a.r.level === "medium" ? 2 : 1)).slice(0, 5);
+  const dwp = s.metrics.doneWithoutProof.recordIds.map((id) => byId.get(id)!);
+  const awaiting = s.eff.candidates.filter((c) => c.status === "pending_review").slice(0, 3);
+  const verified = s.eff.commitments.filter((c) => c.state === "verified").slice(0, 5);
+  const watch = async () => {
+    const id = await s.playRecorded("rec-wf1-t1");
+    router.push(`/activity/${id ?? "rec-wf1-t1"}`);
+  };
+
+  return (
+    <>
+      <PageHeader title="Operations overview" subtitle={<>Here&apos;s the current state of client commitments · {fmtClock(s.now)}</>} />
+      {banner && (
+        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-accent/30 bg-accent-soft px-4 py-3">
+          <PlayCircle className="size-5 text-accent-text" aria-hidden />
+          <p className="flex-1 text-[14px]">New here? Watch the agents process a client meeting.</p>
+          <Button data-testid="cta-watch" variant="primary" onClick={() => void watch()}>Watch the recorded run</Button>
+          <button type="button" onClick={dismiss} aria-label="Dismiss" className="inline-flex size-8 items-center justify-center rounded hover:bg-surface"><X className="size-4" aria-hidden /></button>
+        </div>
+      )}
+      <p data-testid="headline" className="mb-5 text-[19px] font-semibold">{s.metrics.headline}</p>
+      <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
+        {CARDS.map((m) => (
+          <Link key={m.key} href={m.href} data-testid={`metric-${m.key}`} className="group rounded-[12px] border border-border bg-surface p-3 hover:border-accent/40">
+            <div className="flex items-center justify-between text-[12.5px] text-muted-text">
+              {m.label}
+              <span onClick={(e) => e.preventDefault()}><InfoTip label={`About ${m.label}`} content={<>{m.def}<br />{fmtClock(s.now)}</>} /></span>
+            </div>
+            <div className={`text-[28px] font-semibold leading-tight ${m.tone ?? ""}`}>{s.metrics[m.key].value}</div>
+            {m.key === "awaitingReview" && s.metrics.needsClarification.value > 0 && (
+              <span className="text-[12px] text-warning-text">+ {s.metrics.needsClarification.value} need clarification</span>
+            )}
+          </Link>
+        ))}
+      </div>
+      <div className="grid gap-4 lg:grid-cols-2">
+        <Card title="At-risk client promises" testId="atrisk-list">
+          {atRisk.length === 0 ? <Empty>No client promises are at risk.</Empty> : (
+            <ul className="divide-y divide-border">
+              {atRisk.map(({ c, r }) => (
+                <li key={c.id} className="py-2">
+                  <div className="flex items-start justify-between gap-2">
+                    <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
+                    <RiskChip level={r.level} count={r.flags.length} />
+                  </div>
+                  <p className="text-[12.5px] text-muted-text">{ownerName(c.owner) ?? "No owner"} · due {fmtDeadline(c.deadline)}</p>
+                  <p className="text-[12.5px]">{r.flags.map((f) => f.reason).join(" · ")}</p>
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title="Done without proof" testId="dwp-list">
+          {dwp.length === 0 ? <Empty>Every reported completion is verified.</Empty> : (
+            <ul className="divide-y divide-border">
+              {dwp.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-2 py-2">
+                  <div>
+                    <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
+                    <p className="text-[12.5px] text-muted-text">{c.doneReport ? `Reported done ${fmtDateTime(c.doneReport.at)}` : "Disputed by verification"}</p>
+                  </div>
+                  <StateChip state={c.state} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title="Awaiting your review" testId="awaiting-list" action={<Link href="/review" className="text-[13px] text-accent-text underline">Open queue</Link>}>
+          {awaiting.length === 0 ? <Empty>Nothing waiting for review. Process a meeting from Sources to find commitments.</Empty> : (
+            <ul className="divide-y divide-border">
+              {awaiting.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-2 py-2">
+                  <Link href={`/review?candidate=${c.id}`} className="font-medium hover:underline">{c.title}</Link>
+                  <CandidateChip status={c.status} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+        <Card title="Recently verified" testId="verified-list">
+          {verified.length === 0 ? <Empty>No verified commitments yet.</Empty> : (
+            <ul className="divide-y divide-border">
+              {verified.map((c) => (
+                <li key={c.id} className="flex items-center justify-between gap-2 py-2">
+                  <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
+                  <StateChip state="verified" attested={s.eff.verifications.some((v) => v.commitmentId === c.id && v.method === "manager_attestation")} />
+                </li>
+              ))}
+            </ul>
+          )}
+        </Card>
+      </div>
+    </>
+  );
+}

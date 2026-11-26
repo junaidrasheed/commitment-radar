@@ -25,7 +25,7 @@ A live, login-free competition MVP that shows the complete lifecycle:
 | P0-5 | Prompt text per agent per `specs/14` (contracts in `specs/10`) | Each names its tools, schema and caps |
 Q-1 allows code before kickoff; implementation starts only on the owner's explicit go-ahead (given 2026-11-26, CP-1).
 
-**Status 2026-11-26:** P0-3 data generated (`npm run data`; owner review and the name-clash web search still open). P1-1 scaffold and scripts done locally (git repo, no remote or deploy yet). P1-3 agent runtime (both tool modes, caps, validation) and all ten agents with post-checks, tested with a scripted model. P1-4 engines done. Step API (`/api/step`, `/api/access`, `/api/health`), run driver and overlay reducer done (P1-5/P1-6 server side; UI not started). WF-4 (SHOULD) not built. Next: UI (`specs/15`), then eval/recording tooling (`specs/16`); live model calls wait for the key (Fri 27 Nov).
+**Status 2026-11-26:** P0-3 data generated (`npm run data`; owner review and the name-clash web search still open). P1-1 scaffold and scripts done locally (git repo, no remote or deploy yet). P1-3 agent runtime (both tool modes, caps, validation) and all ten agents with post-checks, tested with a scripted model. P1-4 engines done. Step API (`/api/step`, `/api/access`, `/api/health`), run driver and overlay reducer done. UI (`specs/15`) built and checked in the browser (all screens, lifecycle actions, clock, replay controls, 768 px). Not yet: keyboard shortcuts (COULD), Playwright e2e (`specs/17`), recorded runs and accuracy numbers (need the key). WF-4 (SHOULD) not built. Next: eval/recording tooling (`specs/16`); live model calls wait for the key (Fri 27 Nov).
 
 ## 4. Phase 1 — Walking skeleton (Fri 27 Nov) → CP-2
 | Task | Deliverable | Acceptance |
