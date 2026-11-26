@@ -69,8 +69,10 @@ export class WorkflowRun {
     const workflow: Workflow = opts.subject.workflow;
     this.graph = GRAPHS[workflow];
     this.o = {
-      now: Date.now, sleep: (ms) => new Promise((r) => setTimeout(r, ms)), randomHex: defaultHex, retryDelayMs: 3000,
-      ...opts, runCap: Math.min(opts.runCap ?? WORKFLOW_CAPS[workflow], WORKFLOW_CAPS[workflow]),
+      ...opts,
+      // Explicit fallbacks: an option passed as `undefined` must not erase the default.
+      now: opts.now ?? Date.now, sleep: opts.sleep ?? ((ms) => new Promise((r) => setTimeout(r, ms))), randomHex: opts.randomHex ?? defaultHex,
+      retryDelayMs: opts.retryDelayMs ?? 3000, runCap: Math.min(opts.runCap ?? WORKFLOW_CAPS[workflow], WORKFLOW_CAPS[workflow]),
     };
     const subjectId = opts.subject.workflow === "extraction" ? opts.subject.sourceId : opts.subject.workflow === "verification" ? opts.subject.commitment.id : opts.subject.candidate.id;
     const now = this.o.now();
@@ -315,9 +317,14 @@ export class WorkflowRun {
   }
 }
 
-/** Browser transport: POST /api/step and parse the NDJSON stream line by line. */
-export const fetchTransport: Transport = async function* (req, signal) {
-  const res = await fetch("/api/step", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(req), signal });
+/** HTTP transport: POST <base>/api/step and parse the NDJSON stream line by line (browser: same origin; recorder: deployed URL + cookie). */
+export function httpTransport(baseUrl = "", headers: Record<string, string> = {}): Transport {
+  return (req, signal) => streamStep(`${baseUrl}/api/step`, req, signal, headers);
+}
+export const fetchTransport: Transport = httpTransport();
+
+async function* streamStep(url: string, req: StepRequest, signal: AbortSignal, headers: Record<string, string>): AsyncIterable<RunEvent> {
+  const res = await fetch(url, { method: "POST", headers: { "Content-Type": "application/json", ...headers }, body: JSON.stringify(req), signal });
   if (!res.ok || !res.body) {
     const body = (await res.json().catch(() => null)) as { error?: AppError } | null;
     throw new TransportError(body?.error ?? appError("INTERNAL"));
@@ -336,4 +343,4 @@ export const fetchTransport: Transport = async function* (req, signal) {
     }
   }
   if (buf.trim()) yield JSON.parse(buf) as RunEvent;
-};
+}

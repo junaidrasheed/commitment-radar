@@ -320,7 +320,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
         return { ...pb, [runId]: { ...p, index: nextIndex, playing: false } };
       }
       const gap = Math.max(0, events[nextIndex + 1]!.t - events[nextIndex]!.t);
-      timers.current.set(runId, setTimeout(() => tickRef.current(runId), Math.min(1500, gap) / p.speed));
+      timers.current.set(runId, setTimeout(() => tickRef.current(runId), Math.min(1500, gap / p.speed)));
       return { ...pb, [runId]: { ...p, index: nextIndex } };
     });
   }, [saveRun, finishRun]);

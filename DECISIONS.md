@@ -355,6 +355,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** send the discovery spans alongside the candidates; drop candidate-to-candidate pairs.
 - **Consequences:** `specs/12` §2–3 and `specs/13` §8 updated.
 
+## D-058 — Recorded runs served by a route
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (asked while implementing `specs/16`)
+- **Context:** `specs/16` §6 said recordings are imported at build time; Turbopack cannot import `.ndjson` directly, and the UI was built with `GET /api/recorded/<id>`.
+- **Decision:** keep the route; recordings load only when played. `next.config.ts` traces `data/recorded/**` into the deployment.
+- **Alternatives:** a generated JSON module imported by the client.
+- **Consequences:** `specs/16` §6 updated.
+
 ---
 
 ## Open decisions

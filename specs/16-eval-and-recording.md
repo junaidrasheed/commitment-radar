@@ -23,7 +23,7 @@ Ratios are numbers in [0, 1] rounded to 3 decimals; displayed as percentages wit
 
 ## 3. Eval script (`scripts/eval.ts`)
 - **Command:** `npm run eval -- [--sources T1,T2,T3,T4,T5] [--max-llm-calls 240] [--tool-mode native|json] [--followups]`
-- Env from `.env.local` via `tsx --env-file`. Runs WF-1 **in process** using the same step handlers as `/api/step` and the same runner and `assemble` engine; each source starts from the seed state (no overlay), with `clockNow` = the demo date.
+- Env from `.env.local` via `tsx --env-file-if-exists`; run with `--conditions=react-server` so the server-only step handlers load outside Next. Runs WF-1 **in process** using the same step handlers as `/api/step` and the same runner and `assemble` engine; each source starts from the seed state (no overlay), with `clockNow` = the demo date.
 - Stops when total LLM calls would exceed `--max-llm-calls` (default 240 = 5 runs × the 45-call extraction ceiling + margin; typical use ≈ 15–25 per run); the report is marked `aborted`.
 - Writes `eval/reports/<ISO timestamp>-<sha7>.json` (`EvalReport`) and one NDJSON run log per source beside it. Reports are committed (evidence for COMPLIANCE J-1/J-3).
 - Prints one line, e.g. `recall 13/15 · precision 13/14 · owner 12/13 · deadline 12/13 · traps 11/11 · injection ok · 118 calls · ~$0.84 · 312 s`.
@@ -42,8 +42,8 @@ Ratios are numbers in [0, 1] rounded to 3 decimals; displayed as percentages wit
 Single source of truth: `npm run accuracy` copies the `accuracy` section of the latest committed eval report (the release-commit eval over T1–T5) into `data/recorded/accuracy.json` with provenance (report file, commit, model, date) and bundles its five run logs. The Accuracy screen shows this file; a unit test recomputes it from the bundled logs with the shared matcher and asserts equality with the eval report. Recorded demo runs (`rec-wf1-*`) are separate and not scored.
 
 ## 6. Replay (`lib/state/replay.ts`)
-- Recorded NDJSON is imported at build time and parsed on the client.
-- `replay(events, speed)` feeds events into the same run reducer as live runs on a timer: each event's `t` scaled by `1/speed` (1× or 4×), gaps capped at 1.5 s wall time.
+- Recorded NDJSON is served by `GET /api/recorded/<id>` (bundled files, traced into the deployment via `outputFileTracingIncludes`) and parsed on the client when played (D-058).
+- `replay(events, speed)` feeds events into the same run reducer as live runs on a timer: each event's gap to the next scaled by `1/speed` (1× or 4×), then capped at 1.5 s wall time.
 - Controls and reduced-motion behaviour: `specs/15` §3.6.
 - When a recorded run completes, its results are applied to the overlay exactly like a live run (`specs/12` §7) and `appliedRecordedRuns` prevents applying it twice (replaying again just replays).
 - Label everywhere: "Recorded run · <recordedAt date> · <model>".

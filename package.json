@@ -16,7 +16,10 @@
     "check:data": "tsx scripts/build-data.ts --check",
     "check": "npm run typecheck && npm run lint && npm run test && npm run check:secrets && npm run check:prompts && npm run check:data",
     "prompts": "tsx scripts/gen-prompts.ts",
-    "seed": "tsx scripts/seed.ts"
+    "seed": "tsx scripts/seed.ts",
+    "eval": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/eval.ts",
+    "record": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/record-run.ts",
+    "accuracy": "tsx scripts/accuracy.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
