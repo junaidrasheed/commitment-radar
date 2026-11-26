@@ -76,7 +76,7 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 
 ## 4. HTTP API
 ### `POST /api/step`
-- **Route config:** Node.js runtime, `maxDuration = 300`, response `Cache-Control: no-store`. Next 16 with `cacheComponents` removes the `dynamic` segment export: POST handlers are never cached, and GET handlers that read `process.env` or cookies call `await connection()` first (D-054).
+- **Route config:** Node.js runtime (the default; Cache Components forbids a `runtime` export), `maxDuration = 300`, response `Cache-Control: no-store`. Next 16 with `cacheComponents` removes the `dynamic` segment export: POST handlers are never cached, and GET handlers that read `process.env` or cookies call `await connection()` first (D-054).
 - **Checks, in order:**
   | Check fails | Status | Code |
   |---|---|---|
@@ -104,7 +104,7 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 ## 5. Run driver (`lib/state/runner.ts`, browser; also used by scripts in Node)
 - **Start:** `runId = "run-" + 8 random hex`; `correlationId` 16 hex; `RunState` created; `run_header` event emitted locally; overlay audit `run_started`.
 - **Scheduling:** repeatedly start ready steps (dependencies completed, skipped or degraded; condition true) up to 3 in flight, in graph order.
-- **Per step:** `fetch` with a streaming reader; parse NDJSON line by line; apply each event to the run reducer; re-validate the `output` against the step's result schema before accepting.
+- **Per step:** `fetch` with a streaming reader (the server sends `t` as ms since the step started; the runner re-bases it to the run start before storing the event); parse NDJSON line by line; apply each event to the run reducer; re-validate the `output` against the step's result schema before accepting.
 - **Client steps:** `assemble` runs the engine (`specs/13` §7) and emits `step_started`, `handoff`, `output`, `step_completed` events locally.
 - **Retries:** automatic once after 3 s for retryable codes (`LLM_RATE_LIMIT`, `LLM_UNAVAILABLE`, `STEP_TIMEOUT`, `RATE_LIMITED`, `OUTPUT_INVALID`, `TOOL_CAP`, network errors); then the failure policy (§1a) applies. Manual Retry sends `attempt + 1`, up to attempt 5 (then "Retry limit reached").
 - **Interruption:** on reload, steps that were `running` become `failed` with `INTERRUPTED` (retryable); completed steps are kept (overlay `runs`).

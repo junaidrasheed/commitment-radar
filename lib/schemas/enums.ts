@@ -61,6 +61,7 @@ export type StepStatus = z.infer<typeof StepStatus>;
 export type RunStatus = z.infer<typeof RunStatus>;
 export type RunMode = z.infer<typeof RunMode>;
 export type ToolMode = z.infer<typeof ToolMode>;
+export type EngineStepId = z.infer<typeof EngineStepId>;
 export type Check = z.infer<typeof Check>;
 export type OwedBy = z.infer<typeof OwedBy>;
 export type UpdateKind = z.infer<typeof UpdateKind>;

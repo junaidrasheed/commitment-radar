@@ -35,10 +35,13 @@ export const recordTools: Tool[] = [
     run: ({ projectId, filter }, ctx) => {
       if (projectId !== ctx.projectId) return fail("OUT_OF_SCOPE", `Project ${projectId} is outside this task`);
       const q = filter ? tokens(filter) : [];
-      return ok(ctx.commitments
-        .filter((c) => c.projectId === projectId)
-        .filter((c) => q.length === 0 || q.some((t) => tokens(`${c.title} ${c.description}`).includes(t)))
-        .slice(0, 20).map(summary));
+      const rows = new Map(ctx.commitments.filter((c) => c.projectId === projectId).map((c) => [c.id, { ...summary(c), text: `${c.title} ${c.description}` as string }] as const));
+      for (const s of ctx.summaries ?? []) rows.set(s.id, { ...s, ownerTeamId: rows.get(s.id)?.ownerTeamId ?? null, text: s.title });
+      return ok([...rows.values()]
+        .filter((c) => q.length === 0 || q.some((t) => tokens(c.text).includes(t)))
+        .sort((a, b) => a.id.localeCompare(b.id))
+        .slice(0, 20)
+        .map(({ text: _t, ...c }) => c));
     },
   }),
   defineTool({
@@ -46,7 +49,10 @@ export const recordTools: Tool[] = [
     args: z.strictObject({ commitmentId: z.string() }),
     run: ({ commitmentId }, ctx) => {
       const c = ctx.commitments.find((x) => x.id === commitmentId);
-      if (!c) return fail("NOT_FOUND", `Unknown commitment ${commitmentId}`);
+      if (!c) {
+        const s = ctx.summaries?.find((x) => x.id === commitmentId);
+        return s ? ok(s) : fail("NOT_FOUND", `Unknown commitment ${commitmentId}`);
+      }
       if (c.projectId !== ctx.projectId) return fail("OUT_OF_SCOPE", `Commitment ${commitmentId} is outside this task`);
       return ok(c);
     },

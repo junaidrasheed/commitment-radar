@@ -195,10 +195,8 @@ export async function runAgent<I, O, R>(def: AgentDef<I, O, R>, o: RunAgentOptio
 
     if (hasFinal) {
       const r = finish(final);
-      if (r !== null) {
-        o.emit({ type: "output", output: r });
-        return { output: r, llmCalls, toolCalls, toolMode: mode };
-      }
+      // The step handler emits handoff, then `output` immediately before step_completed (specs/11 §8).
+      if (r !== null) return { output: r, llmCalls, toolCalls, toolMode: mode };
     }
   }
   // Out of calls: a pending repair or an unfinished tool loop.

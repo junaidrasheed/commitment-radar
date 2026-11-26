@@ -1,7 +1,7 @@
 // specs/10 §2 — tool contract. Tools are read-only and deterministic.
 import "server-only";
 import type { z } from "zod";
-import type { Commitment } from "@/lib/schemas";
+import type { Commitment, CommitmentSummary } from "@/lib/schemas";
 import type { BundledData } from "@/lib/server/data";
 
 export type ToolErrorCode = "BAD_ARGS" | "NOT_FOUND" | "OUT_OF_SCOPE";
@@ -13,7 +13,8 @@ export type ToolContext = {
   sourceId: string | null; // the source being processed (WF-1)
   projectId: string;
   clockNow: string; // demo clock; artifact events after it are hidden
-  commitments: Commitment[]; // seed + step-input commitments (effective view for this request)
+  commitments: Commitment[]; // seed + full commitments from the step input (effective view for this request)
+  summaries?: CommitmentSummary[]; // project commitment summaries from the step input; override seed rows with the same ID
 };
 
 export type ToolDef<A extends z.ZodType> = {

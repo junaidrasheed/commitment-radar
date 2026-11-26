@@ -20,7 +20,7 @@ describe("agent runtime (specs/12 §8)", () => {
     const r = await runAgent(AGENTS.discovery, o);
     expect(r).toMatchObject({ llmCalls: 2, toolCalls: 1, toolMode: "native" });
     expect(r.output.spans[0].evidence).toMatchObject({ segmentId: "T1-002", kind: "statement" });
-    expect(c.types()).toEqual(["llm_call", "tool_called", "tool_result", "llm_call", "output"]);
+    expect(c.types()).toEqual(["llm_call", "tool_called", "tool_result", "llm_call"]);
     // The tool result goes back as a tool message for the model's call ID.
     expect(llm.requests[1]!.messages.at(-1)).toMatchObject({ role: "tool", tool_call_id: "tc_get_segments" });
     expect(llm.requests[0]!.tools?.map((t) => t.function.name)).toEqual(["get_segments", "search_source"]);
