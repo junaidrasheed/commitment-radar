@@ -448,6 +448,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** re-deriving the baseline from recorded runs; pre-applying T2's recorded suggestions (DATASET §6.2 option, only once the recording exists).
 - **Consequences:** no dataset, answer-key or seed changes; `specs/15` §3.1 and §3.5 updated.
 
+## D-071 — A meeting already run live offers a free replay first
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("re-runs of the same transcript should not consume budget"; after discussion chose "Replay first, re-run deliberate" and "Reset clears everything")
+- **Context:** demo data is fixed, so a second live run of the same meeting in the same browser mostly re-buys the same result. The first run's events are already saved in the browser, but only bundled recordings could be replayed. Sharing runs between judges is not possible without server storage (D-013), which is what the committed recordings are for; and models are not deterministic, so a deliberate second run has some value.
+- **Decision:** a finished live run can be replayed for free, view-only, with the recording controls (nothing re-applied, saved or sent to the model). A meeting already run live in this browser offers "Watch your run" as its primary action; "Run live again" stays available behind a confirm naming the cost. Reset keeps clearing everything, including saved runs.
+- **Alternatives:** replay only (no re-runs until Reset); keeping saved runs across Reset.
+- **Consequences:** `specs/15` §3.5 and §3.6 updated; budget per browser is unchanged (3 live runs a day).
+
 ---
 
 ## Open decisions

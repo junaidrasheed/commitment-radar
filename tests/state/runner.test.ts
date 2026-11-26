@@ -91,3 +91,23 @@ describe("runner failure policy (specs/12 §1a, §5)", () => {
     expect((await r.start()).status).toBe("failed");
   });
 });
+
+describe("view-only replay of a saved live run (D-071)", () => {
+  it("rebuilds the run step by step without changing it; the end equals the saved run", async () => {
+    const { r } = make(t1Handlers);
+    const saved = await r.start();
+    const copy = JSON.stringify(saved);
+    const { replaySaved } = await import("@/lib/state/replay");
+    const start = replaySaved(saved, -1);
+    expect(start.status).toBe("running");
+    expect(start.steps.every((s) => s.status === "waiting")).toBe(true);
+    const mid = replaySaved(saved, Math.floor(saved.events.length / 2));
+    expect(mid.steps.some((s) => s.status === "completed")).toBe(true);
+    expect(mid.steps.some((s) => s.status !== "completed")).toBe(true);
+    const end = replaySaved(saved, saved.events.length - 1);
+    expect(end.status).toBe("completed");
+    expect(end.steps.map((s) => s.status)).toEqual(saved.steps.map((s) => s.status));
+    expect(end.llmCalls).toBe(saved.llmCalls);
+    expect(JSON.stringify(saved)).toBe(copy); // pure
+  });
+});

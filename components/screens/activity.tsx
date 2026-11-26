@@ -2,7 +2,9 @@
 // specs/15 §3.6, specs/08 — Agent activity: run list and run view (plan, lanes, feed, replay controls, retry).
 import { CheckCircle2, CircleDashed, CircleSlash, Download, Loader2, Pause, Play, RotateCcw, SkipForward, XCircle, AlertCircle } from "lucide-react";
 import Link from "next/link";
-import { useRouter } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
+import { useEffect, useState } from "react";
+import { replaySaved } from "@/lib/state/replay";
 import type { RunEvent, RunState, StepState } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { RECORDED_RUNS, sourceById } from "@/lib/client/data";
@@ -96,10 +98,27 @@ function feedLine(e: RunEvent): { text: string; detail?: string; tone?: string }
   }
 }
 
+type OwnReplay = { index: number; playing: boolean; speed: 1 | 4 };
+
 export function RunView({ id }: { id: string }) {
   const s = useStore();
-  const run = s.overlay.runs[id];
+  const params = useSearchParams();
+  const saved = s.overlay.runs[id];
   const pb = s.playback[id];
+  // D-071: view-only replay of a finished live run from its saved events (no model calls, nothing re-applied).
+  const canReplayOwn = !!saved && saved.mode === "live" && saved.status !== "running" && saved.events.length > 0;
+  const [own, setOwn] = useState<OwnReplay | null>(() => (params.get("replay") === "1" ? { index: -1, playing: true, speed: 1 } : null));
+  const ownActive = canReplayOwn && own !== null;
+  useEffect(() => {
+    if (!ownActive || !own!.playing || !saved) return;
+    const last = saved.events.length - 1;
+    const cur = saved.events[own!.index];
+    const next = saved.events[own!.index + 1];
+    const gap = cur && next ? Math.max(0, next.t - cur.t) : 300;
+    const t = setTimeout(() => setOwn((v) => (v ? { ...v, index: v.index + 1, playing: v.index + 1 < last } : v)), Math.min(1500, gap / own!.speed));
+    return () => clearTimeout(t);
+  }, [ownActive, own, saved]);
+  const run = ownActive && saved ? replaySaved(saved, own!.index) : saved;
   if (!run) {
     if (RECORDED_RUNS[id]) {
       const reason = s.recordingBlocker(id);
@@ -131,10 +150,17 @@ export function RunView({ id }: { id: string }) {
             <Button data-testid="replay-skip" onClick={() => s.controlPlayback(id, "skip")}><SkipForward className="size-4" aria-hidden /> Skip to end</Button>
             <Button data-testid="replay-restart" onClick={() => s.controlPlayback(id, "restart")}><RotateCcw className="size-4" aria-hidden /> Replay</Button>
           </>}
-          {run.mode === "live" && run.status === "running" && <Button data-testid="act-cancel" variant="danger" onClick={() => s.cancelRun(id)}>Cancel run</Button>}
-          {run.mode === "live" && run.status !== "running" && <Button onClick={download}><Download className="size-4" aria-hidden /> Download run log</Button>}
+          {ownActive && <>
+            <Button data-testid="replay-toggle" onClick={() => setOwn((v) => v && (v.index >= saved!.events.length - 1 ? { ...v, index: -1, playing: true } : { ...v, playing: !v.playing }))}>{own!.playing ? <><Pause className="size-4" aria-hidden /> Pause</> : <><Play className="size-4" aria-hidden /> Play</>}</Button>
+            <Button data-testid="replay-speed" onClick={() => setOwn((v) => v && { ...v, speed: v.speed === 1 ? 4 : 1 })}>{own!.speed}×</Button>
+            <Button data-testid="replay-skip" onClick={() => setOwn(null)}><SkipForward className="size-4" aria-hidden /> Skip to end</Button>
+          </>}
+          {canReplayOwn && !ownActive && <Button data-testid="act-watch-own" variant="primary" onClick={() => setOwn({ index: -1, playing: true, speed: 1 })}><Play className="size-4" aria-hidden /> Watch your run</Button>}
+          {saved!.mode === "live" && saved!.status === "running" && <Button data-testid="act-cancel" variant="danger" onClick={() => s.cancelRun(id)}>Cancel run</Button>}
+          {saved!.mode === "live" && saved!.status !== "running" && !ownActive && <Button onClick={download}><Download className="size-4" aria-hidden /> Download run log</Button>}
         </>} />
-      {run.status === "running" && !run.steps.some((x) => x.status === "failed") && <p className="mb-3 text-[13px] text-muted-text">Agents are working — you can keep browsing; this page updates as they finish.</p>}
+      {ownActive && <p data-testid="own-replay-note" className="mb-3 rounded-[8px] border border-violet/30 bg-violet/10 px-3 py-2 text-[13px] text-violet-text">Replaying your saved run — no model calls, nothing is applied again.</p>}
+      {!ownActive && run.status === "running" && !run.steps.some((x) => x.status === "failed") && <p className="mb-3 text-[13px] text-muted-text">Agents are working — you can keep browsing; this page updates as they finish.</p>}
       {run.status === "completed" && run.workflow === "extraction" && (
         <div className="mb-4 flex items-center justify-between rounded-[10px] border border-success/30 bg-success/10 px-4 py-3">
           <span>{newCandidates > 0 ? `${newCandidates} new suggestions are waiting for your review.` : "No commitment-like statements were found in this meeting. See the observations on the source page."}</span>

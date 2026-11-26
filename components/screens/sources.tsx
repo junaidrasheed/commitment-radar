@@ -249,6 +249,8 @@ export function SourceDetail({ id }: { id: string }) {
   const commitments = s.eff.commitments.filter((c) => c.evidence.some((e) => e.sourceId === src.id));
   const rec = recordedFor(src.id);
   const processed = (s.eff.processedSources[src.id] ?? []).length > 0;
+  // D-071: the latest finished live run of this meeting in this browser can be replayed for free.
+  const ownRun = (s.eff.processedSources[src.id] ?? []).map((rid) => s.overlay.runs[rid]).filter((r) => r?.mode === "live" && r.status !== "running").at(-1);
   const runLive = async () => {
     setConfirm(false);
     const id2 = await s.startLive({ workflow: "extraction", sourceId: src.id, projectId: src.projectId, workspaceId: "ws-kestrel", timezone: src.timezone, projectCommitments: s.eff.commitments.filter((c) => c.projectId === src.projectId) });
@@ -269,8 +271,9 @@ export function SourceDetail({ id }: { id: string }) {
       <PageHeader title={src.title} subtitle={<>{projectById(src.projectId)?.name} · {fmtDateTime(src.startedAt)} · {src.participants.map((p) => p.label).join(", ")} · <strong>{status(src)}</strong></>}
         actions={src.contextOnly ? <Chip>Baseline — tracked before the demo; searchable by agents, not processed again</Chip> : (
           <div data-testid="act-process" className="flex flex-wrap gap-2">
-            {rec && <ReasonButton variant="primary" reason={s.recordingBlocker(rec)} onClick={() => void watch()}>Watch recorded run</ReasonButton>}
-            <ReasonButton variant={rec ? "secondary" : "primary"} reason={s.liveBlocker()} onClick={() => (processed ? setConfirm(true) : void runLive())}>Run live</ReasonButton>
+            {ownRun && <Link data-testid="act-watch-own" href={`/activity/${ownRun.id}?replay=1`} className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-primary bg-primary px-3 py-1.5 text-[13px] font-medium text-white hover:bg-primary/90">Watch your run</Link>}
+            {rec && <ReasonButton variant={ownRun ? "secondary" : "primary"} reason={s.recordingBlocker(rec)} onClick={() => void watch()}>Watch recorded run</ReasonButton>}
+            <ReasonButton variant={rec || ownRun ? "secondary" : "primary"} reason={s.liveBlocker()} onClick={() => (processed ? setConfirm(true) : void runLive())}>{ownRun ? "Run live again" : "Run live"}</ReasonButton>
           </div>
         )} />
       {!src.contextOnly && <div className="mb-4"><LiveRunExplainer /></div>}
@@ -315,8 +318,11 @@ export function SourceDetail({ id }: { id: string }) {
           )}
         </Card>
       </div>
-      <Modal open={confirm} onOpenChange={setConfirm} title="Process again?" description="You have already processed this meeting in this browser. A second live run uses one of today's live runs and may suggest duplicates.">
-        <div className="flex justify-end gap-2"><Button onClick={() => setConfirm(false)}>Cancel</Button><Button variant="primary" onClick={() => void runLive()}>Run live again</Button></div>
+      <Modal open={confirm} onOpenChange={setConfirm} title="Run live again?" description={<>This uses one of today&apos;s live runs and real model budget, and may suggest duplicates of what you already have.{ownRun && <> Your earlier run is saved and can be watched for free.</>}</>}>
+        <div className="flex justify-end gap-2">
+          {ownRun ? <Link href={`/activity/${ownRun.id}?replay=1`} className="inline-flex min-h-8 items-center rounded-[8px] border border-border bg-surface px-3 py-1.5 text-[13px] font-medium hover:bg-bg" onClick={() => setConfirm(false)}>Watch your run instead</Link> : <Button onClick={() => setConfirm(false)}>Cancel</Button>}
+          <Button variant="danger" onClick={() => void runLive()}>Run live again</Button>
+        </div>
       </Modal>
     </>
   );
