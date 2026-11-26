@@ -17,20 +17,20 @@ Status: **Baseline v2 (2026-11-25), aligned with implementation specs v1.** Exac
 
 ## 1a. Agent identities (D-060)
 
-Every agent has a unique one-word name, a one-line role and an avatar (a line icon on a violet-tinted circle; violet is the agent-activity accent, `specs/15` §5). The name is display-only: the internal `AgentId` is unchanged, and prompts do not use the name (the shared preamble already gives each agent its role). The deterministic assembly step is shown as **Engine** with a neutral gear avatar and "no AI".
+Every agent has a unique one-word name, a one-line role and an avatar: a solid badge in the agent's own colour with its role icon in white (D-072). Agent colours avoid the status hues (red, amber, green) and every avatar comes with the agent's name or an accessible label, so colour is never the only cue. The name is display-only: the internal `AgentId` is unchanged, and prompts do not use the name (the shared preamble already gives each agent its role). The deterministic assembly step is shown as **Engine** with a neutral outlined gear avatar and "no AI".
 
-| AgentId | Name | Role (shown in tooltips and the agent table) | Avatar icon |
-|---|---|---|---|
-| `supervisor` | Planner | Decides which checks a meeting needs and makes the plan visible | list-checks |
-| `discovery` | Scout | Finds every statement that might create or change an obligation | scan-search |
-| `classification` | Classifier | Decides whether each statement is a real commitment, and its conditions | tags |
-| `contextInvestigator` | Investigator | Resolves references using earlier meetings and existing commitments | history |
-| `ownership` | Attributor | Works out who owns it and who it's owed to, from the directory | user-search |
-| `deadline` | Timekeeper | Turns the deadline phrase into a date, only through the date tool | calendar-clock |
-| `challenger` | Skeptic | Tries to prove each suggestion wrong before a person sees it | shield-question |
-| `verification` | Auditor | Checks documents and tickets to see whether "done" is really done | file-check-2 |
-| `drafting` | Scribe | Writes short clarification drafts; never sends anything | pen-line |
-| `riskEscalation` | Sentinel | Writes impact notes for at-risk commitments (SHOULD) | radar |
+| AgentId | Name | Role (shown in tooltips and the agent table) | Avatar icon | Colour |
+|---|---|---|---|---|
+| `supervisor` | Planner | Decides which checks a meeting needs and makes the plan visible | list-checks | `#378ADD` |
+| `discovery` | Scout | Finds every statement that might create or change an obligation | scan-search | `#1D9E75` |
+| `classification` | Classifier | Decides whether each statement is a real commitment, and its conditions | tags | `#7F77DD` |
+| `contextInvestigator` | Investigator | Resolves references using earlier meetings and existing commitments | history | `#5F5E5A` |
+| `ownership` | Attributor | Works out who owns it and who it's owed to, from the directory | user-search | `#D4537E` |
+| `deadline` | Timekeeper | Turns the deadline phrase into a date, only through the date tool | calendar-clock | `#D85A30` |
+| `challenger` | Skeptic | Tries to prove each suggestion wrong before a person sees it | shield-question | `#534AB7` |
+| `verification` | Auditor | Checks documents and tickets to see whether "done" is really done | file-check-2 | `#0F6E56` |
+| `drafting` | Scribe | Writes short clarification drafts; never sends anything | pen-line | `#185FA5` |
+| `riskEscalation` | Sentinel | Writes impact notes for at-risk commitments (SHOULD) | radar | `#993C1D` |
 
 **Provenance tags** (which agents worked on a record) are derived only from what the record shows, never assumed (honest-demo rule):
 - Candidate, and a commitment confirmed from one: Scout and Classifier always; Investigator if it has context facts; Attributor unless owner resolution failed; Timekeeper unless deadline resolution failed; Skeptic if it has a challenge result.

@@ -1,5 +1,5 @@
 "use client";
-// Agent identity (specs/10 §1a, D-060): one-word name, role and a line-icon avatar on a violet-tinted circle.
+// Agent identity (specs/10 §1a, D-060, D-072): one-word name, role and a bold badge avatar in the agent's colour.
 import {
   CalendarClock, Cog, FileCheck2, History, ListChecks, PenLine, Radar, ScanSearch, ShieldQuestion, Tags, UserSearch, type LucideIcon,
 } from "lucide-react";
@@ -16,7 +16,13 @@ const ICON: Record<AgentKey, LucideIcon> = {
   deadline: CalendarClock, challenger: ShieldQuestion, verification: FileCheck2, drafting: PenLine, riskEscalation: Radar, assemble: Cog,
 };
 
-const SIZE = { xs: "size-5 [&_svg]:size-3", sm: "size-6 [&_svg]:size-3.5", md: "size-8 [&_svg]:size-4" } as const;
+/** Agent colours (specs/10 §1a): no red/amber/green status hues; ≥ 3:1 against the white icon. */
+export const AGENT_COLOR: Record<AgentId, string> = {
+  supervisor: "#378ADD", discovery: "#1D9E75", classification: "#7F77DD", contextInvestigator: "#5F5E5A", ownership: "#D4537E",
+  deadline: "#D85A30", challenger: "#534AB7", verification: "#0F6E56", drafting: "#185FA5", riskEscalation: "#993C1D",
+};
+
+const SIZE = { xs: "size-[22px] [&_svg]:size-3.5", sm: "size-7 [&_svg]:size-4", md: "size-9 [&_svg]:size-5" } as const;
 
 /** Decorative avatar; callers always show the name or give an accessible label next to it. */
 export function AgentAvatar({ agent, size = "sm", className }: { agent: AgentKey; size?: keyof typeof SIZE; className?: string }) {
@@ -24,9 +30,10 @@ export function AgentAvatar({ agent, size = "sm", className }: { agent: AgentKey
   const engine = agent === "assemble";
   return (
     <span aria-hidden data-agent={agent}
-      className={cx("inline-flex shrink-0 items-center justify-center rounded-full border",
-        engine ? "border-border bg-bg text-muted-text" : "border-violet/30 bg-violet/10 text-violet-text", SIZE[size], className)}>
-      <Icon />
+      style={engine ? undefined : { backgroundColor: AGENT_COLOR[agent as AgentId] }}
+      className={cx("inline-flex shrink-0 items-center justify-center rounded-full",
+        engine ? "border border-border bg-bg text-muted-text" : "text-white", SIZE[size], className)}>
+      <Icon strokeWidth={2.25} />
     </span>
   );
 }
@@ -61,7 +68,7 @@ export function AgentStack({ agents, testId = "agent-tags" }: { agents: AgentKey
     <Tip content={<span className="block space-y-1.5">{agents.map((a) => <AgentCard key={a} agent={a} />)}</span>}>
       <span tabIndex={0} role="img" aria-label={`Worked on by ${names}`} data-testid={testId} data-agents={agents.join(" ")}
         className="inline-flex shrink-0 items-center rounded-full">
-        {agents.map((a, i) => <AgentAvatar key={a} agent={a} size="xs" className={cx("ring-2 ring-surface", i > 0 && "-ml-1.5")} />)}
+        {agents.map((a, i) => <AgentAvatar key={a} agent={a} size="xs" className={cx("ring-2 ring-surface", i > 0 && "-ml-1")} />)}
       </span>
     </Tip>
   );

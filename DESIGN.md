@@ -103,7 +103,7 @@ A short overlay/panel: what the product does (2 sentences), a 5-step path (watch
 - Evidence quotes visually distinct (quote styling with highlighted span).
 - Dense but breathable tables.
 - Avoid gradients, glow, sparkles, animated dashboards, chat boxes as the main screen.
-- Agents have a one-word name and a simple avatar (line icon on a violet-tinted circle, no faces or illustrations), so a manager can see which agent did what (D-060, `specs/10` §1a). Avatars always come with the name or an accessible label; they never stand alone as the only cue.
+- Agents have a one-word name and a bold avatar — a solid badge in the agent's own colour with a white role icon, no faces or illustrations — so a manager can see at a glance which agent did what (D-060, D-072, `specs/10` §1a). Agent colours avoid the red/amber/green status hues. Avatars always come with the name or an accessible label; they never stand alone as the only cue.
 - Light mode only for the competition build.
 
 ## 6. Status language

@@ -455,6 +455,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** replay only (no re-runs until Reset); keeping saved runs across Reset.
 - **Consequences:** `specs/15` §3.5 and §3.6 updated; budget per browser is unchanged (3 live runs a day).
 
+## D-072 — Bold badge avatars in each agent's colour
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("the Agent avatars are looking very vague and easy to miss"; asked for character-style bot avatars, then chose "A: bold badges" from three original mock-ups)
+- **Context:** D-060's line icons on a pale violet circle were hard to spot, especially in the 20 px stacks on Overview rows. Copying another product's avatar art was ruled out; three original styles were mocked up (bold badges, bot characters, monograms).
+- **Decision:** each agent gets a solid badge in its own colour (table in `specs/10` §1a) with its role icon in white. Colours avoid the red/amber/green status hues and meet 3:1 non-text contrast against the white icon; the Engine stays a neutral outlined gear.
+- **Alternatives:** original bot characters (most memorable, unreadable at stack size, needs faces); two-letter monograms (legible, says less about the role).
+- **Consequences:** `specs/10` §1a, `specs/15` §3.1 and `DESIGN.md` §5 updated. Supersedes D-060's avatar look; names, roles and provenance rules unchanged.
+
 ---
 
 ## Open decisions
