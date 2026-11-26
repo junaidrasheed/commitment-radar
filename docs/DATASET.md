@@ -247,8 +247,14 @@ The output of the recorded T2 extraction run, applied at seed build time: candid
 | A-06 | HARBOR | document | Checkout wireframes | 0.5 in_review 2026-11-24 13:00 P-08 | P-07 at 2026-11-24 13:10 |
 | A-07 | ATLAS | document | Deployment checklist (client format) | 1.0 final 2026-11-25 09:40 P-03 | P-10 at 2026-11-25 09:45 |
 | A-08 | HARBOR | ticket | HAR-22 UAT environment | — | assignee none; to_do 11-16 15:00 |
+| A-09 | HARBOR | document | Harbor change request CR-03 | 1.0 draft 2026-11-20 14:00 P-07 | P-11 at 2026-11-20 15:00 |
+| A-10 | HARBOR | document | Escalation summary — checkout call, 24 Nov | 1.0 final 2026-11-24 17:20 P-07 | P-08, P-09 at 2026-11-24 17:25 |
+| A-11 | ATLAS | ticket | QA-31 Final regression run | — | assignee P-04; to_do 11-18 09:00 → in_progress 11-23 10:00 |
+| A-12 | HARBOR | document | Mobile navigation prototype | 1.0 final 2026-11-25 15:30 P-08 | P-11 at 2026-11-25 15:40 |
+A-09…A-12 give the Auditor something to check for transcript commitments a judge confirms live (D-075): A-09 is an unsigned draft (its excerpt shows both signature lines blank), A-11's ticket has no linked report.
 Excerpts (≤ 600 chars each) are short fictional bodies consistent with the title and status, e.g. A-03 v0.9 begins "DRAFT — not for client distribution. Sections 4–6 to be completed…"; A-02 v1.0 begins "Weekly status report, week ending 20 November. Overall status: amber…". Exact excerpt text is written in `data/datasets/kestrel/artifacts.json` and must not mention verification verdicts.
 Expected verification outcomes: C-02 → **verified** (A-02 final, shared with Daniel before the demo date); C-03 → **conflicting** (latest A-03 is a 0.9 draft marked not for client distribution, shared internally only, though done was reported).
+Expected outcomes for commitments confirmed from transcripts (not scored; for live verification): T1-K03 → verified (A-07); T1-K01 → not verified (A-05 draft, unshared); T1-K02 → not verified (A-11 in progress, no report); T2-K03 → verified (A-12 shared with Elena before the 26th); T3-K03 → conflicting (A-09 sent on time but unsigned); T4-K02 → verified (A-10 shared with the team the same day); T3-K02 → not verified (A-08 to do, unassigned). Other transcript commitments have no artifact and verify as "No completion evidence found".
 
 ### 6.4 Recorded runs to bundle
 `rec-wf1-t1` (WF-1 on T1), `rec-wf1-t2` (WF-1 on T2; also the seed's candidate source), `rec-wf2-c02`, `rec-wf2-c03` (WF-2), `rec-wf4` (WF-4, only if built). All produced from real runs of the deployed code (`specs/16` §4).

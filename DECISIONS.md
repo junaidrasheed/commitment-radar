@@ -476,6 +476,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** lengthening all seven meetings; ~50–70 turns; adding new commitments.
 - **Consequences:** extraction reads ~3× more text: estimated ≈ $0.30–0.35 per extraction run (≈ 60 judge runs of headroom in the $25) and runs take longer. `specs/10` §4 estimate updated.
 
+## D-075 — Artifacts for transcript commitments
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("Yes, add targeted set"; after challenge: full coverage is unrealistic, most T1–T5 commitments are not yet due on the demo date)
+- **Context:** the mock artifact store (A-01…A-08) was built to verify the seeded commitments. Only 3 of the 15 T1–T5 commitments had a matching artifact, and two already-due ones (T3-K03, T4-K02) had none, so verifying commitments confirmed from a live run almost always said "No completion evidence found".
+- **Decision:** add four artifacts (`docs/DATASET.md` §6.3): A-09 unsigned change request sent to Elena (T3-K03 → conflicting), A-10 escalation summary shared with the team (T4-K02 → verified), A-11 ticket QA-31 for the regression run, in progress (T1-K02 → not verified), A-12 mobile navigation prototype shared with Elena (T2-K03 → verified).
+- **Alternatives:** an artifact for every commitment (unrealistic; hides the honest "no evidence" state); leaving the store as it was.
+- **Consequences:** no change to the scored extraction eval, prompts or budget; verification costs only when someone runs it. The tracker is a mock store, not Linear (D-028).
+
 ---
 
 ## Open decisions

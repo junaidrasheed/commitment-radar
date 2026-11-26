@@ -117,6 +117,33 @@ export const artifacts: Artifact[] = [
     versions: [], shares: [],
     ticket: { key: "HAR-22", assigneePersonId: null, stateHistory: [{ state: "to_do", at: "2026-11-16T15:00:00+05:00" }] },
   },
+  // A-09…A-12: evidence for transcript commitments confirmed in a live run (D-075).
+  {
+    id: "A-09", projectId: "PR-HARBOR", kind: "document", title: "Harbor change request CR-03",
+    versions: [{ version: "1.0", status: "draft", createdAt: "2026-11-20T14:00:00+05:00", authorPersonId: "P-07",
+      excerpt: "Change request CR-03. Adds guest checkout and saved delivery addresses to the Harbor scope. Effort: six additional days; the UAT milestone moves one week. Signatures: Kestrel delivery lead ____________; client approver ____________." }],
+    shares: [{ toPersonId: "P-11", at: "2026-11-20T15:00:00+05:00" }], ticket: null,
+  },
+  {
+    id: "A-10", projectId: "PR-HARBOR", kind: "document", title: "Escalation summary — checkout call, 24 Nov",
+    versions: [{ version: "1.0", status: "final", createdAt: "2026-11-24T17:20:00+05:00", authorPersonId: "P-07",
+      excerpt: "Escalation summary, checkout call on 24 November. Issue: payment provider sandbox not ready, blocking the checkout demo. Agreed: demo on Thursday 3 December if the sandbox is ready by Tuesday 1 December. Actions and owners listed below." }],
+    shares: [{ toPersonId: "P-08", at: "2026-11-24T17:25:00+05:00" }, { toPersonId: "P-09", at: "2026-11-24T17:25:00+05:00" }], ticket: null,
+  },
+  {
+    id: "A-11", projectId: "PR-ATLAS", kind: "ticket", title: "QA-31 Final regression run",
+    versions: [], shares: [],
+    ticket: { key: "QA-31", assigneePersonId: "P-04", stateHistory: [
+      { state: "to_do", at: "2026-11-18T09:00:00+05:00" },
+      { state: "in_progress", at: "2026-11-23T10:00:00+05:00" },
+    ] },
+  },
+  {
+    id: "A-12", projectId: "PR-HARBOR", kind: "document", title: "Mobile navigation prototype",
+    versions: [{ version: "1.0", status: "final", createdAt: "2026-11-25T15:30:00+05:00", authorPersonId: "P-08",
+      excerpt: "Mobile navigation prototype: bottom tab bar with Home, Catalogue, Cart and Account; category drill-down and search from the top bar. Clickable flow covers browsing to cart." }],
+    shares: [{ toPersonId: "P-11", at: "2026-11-25T15:40:00+05:00" }], ticket: null,
+  },
 ];
 
 /** Seed commitments (§6.1). Deadline phrases are resolved by the date engine at build time; `resolveAs` overrides the phrase fed to it. */

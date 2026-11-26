@@ -45,6 +45,17 @@ describe("tool catalogue (specs/10 §2)", () => {
     const t = runTool("get_ticket", { artifactId: "A-04" }, ctxFor(null, "PR-ATLAS"), all);
     expect(t).toMatchObject({ ok: true, result: { key: "STG-114", state: "waiting_on_vendor" } });
   });
+  it("transcript commitments have artifacts to check (D-075)", () => {
+    const harbor = ctxFor(null, "PR-HARBOR");
+    const titles = (q: string) => { const r = runTool("search_artifacts", { projectId: "PR-HARBOR", query: q }, harbor, all); return r.ok ? (r.result as { artifactId: string }[]).map((a) => a.artifactId) : []; };
+    expect(titles("signed change request")).toContain("A-09");
+    expect(titles("escalation summary")).toContain("A-10");
+    expect(titles("mobile navigation prototype")).toContain("A-12");
+    expect(runTool("get_artifact_history", { artifactId: "A-09" }, harbor, all)).toMatchObject({ ok: true, result: { versions: [{ status: "draft" }], shares: [{ toPersonId: "P-11" }] } });
+    expect(runTool("get_ticket", { artifactId: "A-11" }, ctxFor(null, "PR-ATLAS"), all)).toMatchObject({ ok: true, result: { key: "QA-31", state: "in_progress" } });
+    // Shared after 15:40 on the 25th: hidden from a clock set earlier that day.
+    expect(runTool("get_artifact", { artifactId: "A-12" }, ctxFor(null, "PR-HARBOR", "2026-11-25T10:00:00+05:00"), all)).toMatchObject({ ok: false, error: { code: "NOT_FOUND" } });
+  });
   it("commitments come from the context and stay in the project", () => {
     expect(run("get_commitment", { commitmentId: "C-04" })).toMatchObject({ ok: false, error: { code: "OUT_OF_SCOPE" } });
     const l = run("list_commitments", { projectId: "PR-ATLAS" });
