@@ -16,6 +16,7 @@ import { fetchTransport, WorkflowRun, type Subject } from "@/lib/state/runner";
 import { RECORDED_RUNS, seed, sourceById, workspace } from "./data";
 import { randomId } from "./format";
 
+const LIVE_PAUSED_KEY = "cr-live-paused";
 const KEY = "cr-overlay-v1";
 
 export type Access = { liveEnabled: boolean; active: boolean; runsLeftToday: number; version: string; model: string | null; loaded: boolean };
@@ -34,6 +35,9 @@ type Store = {
   access: Access;
   refreshAccess: () => Promise<void>;
   enterCode: (code: string) => Promise<AppError | null>;
+  /** D-081: live runs switched off in this browser (localStorage); the server's access check is unchanged. */
+  livePaused: boolean;
+  setLivePaused: (paused: boolean) => void;
   // actions
   candidateAction: (id: string, action: CandidateAction) => string | null;
   commitmentTransition: (id: string, to: CommitmentState, payload: TransitionPayload) => string | null;
@@ -89,6 +93,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [storageOk, setStorageOk] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
   const [access, setAccess] = useState<Access>({ liveEnabled: false, active: false, runsLeftToday: 0, version: "dev", model: null, loaded: false });
+  const [livePaused, setLivePausedState] = useState(false);
   const [playback, setPlayback] = useState<Record<string, Playback>>({});
   const [toasts, setToasts] = useState<{ id: string; text: string }[]>([]);
   const [recordingAvail, setRecordingAvail] = useState<Record<string, boolean | undefined>>({});
@@ -126,6 +131,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
     setOverlay(l.overlay);
     setStorageOk(l.storageOk);
     setNotice(l.notice);
+    try { setLivePausedState(window.localStorage.getItem(LIVE_PAUSED_KEY) === "1"); } catch { /* storage unavailable: live stays on */ }
     setReady(true);
   }, []);
 
@@ -142,6 +148,10 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const addAudit = (o: Overlay, audit: AuditEvent[]): Overlay => ({ ...o, audit: [...o.audit, ...audit] });
 
   // ---------------- access ----------------
+  const setLivePaused = useCallback((paused: boolean) => {
+    setLivePausedState(paused);
+    try { window.localStorage.setItem(LIVE_PAUSED_KEY, paused ? "1" : "0"); } catch { /* per-visit only */ }
+  }, []);
   const refreshAccess = useCallback(async () => {
     try {
       const [h, a] = await Promise.all([fetch("/api/health").then((r) => r.json()), fetch("/api/access").then((r) => r.json())]);
@@ -404,13 +414,14 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const liveBlocker = useCallback(() => {
     if (!access.loaded) return "Checking whether live runs are available…";
     if (!access.liveEnabled) return "Live runs are off: the model connection and access code aren't configured on this server yet.";
-    if (!access.active) return "Live runs need the access code from the submission summary. Click the Live button in the header to enter it.";
+    if (!access.active) return "Live runs need the access code from the submission summary. Switch on Live runs in the header to enter it.";
+    if (livePaused) return "Live runs are switched off in the header.";
     if (access.runsLeftToday <= 0) return "You've used today's live runs. Recorded runs still work.";
     return null;
-  }, [access]);
+  }, [access, livePaused]);
 
   const value: Store = {
-    ready, storageOk, notice, dismissNotice: () => setNotice(null), overlay, eff, now, metrics, risk, access, refreshAccess, enterCode,
+    ready, storageOk, notice, dismissNotice: () => setNotice(null), overlay, eff, now, metrics, risk, access, refreshAccess, enterCode, livePaused, setLivePaused,
     candidateAction, commitmentTransition, commitmentEdit, decide, attest, saveDraft, discardDraft, setClockOffset, resetDemo,
     startLive, retryStep, cancelRun, playRecorded, playback, controlPlayback, toasts, toast, recordings: recordingAvail, recordingBlocker, liveBlocker,
   };

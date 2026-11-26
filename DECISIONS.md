@@ -518,6 +518,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** "Agents & runs" (longer nav label); keeping the raw text in a code box.
 - **Consequences:** presentation only.
 
+## D-081 — Live runs as an on/off switch
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("This button is not descriptive enough, requires user to click on it to trigger the live run modal, switch it to a toggle instead")
+- **Context:** the header showed a button reading "Recorded only" / "Live on (n left today)"; it did not say it was a control, opened a dialog to do anything, and once the code was entered there was no way to turn live runs off.
+- **Decision:** a "Live runs" switch with its state beside it (`specs/15` §2). The access code is still required once per browser (D-016): switching on without it opens the code dialog. Switching off is a per-browser pause kept in `localStorage`; every live entry point goes through the same check and says live runs are switched off. The server's access check is unchanged.
+- **Alternatives:** keeping the button with a clearer label; asking for the code inline in the header (cramped at 768 px).
+- **Consequences:** presentation and client gating only; budget caps and server access checks unchanged.
+
 ---
 
 ## Open decisions

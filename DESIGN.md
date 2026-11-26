@@ -34,7 +34,7 @@ Sidebar:
 Top header (always visible):
 - Current page title or breadcrumb.
 - **Demo date chip** ("As of Wed 25 Nov 2026, 18:00 PKT") with "Advance 1 day / 3 days" and "Back to demo date".
-- **Live runs** control: access-code entry; state (recorded only / live enabled / live unavailable).
+- **Live runs** switch: on/off with its state beside it (n left today / off · recorded only / unavailable); switching on asks for the access code the first time.
 - **Reset demo**.
 - **How to judge in 60 seconds** (opens the guide).
 

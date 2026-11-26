@@ -176,7 +176,7 @@ export function CandidateCard({ c }: { c: Candidate }) {
       <ReasonDialog open={dialog === "clarify"} title="Ask for clarification" label="Your question (required)" cta="Park and ask" onClose={() => setDialog(null)}
         onSubmit={(question) => act(() => {
           const err = s.candidateAction(c.id, { type: "request_clarification", question });
-          if (!err && s.access.active) void s.startLive({ workflow: "clarification", candidate: { ...c, status: "needs_clarification", clarification: { question, draftId: null, answer: null } }, question, projectCommitments: [] });
+          if (!err && !s.liveBlocker()) void s.startLive({ workflow: "clarification", candidate: { ...c, status: "needs_clarification", clarification: { question, draftId: null, answer: null } }, question, projectCommitments: [] });
           return err;
         })} />
       <DuplicateDialog c={c} open={dialog === "duplicate"} onClose={() => setDialog(null)} onPick={(id) => act(() => s.candidateAction(c.id, { type: "mark_duplicate", duplicateOf: id }))} />
@@ -210,7 +210,7 @@ function ClarificationBox({ c, draft }: { c: Candidate; draft?: Draft }) {
         </div>
       ) : (
         <div className="space-y-2">
-          {!s.access.active && <p className="text-muted-text">Live drafting needs the access code; you can write the draft yourself.</p>}
+          {s.liveBlocker() && <p className="text-muted-text">Live drafting is off here ({s.liveBlocker()}) You can write the draft yourself.</p>}
           <textarea className={inputCls} rows={3} value={body} onChange={(e) => setBody(e.target.value)} placeholder="Write the message you will send yourself…" aria-label="Draft message" />
           <Button onClick={writeBlank}>Save draft</Button>
         </div>

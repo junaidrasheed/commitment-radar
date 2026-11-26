@@ -11,7 +11,7 @@ import { useEffect, useState, type ReactNode } from "react";
 import { errorMessage, fmtClock } from "@/lib/client/format";
 import { StoreProvider, useStore } from "@/lib/client/store";
 import { workspace } from "@/lib/client/data";
-import { Button, cx, Field, inputCls, Modal, ReasonButton } from "./ui";
+import { Button, cx, Field, inputCls, Modal, ReasonButton, Tip } from "./ui";
 
 const NAV = [
   { href: "/", label: "Overview", icon: Gauge },
@@ -122,12 +122,11 @@ const TITLES: [RegExp, string][] = [[/^\/$/, "Overview"], [/^\/review/, "Review 
 
 function Header({ onMenu }: { onMenu: () => void }) {
   const path = usePathname();
-  const { now, overlay, setClockOffset, access, liveBlocker } = useStore();
+  const { now, overlay, setClockOffset } = useStore();
   const [accessOpen, setAccessOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const [guideOpen, setGuideOpen] = useState(false);
   const title = TITLES.find(([re]) => re.test(path))?.[1] ?? "Commitment Radar";
-  const liveLabel = !access.loaded ? "Checking…" : !access.liveEnabled ? "Live unavailable" : access.active ? `Live on (${access.runsLeftToday} left today)` : "Recorded only";
   return (
     <header className="sticky top-0 z-20 flex flex-wrap items-center gap-2 border-b border-border bg-surface/95 px-4 py-2 backdrop-blur md:px-6">
       <button data-testid="nav-menu" type="button" onClick={onMenu} className="inline-flex size-10 items-center justify-center rounded-[8px] hover:bg-bg lg:hidden" aria-label="Open navigation">
@@ -151,9 +150,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
           </Menu.Content>
         </Menu.Portal>
       </Menu.Root>
-      <ReasonButton data-testid="live-button" onClick={() => setAccessOpen(true)} reason={access.loaded && !access.liveEnabled ? liveBlocker() : null}>
-        <Zap className={cx("size-4", access.active ? "text-success" : "text-muted")} aria-hidden /> {liveLabel}
-      </ReasonButton>
+      <LiveSwitch onNeedCode={() => setAccessOpen(true)} />
       <Button data-testid="reset-demo" variant="ghost" onClick={() => setResetOpen(true)}><RotateCcw className="size-4" aria-hidden /> Reset</Button>
       <Button data-testid="judge-guide-open" variant="ghost" onClick={() => setGuideOpen(true)}><HelpCircle className="size-4" aria-hidden /><span className="hidden 2xl:inline">How to judge in 60 seconds</span><span className="2xl:hidden">Judge guide</span></Button>
       <AccessDialog open={accessOpen} onOpenChange={setAccessOpen} />
@@ -161,6 +158,30 @@ function Header({ onMenu }: { onMenu: () => void }) {
       <JudgeGuide open={guideOpen} onOpenChange={setGuideOpen} />
     </header>
   );
+}
+
+/** specs/15 §2 (D-081): "Live runs" on/off switch with its state beside it. */
+function LiveSwitch({ onNeedCode }: { onNeedCode: () => void }) {
+  const { access, livePaused, setLivePaused, liveBlocker } = useStore();
+  const unavailable = access.loaded && !access.liveEnabled;
+  const on = access.loaded && access.liveEnabled && access.active && !livePaused;
+  const state = !access.loaded ? "Checking…" : unavailable ? "Unavailable" : on ? `${access.runsLeftToday} left today` : "Off · recorded only";
+  const toggle = () => {
+    if (on) return setLivePaused(true);
+    setLivePaused(false);
+    if (!access.active) onNeedCode();
+  };
+  const sw = (
+    <button type="button" role="switch" aria-checked={on} data-testid="live-button" disabled={!access.loaded || unavailable} onClick={toggle}
+      className="group inline-flex min-h-8 items-center gap-2 rounded-[8px] border border-border bg-surface px-2.5 py-1.5 text-[13px] hover:bg-bg disabled:cursor-not-allowed disabled:opacity-60">
+      <span aria-hidden className={cx("relative inline-flex h-[18px] w-8 shrink-0 rounded-full transition-colors", on ? "bg-success" : "bg-muted/40")}>
+        <span className={cx("absolute top-[2px] size-[14px] rounded-full bg-white shadow transition-[left]", on ? "left-[16px]" : "left-[2px]")} />
+      </span>
+      <span className="inline-flex items-center gap-1 font-medium"><Zap className={cx("size-3.5", on ? "text-success" : "text-muted")} aria-hidden />Live runs</span>
+      <span className={cx("text-[12px]", on && access.runsLeftToday > 0 ? "text-success-text" : "text-muted-text")}>{state}</span>
+    </button>
+  );
+  return unavailable ? <Tip content={liveBlocker()}><span tabIndex={0} className="inline-flex rounded-[8px]">{sw}</span></Tip> : sw;
 }
 
 function Notice() {
