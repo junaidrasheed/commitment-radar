@@ -76,6 +76,21 @@ function buildSeedBase(segById: Map<string, Segment>, sourceById: Map<string, So
     return isEvidence(e) ? e : fail(`${seg.id}: evidence quote not found: ${quote} (${e.error})`);
   };
 
+  // D-077: each seeded commitment's ticket agrees with it (project, state, assignee).
+  const STATE_OK: Record<string, string[]> = {
+    open: ["backlog", "todo"], in_progress: ["in_progress", "in_review"], blocked: ["todo", "in_progress", "in_review"],
+    done_reported: ["done"], verified: ["done"], cancelled: ["canceled"],
+  };
+  const artifactById = new Map(K.artifacts.map((a) => [a.id, a]));
+  for (const c of K.seedCommitments) {
+    const art = artifactById.get(c.trackerRef);
+    if (!art?.ticket || art.projectId !== c.projectId) return fail(`${c.id}: trackerRef ${c.trackerRef} must be a ticket of ${c.projectId}`);
+    const t = { ticket: art.ticket };
+    const st = t.ticket.stateHistory.at(-1)!.state;
+    if (!STATE_OK[c.state]!.includes(st)) fail(`${c.id} is ${c.state} but ${t.ticket.key} is ${st}`);
+    if ((c.state === "blocked") !== t.ticket.labels.includes("blocked")) fail(`${c.id}: blocked state and ${t.ticket.key}'s blocked label disagree`);
+    if (c.owedBy === "firm" && c.owner !== t.ticket.assigneePersonId) fail(`${c.id}: owner ${c.owner} is not ${t.ticket.key}'s assignee`);
+  }
   for (const c of K.seedCommitments) {
     const seg = segById.get(c.segmentId) ?? fail(`${c.id}: unknown segment ${c.segmentId}`);
     const src = sourceById.get(seg.sourceId)!;
@@ -95,7 +110,7 @@ function buildSeedBase(segById: Map<string, Segment>, sourceById: Map<string, So
       id: c.id, workspaceId: K.workspace.id, candidateId: null, projectId: c.projectId, title: c.title, description: c.description,
       owner: { personId: c.owner, teamId: null }, owedBy: c.owedBy, counterpartyPersonId: c.counterparty, deadline,
       condition: null, trigger: null, completionCriteria: c.criteria, state: c.state, stateReason: c.stateReason,
-      doneReport: c.doneReport ?? null, rescheduleCount: 0, evidence, createdAt: created, updatedAt: c.stateAt ?? created,
+      doneReport: c.doneReport ?? null, rescheduleCount: 0, evidence, trackerRef: c.trackerRef, createdAt: created, updatedAt: c.stateAt ?? created,
     }));
     if (c.state !== "open" && c.stateAt) {
       if (c.state === "verified") continue; // recorded with its verification decision below
@@ -110,8 +125,9 @@ function buildSeedBase(segById: Map<string, Segment>, sourceById: Map<string, So
     {
       id: "VR-seedc001", commitmentId: "C-01", method: "artifact_check", verdict: "verified",
       perCriterion: [{ criterion: "Environment access list shared with Daniel", status: "met",
-        evidence: [{ artifactId: "A-01", version: "1.0", shareAt: "2026-11-19T11:05:00+05:00", ticketState: null }],
-        note: "Final version 1.0 shared with Daniel on 19 Nov at 11:05." }],
+        evidence: [{ artifactId: "A-13", version: null, shareAt: null, ticketState: "done" },
+          { artifactId: "A-01", version: "1.0", shareAt: "2026-11-19T11:05:00+05:00", ticketState: null }],
+        note: "ATL-101 is Done and links the final access list, version 1.0, shared with Daniel on 19 Nov at 11:05." }],
       rationale: "The final access list was shared with Daniel before the deadline.", runId: null, decision: "accepted",
       overrideVerdict: null, overrideReason: null, attestationNote: null, decidedAt: "2026-11-19T12:00:00+05:00", createdAt: "2026-11-19T12:00:00+05:00",
     },

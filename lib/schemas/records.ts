@@ -77,6 +77,8 @@ export const Commitment = z.strictObject({
   doneReport: z.strictObject({ reportedBy: PersonId, note: Text200, at: IsoDateTime }).nullable(),
   rescheduleCount: z.number().int().nonnegative(),
   evidence: z.array(Evidence),
+  // D-077: the tracker ticket this commitment is tracked in; null for commitments confirmed from a run.
+  trackerRef: ArtifactId.nullable().default(null),
   createdAt: IsoDateTime,
   updatedAt: IsoDateTime,
 });

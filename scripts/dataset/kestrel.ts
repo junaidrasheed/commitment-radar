@@ -10,7 +10,7 @@ export const workspace: Workspace = {
   name: "Kestrel Point Consulting",
   timezone: TZ,
   demoDate: "2026-11-25T18:00:00+05:00",
-  seedVersion: "1.1.0",
+  seedVersion: "1.2.0",
   personaPersonId: "P-01",
 };
 
@@ -185,40 +185,42 @@ export type SeedCommitmentSpec = {
   daypartOverride?: "end_of_day"; criteria: string[];
   state: "open" | "in_progress" | "blocked" | "done_reported" | "verified" | "cancelled"; stateReason: string | null;
   stateAt: string | null; doneReport?: { reportedBy: string; note: string; at: string };
+  /** D-077: the tracker ticket (artifact ID) this commitment is tracked in. */
+  trackerRef: string;
 };
 
 export const seedCommitments: SeedCommitmentSpec[] = [
-  { id: "C-01", projectId: "PR-ATLAS", title: "Send environment access list to Daniel", description: "Send Daniel the access list for the Atlas environments.",
+  { id: "C-01", trackerRef: "A-13", projectId: "PR-ATLAS", title: "Send environment access list to Daniel", description: "Send Daniel the access list for the Atlas environments.",
     owner: "P-03", owedBy: "firm", counterparty: "P-10", segmentId: "S-00-003", deadlinePhrase: "Thursday", deadlineQuote: "by Thursday",
     criteria: ["Environment access list shared with Daniel"], state: "verified", stateReason: null, stateAt: "2026-11-19T12:00:00+05:00" },
-  { id: "C-02", projectId: "PR-ATLAS", title: "Send weekly status report (w/e 20 Nov) to Daniel", description: "Send Daniel the weekly status report for the week ending 20 November.",
+  { id: "C-02", trackerRef: "A-14", projectId: "PR-ATLAS", title: "Send weekly status report (w/e 20 Nov) to Daniel", description: "Send Daniel the weekly status report for the week ending 20 November.",
     owner: "P-02", owedBy: "firm", counterparty: "P-10", segmentId: "S-00-004", deadlinePhrase: "every Friday, starting this week", deadlineQuote: "every Friday, starting this week", resolveAs: "Friday",
     criteria: ["Weekly status report (final) shared with Daniel"], state: "done_reported", stateReason: null, stateAt: "2026-11-20T17:35:00+05:00",
     doneReport: { reportedBy: "P-02", note: "Weekly status report sent to Daniel.", at: "2026-11-20T17:35:00+05:00" } },
-  { id: "C-03", projectId: "PR-ATLAS", title: "Deliver data migration runbook to Daniel", description: "Deliver the data migration runbook to Daniel.",
+  { id: "C-03", trackerRef: "A-15", projectId: "PR-ATLAS", title: "Deliver data migration runbook to Daniel", description: "Deliver the data migration runbook to Daniel.",
     owner: "P-05", owedBy: "firm", counterparty: "P-10", segmentId: "S-00-005", deadlinePhrase: "Monday", deadlineQuote: "by Monday",
     criteria: ["Final data migration runbook shared with Daniel"], state: "done_reported", stateReason: null, stateAt: "2026-11-23T18:00:00+05:00",
     doneReport: { reportedBy: "P-05", note: "Runbook delivered.", at: "2026-11-23T18:00:00+05:00" } },
-  { id: "C-04", projectId: "PR-HARBOR", title: "Send revised timeline to Elena", description: "Send Elena the revised project timeline.",
+  { id: "C-04", trackerRef: "A-16", projectId: "PR-HARBOR", title: "Send revised timeline to Elena", description: "Send Elena the revised project timeline.",
     owner: "P-07", owedBy: "firm", counterparty: "P-11", segmentId: "S-01-003", deadlinePhrase: "Friday the 20th", deadlineQuote: "by Friday the 20th",
     criteria: ["Revised timeline shared with Elena"], state: "open", stateReason: null, stateAt: null },
-  { id: "C-05", projectId: "PR-HARBOR", title: "Share checkout wireframes", description: "Share the checkout wireframes with the client.",
+  { id: "C-05", trackerRef: "A-17", projectId: "PR-HARBOR", title: "Share checkout wireframes", description: "Share the checkout wireframes with the client.",
     owner: "P-08", owedBy: "firm", counterparty: "P-11", segmentId: "S-01-004", deadlinePhrase: "the 26th", deadlineQuote: "by the 26th",
     criteria: ["Checkout wireframes shared with Elena"], state: "in_progress", stateReason: null, stateAt: "2026-11-24T13:00:00+05:00" },
-  { id: "C-06", projectId: "PR-HARBOR", title: "Set up UAT environment", description: "Set up the UAT environment for Harbor.",
+  { id: "C-06", trackerRef: "A-08", projectId: "PR-HARBOR", title: "Set up UAT environment", description: "Set up the UAT environment for Harbor.",
     owner: null, owedBy: "firm", counterparty: null, segmentId: "S-01-005", deadlinePhrase: "the 27th", deadlineQuote: "by the 27th",
-    criteria: ["UAT environment ticket done"], state: "open", stateReason: null, stateAt: null },
-  { id: "C-07", projectId: "PR-ATLAS", title: "Stabilise staging environment", description: "Get the Atlas staging environment stable.",
+    criteria: ["UAT environment ticket HAR-22 done"], state: "open", stateReason: null, stateAt: null },
+  { id: "C-07", trackerRef: "A-04", projectId: "PR-ATLAS", title: "Stabilise staging environment", description: "Get the Atlas staging environment stable.",
     owner: "P-06", owedBy: "firm", counterparty: null, segmentId: "S-00-008", deadlinePhrase: "end of day Wednesday the 25th", deadlineQuote: "by end of day Wednesday the 25th",
     resolveAs: "Wednesday the 25th", daypartOverride: "end_of_day",
-    criteria: ["Staging ticket resolved"], state: "blocked", stateReason: "Waiting on hosting vendor, ticket A-04", stateAt: "2026-11-23T15:00:00+05:00" },
-  { id: "C-08", projectId: "PR-HARBOR", title: "Send brand asset pack", description: "Client to send the brand asset pack.",
+    criteria: ["Staging ticket STG-114 resolved"], state: "blocked", stateReason: "Waiting on hosting vendor (STG-114)", stateAt: "2026-11-23T15:00:00+05:00" },
+  { id: "C-08", trackerRef: "A-18", projectId: "PR-HARBOR", title: "Send brand asset pack", description: "Client to send the brand asset pack.",
     owner: "P-11", owedBy: "client", counterparty: "P-07", segmentId: "S-01-006", deadlinePhrase: "the 30th", deadlineQuote: "by the 30th",
     criteria: ["Brand asset pack received"], state: "open", stateReason: null, stateAt: null },
-  { id: "C-09", projectId: "PR-ATLAS", title: "Close UAT defect triage", description: "Close the UAT defect triage.",
+  { id: "C-09", trackerRef: "A-19", projectId: "PR-ATLAS", title: "Close UAT defect triage", description: "Close the UAT defect triage.",
     owner: "P-04", owedBy: "firm", counterparty: null, segmentId: "S-00-009", deadlinePhrase: "Wednesday", deadlineQuote: "by Wednesday",
     criteria: ["Triage complete"], state: "cancelled", stateReason: "Triage moved to the client's UAT team", stateAt: "2026-11-19T10:00:00+05:00" },
-  { id: "C-10", projectId: "PR-HARBOR", title: "Share the data dictionary with the team", description: "Share the data dictionary with the Harbor team.",
+  { id: "C-10", trackerRef: "A-20", projectId: "PR-HARBOR", title: "Share the data dictionary with the team", description: "Share the data dictionary with the Harbor team.",
     owner: "P-09", owedBy: "firm", counterparty: null, segmentId: "S-01-007", deadlinePhrase: null, deadlineQuote: null,
     criteria: ["Data dictionary shared with the team"], state: "verified", stateReason: null, stateAt: "2026-11-18T16:00:00+05:00" },
 ];

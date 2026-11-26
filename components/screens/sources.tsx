@@ -5,11 +5,12 @@ import { ChevronRight, FileText, ShieldAlert, Ticket } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import type { Artifact, Source, TicketState } from "@/lib/schemas";
+import type { Artifact, Source } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { artifacts, projectById, RECORDED_RUNS, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
 import { fmtDateTime, fmtDay, personName, SPEECH_ACT } from "@/lib/client/format";
 import { Button, Card, Chip, Empty, Modal, PageHeader, ReasonButton } from "../ui";
+import { TicketStateChip } from "../tracker";
 
 const when = (ms: number | null | undefined) => (ms ? new Date(ms).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "");
 
@@ -130,12 +131,7 @@ function MeetingRows({ list }: { list: Source[] }) {
 const VERSION_STATUS: Record<Artifact["versions"][number]["status"], { label: string; tone: "neutral" | "warning" | "success" }> = {
   draft: { label: "Draft", tone: "warning" }, in_review: { label: "In review", tone: "neutral" }, final: { label: "Final", tone: "success" },
 };
-// Linear-style ticket states (D-076).
-const TICKET_STATE: Record<TicketState, { label: string; tone: "success" | "neutral" | "warning" | "info" }> = {
-  backlog: { label: "Backlog", tone: "neutral" }, todo: { label: "Todo", tone: "neutral" }, in_progress: { label: "In Progress", tone: "info" },
-  in_review: { label: "In Review", tone: "info" }, done: { label: "Done", tone: "success" }, canceled: { label: "Canceled", tone: "neutral" },
-};
-const StateChip = ({ state }: { state: TicketState }) => <Chip tone={TICKET_STATE[state].tone}>{TICKET_STATE[state].label}</Chip>;
+const StateChip = TicketStateChip;
 /** Open and scroll to a document row from a ticket's link. */
 const openDoc = (id: string) => {
   const el = document.querySelector<HTMLDetailsElement>(`[data-testid="evidence-${id}"]`);

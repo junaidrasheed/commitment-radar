@@ -9,7 +9,7 @@ Status: **Implementation spec v1 (2026-11-25)**, superseding Baseline v2 of this
 - Transcripts below are complete and verbatim; segment IDs are `<sourceId>-<3-digit ordinal>` in the order shown. Filler turns must not contain commitment-like statements.
 - The answer key (§7) is never readable by agent tools; prompts may not contain names, IDs or verbatim lines from this file (`specs/14` §0, `specs/17` check:prompts).
 - Demo date (D-024): **Wed 25 Nov 2026, 18:00 Asia/Karachi** (`2026-11-25T18:00:00+05:00`). Nothing in the seed is dated after it except deadlines.
-- Seed version: `1.1.0` (bump on any data change; invalidates visitor overlays). `1.1.0` (D-074): T1–T5 lengthened to 19–28 turns with realistic filler and nine more labelled traps; every earlier line kept verbatim.
+- Seed version: `1.2.0` (bump on any data change; invalidates visitor overlays). `1.2.0` (D-075…D-077): tracker-first evidence; seeded commitments link their tickets. Earlier: `1.1.0` (D-074): T1–T5 lengthened to 19–28 turns with realistic filler and nine more labelled traps; every earlier line kept verbatim.
 
 ## 2. Workspace
 - `ws-kestrel` — **Kestrel Point Consulting**, timezone `Asia/Karachi`, persona P-01.
@@ -226,12 +226,13 @@ Context-only sources are searchable by agents and viewable in the UI but are not
 | C-04 | PR-HARBOR | Send revised timeline to Elena | P-07 | firm | P-11 | "Friday the 20th" → 2026-11-20, date | open | S-01-003 | overdue |
 | C-05 | PR-HARBOR | Share checkout wireframes | P-08 | firm | P-11 | "the 26th" → 2026-11-26, date | in_progress | S-01-004 | due soon |
 | C-06 | PR-HARBOR | Set up UAT environment | unresolved | firm | — | "the 27th" → 2026-11-27, date | open | S-01-005 | no owner; duplicate target for T3-012 |
-| C-07 | PR-ATLAS | Stabilise staging environment | P-06 | firm | — | "end of day Wednesday the 25th" → 2026-11-25, daypart end_of_day | blocked ("Waiting on hosting vendor, ticket A-04") | S-00-008 | blocked; overdue after clock advance |
+| C-07 | PR-ATLAS | Stabilise staging environment | P-06 | firm | — | "end of day Wednesday the 25th" → 2026-11-25, daypart end_of_day | blocked ("Waiting on hosting vendor (STG-114)") | S-00-008 | blocked; overdue after clock advance |
 | C-08 | PR-HARBOR | Send brand asset pack | P-11 | client | P-07 | "the 30th" → 2026-11-30, date | open | S-01-006 | owed by client |
 | C-09 | PR-ATLAS | Close UAT defect triage | P-04 | firm | — | "Wednesday" → 2026-11-18, date | cancelled ("Triage moved to the client's UAT team", 19 Nov) | S-00-009 | cancelled example |
 | C-10 | PR-HARBOR | Share the data dictionary with the team | P-09 | firm | — | none | verified by attestation (P-01, 2026-11-18 16:00: "Seen in the team space") | S-01-007 | attestation example |
-Completion criteria (seed): C-01 "Environment access list shared with Daniel"; C-02 "Weekly status report (final) shared with Daniel"; C-03 "Final data migration runbook shared with Daniel"; C-04 "Revised timeline shared with Elena"; C-05 "Checkout wireframes shared with Elena"; C-06 "UAT environment ticket done"; C-07 "Staging ticket resolved"; C-08 "Brand asset pack received"; C-09 "Triage complete"; C-10 "Data dictionary shared with the team".
-Seed verification records exist for C-01 (artifact_check, verified, accepted) and C-10 (manager_attestation). Seed audit events record each seed transition with the dates above.
+Completion criteria (seed): C-01 "Environment access list shared with Daniel"; C-02 "Weekly status report (final) shared with Daniel"; C-03 "Final data migration runbook shared with Daniel"; C-04 "Revised timeline shared with Elena"; C-05 "Checkout wireframes shared with Elena"; C-06 "UAT environment ticket HAR-22 done"; C-07 "Staging ticket STG-114 resolved"; C-08 "Brand asset pack received"; C-09 "Triage complete"; C-10 "Data dictionary shared with the team".
+Tracker tickets (`trackerRef`, D-077): C-01 ATL-101 (A-13), C-02 ATL-104 (A-14), C-03 ATL-105 (A-15), C-04 HAR-15 (A-16), C-05 HAR-18 (A-17), C-06 HAR-22 (A-08), C-07 STG-114 (A-04), C-08 HAR-24 (A-18), C-09 ATL-109 (A-19), C-10 HAR-12 (A-20). The data build checks each pair: same project; the ticket state matches the commitment state (open ↔ backlog/todo, in_progress ↔ in_progress/in_review, blocked ↔ `blocked` label, done_reported/verified ↔ done, cancelled ↔ canceled); a firm-owed commitment's owner is the ticket's assignee.
+Seed verification records exist for C-01 (artifact_check, verified, accepted; cites ATL-101 Done and A-01 v1.0 shared with Daniel) and C-10 (manager_attestation). Seed audit events record each seed transition with the dates above.
 
 ### 6.2 Seed candidates (from `rec-wf1-t2`)
 The output of the recorded T2 extraction run, applied at seed build time: candidates for T2-006, T2-013, T2-016/006, T2-020 with the status that real run produced (`pending_review`, or `cleared` if the Challenger rejected one), its review reasons and verdicts and observations for T2-010 and T2-024/009. The seed is regenerated whenever `rec-wf1-t2` is re-recorded.

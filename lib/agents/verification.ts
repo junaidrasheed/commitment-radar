@@ -18,6 +18,8 @@ export const verification: AgentDef<VerifyInput, VerificationOutput, Verificatio
     return inputBlock({
       commitmentId: c.id, projectId: c.projectId, title: c.title, description: c.description, completionCriteria: c.completionCriteria,
       ownerPersonId: c.owner.personId, counterpartyPersonId: c.counterpartyPersonId, doneReport: c.doneReport, checkTime: ctx.clockNow,
+      // D-077: the ticket it is tracked in, if linked; the Auditor opens it with get_ticket.
+      trackerRef: c.trackerRef ? { artifactId: c.trackerRef, key: ctx.data.artifacts.find((a) => a.id === c.trackerRef)?.ticket?.key ?? null } : null,
     });
   },
   postCheck: (out, { input, ledger }) => {

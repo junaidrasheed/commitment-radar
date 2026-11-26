@@ -13,6 +13,7 @@ import { useStore } from "@/lib/client/store";
 import { artifacts, clientById, people, projectById, projects, recordedFor, sourceById } from "@/lib/client/data";
 import { fmtDateTime, fmtDeadline, isClientPerson, ownerName, personName, STATE } from "@/lib/client/format";
 import { EvidenceQuote } from "../evidence";
+import { TicketKeyChip, TrackerPanel } from "../tracker";
 import { Button, Card, Chip, Empty, Field, inputCls, Modal, PageHeader, ReasonButton, RiskChip, StateChip } from "../ui";
 import { AgentAvatar, CommitmentAgents, agentsForCommitment } from "../agents";
 import { commitmentContributions } from "@/lib/client/contributions";
@@ -72,7 +73,7 @@ export function CommitmentsScreen({ openId }: { openId?: string }) {
                 const src = c.evidence[0] ? sourceById(c.evidence[0].sourceId) : undefined;
                 return (
                   <tr key={c.id} className="hover:bg-bg">
-                    <td className="px-3 py-2"><span className="flex items-center justify-between gap-2"><Link id={`row-${c.id}`} href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link><CommitmentAgents eff={s.eff} c={c} /></span></td>
+                    <td className="px-3 py-2"><span className="flex items-center justify-between gap-2"><Link id={`row-${c.id}`} href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link><span className="flex items-center gap-2"><TicketKeyChip artifactId={c.trackerRef} now={s.now} /><CommitmentAgents eff={s.eff} c={c} /></span></span></td>
                     <td className="px-3 py-2">{ownerName(c.owner) ?? <span className="text-critical-text">No owner</span>}{c.owner.personId && isClientPerson(c.owner.personId) && <> <Chip tone="info">client</Chip></>}</td>
                     <td className="px-3 py-2">{p?.name} · {p && clientById(p.clientId)?.name}</td>
                     <td className="px-3 py-2" title={c.deadline.phrase ?? undefined}>{fmtDeadline(c.deadline)}</td>
@@ -89,7 +90,7 @@ export function CommitmentsScreen({ openId }: { openId?: string }) {
               <li key={c.id} className="rounded-[10px] border border-border bg-surface p-3">
                 <Link href={`/commitments/${c.id}`} className="font-medium hover:underline">{c.title}</Link>
                 <p className="text-[12.5px] text-muted-text">{ownerName(c.owner) ?? "No owner"} · due {fmtDeadline(c.deadline)}</p>
-                <div className="mt-1 flex items-center gap-1"><StateChip state={c.state} /><RiskChip level={r.level} /><span className="ml-auto"><CommitmentAgents eff={s.eff} c={c} /></span></div>
+                <div className="mt-1 flex items-center gap-1"><StateChip state={c.state} /><RiskChip level={r.level} /><TicketKeyChip artifactId={c.trackerRef} now={s.now} /><span className="ml-auto"><CommitmentAgents eff={s.eff} c={c} /></span></div>
               </li>
             ))}
           </ul>
@@ -162,6 +163,7 @@ function CommitmentDetail({ c }: { c: Commitment }) {
         </dl>
       </Card>
 
+      <TrackerPanel artifactId={c.trackerRef} now={s.now} />
       <Card title="Completion criteria"><ul className="list-disc pl-5 text-[13.5px]">{c.completionCriteria.map((x) => <li key={x}>{x}</li>)}</ul></Card>
 
       <Card title="Risk">{r.flags.length === 0 ? <p className="text-[13.5px] text-muted-text">No risk flags.</p> : <ul className="space-y-1 text-[13.5px]">{r.flags.map((f) => <li key={f.rule}><RiskChip level={f.severity} /> {f.reason}</li>)}</ul>}</Card>
@@ -198,7 +200,7 @@ function CommitmentDetail({ c }: { c: Commitment }) {
                       <td className="py-1">{p.evidence.length === 0 ? "—" : p.evidence.map((e, i) => {
                         const a = artifacts.find((x) => x.id === e.artifactId);
                         const v = a?.versions.find((x) => x.version === e.version);
-                        return <span key={i} className="block">{a?.title ?? e.artifactId}{e.version && ` · v${e.version}`}{v && ` (${v.status.replace("_", " ")})`}{e.shareAt && ` · shared ${fmtDateTime(e.shareAt)}`}{e.ticketState && ` · ${e.ticketState.replace(/_/g, " ")}`}</span>;
+                        return <span key={i} className="block">{a?.ticket && <span className="font-mono text-[12px] text-muted-text">{a.ticket.key} </span>}{a?.title ?? e.artifactId}{e.version && ` · v${e.version}`}{v && ` (${v.status.replace("_", " ")})`}{e.shareAt && ` · shared ${fmtDateTime(e.shareAt)}`}{e.ticketState && ` · ${e.ticketState.replace(/_/g, " ")}`}</span>;
                       })}<span className="block text-muted-text">{p.note}</span></td>
                     </tr>
                   ))}

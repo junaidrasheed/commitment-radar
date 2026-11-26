@@ -94,7 +94,7 @@ export function transitionCandidate(
       const commitment: Commitment = {
         id: `CM-${candidate.id.slice(3)}`, workspaceId: c.workspaceId, candidateId: c.id, projectId: action.projectId, title: c.title,
         description: c.action, owner, owedBy: c.owedBy, counterpartyPersonId: c.counterpartyPersonId, deadline, condition: c.condition,
-        trigger: c.trigger, completionCriteria: cleaned, state: "open", stateReason: null, doneReport: null, rescheduleCount: 0,
+        trigger: c.trigger, completionCriteria: cleaned, state: "open", stateReason: null, doneReport: null, rescheduleCount: 0, trackerRef: null,
         evidence: c.evidence, createdAt: ctx.now, updatedAt: ctx.now,
       };
       events.push(audit(ctx, { ...subj, action: "candidate_confirmed", before: { status: candidate.status }, after: { status: "confirmed", commitmentId: commitment.id }, reason: null }));

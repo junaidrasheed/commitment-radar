@@ -166,7 +166,9 @@ Commitment { id: CommitmentId, workspaceId, candidateId: CandidateId | null, pro
              owner: OwnerRef, owedBy: OwedBy, counterpartyPersonId: PersonId | null, deadline: Deadline, condition: Condition | null,
              trigger: Trigger | null, completionCriteria: Text200[] (≥ 1), state: CommitmentState, stateReason: Text200 | null,
              doneReport: { reportedBy: PersonId, note: Text200, at: IsoDateTime } | null, rescheduleCount: int ≥ 0,
-             evidence: Evidence[], createdAt: IsoDateTime, updatedAt: IsoDateTime }
+             evidence: Evidence[], trackerRef: ArtifactId | null, createdAt: IsoDateTime, updatedAt: IsoDateTime }
+             // trackerRef: the issue-tracker ticket this commitment is tracked in (D-077); set for seeded commitments,
+             // null for commitments confirmed from a run (the Auditor searches the tracker). Defaults to null when omitted.
 UpdateProposal { id: UpdateId, sourceId, runId, commitmentId, kind: UpdateKind, proposedChange: Text200, newDeadline: Deadline | null,
                  evidence: Evidence, status: UpdateStatus }
 VerificationRecord { id: VerificationId, commitmentId, method: VerificationMethod, verdict: VerdictValue,

@@ -490,6 +490,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** tickets only, dropping documents (verification would rest on self-reported status); Jira-style states with a Blocked status; a ticket for every commitment.
 - **Consequences:** `get_ticket` returns the richer ticket; the verification prompt changes (the WF-2 recordings, not yet made, use the new prompt; extraction prompts and the scored eval are unchanged). A-09's times move to after the T3 meeting (17:00/17:30). Seed commitment C-07's reason keeps citing A-04 (STG-114).
 
+## D-077 — Baseline commitments link their tracker tickets
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("Yes, link them")
+- **Context:** D-076 gave every seeded commitment a ticket, but the commitment records did not point to it: the drawer could not show it, the Auditor had to search, C-07's reason cited the internal ID "A-04", and nothing checked that commitment and ticket states agree. D-075/D-076 also changed bundled data without the seed-version bump `docs/DATASET.md` §1 requires.
+- **Decision:** `Commitment.trackerRef: ArtifactId | null` (`specs/11` §5): set for C-01…C-10, null for commitments confirmed from a run (nobody has linked a ticket to a promise just made in a meeting, so the Auditor searches). The list shows the ticket key; the drawer has a Tracker panel (`specs/15` §3.3–3.4); the Auditor is given the ticket and opens it first (`specs/14` §2.8). C-07's reason and C-06/C-07's criteria name ticket keys; C-01's seed verification cites ATL-101. The data build checks project, state and assignee agreement. Seed version 1.2.0.
+- **Alternatives:** a mapping kept only in the dataset doc; letting the manager link tickets in the app (not needed for the demo).
+- **Consequences:** stored browser state from seed 1.1.0 is discarded once (including the owner's local test runs). Extraction prompts and the scored eval are unchanged.
+
 ---
 
 ## Open decisions

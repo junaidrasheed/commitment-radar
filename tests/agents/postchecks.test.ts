@@ -135,6 +135,16 @@ describe("verification", () => {
   const ctx = ctxFor(null, "PR-ATLAS");
   const hist = (id: string): Omit<LedgerEntry, "callId"> => ({ tool: "get_artifact_history", args: { artifactId: id }, result: runTool("get_artifact_history", { artifactId: id }, ctx, ["get_artifact_history"]) });
   const out = (status: string, ev: object[], verdict: string) => ({ commitmentId: "C-03", perCriterion: [{ criterion: c03.completionCriteria[0]!, status, evidence: ev, note: "n" }], verdict, rationale: "r" });
+  it("seeded commitments link a ticket that agrees with them, and the Auditor is given it (D-077)", () => {
+    const seeded = data().seedCommitments;
+    expect(seeded.every((c) => c.trackerRef !== null)).toBe(true);
+    for (const c of seeded) {
+      const t = data().artifacts.find((a) => a.id === c.trackerRef)!;
+      expect(t.ticket && t.projectId).toBe(c.projectId);
+    }
+    expect(AGENTS.verification.render({ input: { commitment: c03 }, ctx })).toMatch(/"trackerRef": \{\s*"artifactId": "A-15",\s*"key": "ATL-105"/);
+    expect(AGENTS.verification.render({ input: { commitment: { ...c03, trackerRef: null } }, ctx })).toMatch(/"trackerRef": null/);
+  });
   it("a cited artifact must come from this step's tool results", () => {
     const r = AGENTS.verification.postCheck(out("met", [{ artifactId: "A-03", version: "1.0", shareAt: null, ticketState: null }], "verified") as never, { input: { commitment: c03 }, ctx, ledger: [] });
     expect(r.result.perCriterion[0]!.status).toBe("unknown");
