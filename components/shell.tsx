@@ -3,7 +3,7 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, Gauge, HelpCircle, ListChecks, PanelLeftClose, PanelLeftOpen, Radar, RotateCcw, Zap,
+  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, PanelLeftClose, PanelLeftOpen, Radar, RotateCcw, Zap,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -76,7 +76,7 @@ function Sidebar({ collapsed, onToggle, overlay, onClose }: { collapsed: boolean
         {!collapsed && (
           <div className="min-w-0">
             <div className="text-[15px] font-semibold leading-tight">Commitment Radar</div>
-            <div className="truncate text-[11.5px] text-muted-text">{workspace.name} · demo data</div>
+            <div className="text-[11.5px] leading-snug text-muted-text">{workspace.name}</div>
           </div>
         )}
       </div>
@@ -135,7 +135,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
       </button>
       <div className="mr-auto flex items-center gap-2">
         <span className="text-[15px] font-semibold">{title}</span>
-        <span data-testid="hdr-workspace" title="All people, companies, meetings and documents are fictional." className="rounded-full border border-warning/40 bg-warning/10 px-2 text-[11.5px] font-medium text-warning-text">Demo data</span>
+        <span data-testid="hdr-workspace" title="All people, companies, meetings and documents are fictional." className="inline-flex shrink-0 items-center gap-1 rounded-full border border-warning/50 bg-warning/15 py-0.5 pl-1.5 pr-2 text-[11.5px] font-semibold text-warning-text"><FlaskConical className="size-3.5" aria-hidden />Demo only</span>
       </div>
       <Menu.Root>
         <Menu.Trigger data-testid="clock-chip" className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-border px-2.5 text-[12.5px] hover:bg-bg">

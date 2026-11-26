@@ -28,7 +28,7 @@ Core message:
 Application shell (D-052, `VISUAL_PRODUCTION_CONCEPT.md` §3): persistent **left sidebar** (240 px expanded, ~68 px collapsed), compact top header, flexible main area.
 
 Sidebar:
-- Brand: Commitment Radar logo and name; label "Kestrel Point Consulting · demo data".
+- Brand: Commitment Radar logo and name; the workspace name "Kestrel Point Consulting" in full (the header's "Demo only" pill marks the data as fictional).
 - Navigation: **Overview** · **Commitments** · **Review queue** (badge with count) · **Sources** · **Agent activity** · **Accuracy**. Selected item: subtle indigo background, strong text, small indicator.
 
 Top header (always visible):
