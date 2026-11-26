@@ -10,7 +10,9 @@ import { useStore } from "@/lib/client/store";
 import { RECORDED_RUNS, sourceById } from "@/lib/client/data";
 import { AGENT, AGENT_ROLE, errorMessage, fmtDateTime, personName, WORKFLOW } from "@/lib/client/format";
 import { Button, Card, Chip, cx, Empty, PageHeader, ReasonButton } from "../ui";
-import { AgentAvatar } from "../agents";
+import { AgentAvatar, type AgentKey } from "../agents";
+import { GRAPHS } from "@/lib/state/graphs";
+import type { Workflow } from "@/lib/schemas";
 
 const subjectLabel = (r: Pick<RunState, "workflow" | "subjectId">) =>
   r.workflow === "extraction" ? sourceById(r.subjectId)?.title ?? r.subjectId : r.subjectId;
@@ -23,6 +25,7 @@ export function ActivityScreen() {
   return (
     <>
       <PageHeader title="Agent activity" subtitle="Every run of the agents: what each one did, which tools it called and what it handed on." />
+      {runs.length === 0 && <AgentRoster />}
       {runs.length === 0 && <Empty>No runs yet in this browser. Watch a recorded run below or process a meeting from Sources.</Empty>}
       {runs.length > 0 && (
         <div className="mb-6 overflow-x-auto rounded-[12px] border border-border bg-surface">
@@ -53,7 +56,57 @@ export function ActivityScreen() {
           ))}
         </ul>
       </Card>
+      {runs.length > 0 && <div className="mt-6"><AgentRoster /></div>}
     </>
+  );
+}
+
+/** specs/15 §3.6 (D-078): the workflows a visitor can start and their agents in step order, from the workflow graphs. */
+const ROSTER: { workflow: Workflow; start: string; href: string }[] = [
+  { workflow: "extraction", start: "Process a meeting from Sources", href: "/sources" },
+  { workflow: "verification", start: "“Verify with agents” on a commitment", href: "/commitments" },
+  { workflow: "clarification", start: "“Needs clarification” in the Review queue", href: "/review" },
+];
+
+/** Steps grouped into stages: consecutive steps with the same dependencies run side by side. */
+function stages(workflow: Workflow): AgentKey[][] {
+  const out: { deps: string; agents: AgentKey[] }[] = [];
+  for (const s of GRAPHS[workflow]) {
+    const deps = s.deps.join(",");
+    const last = out.at(-1);
+    if (last && last.deps === deps && deps !== "") last.agents.push(s.agent as AgentKey);
+    else out.push({ deps, agents: [s.agent as AgentKey] });
+  }
+  return out.map((x) => x.agents);
+}
+
+function AgentRoster() {
+  return (
+    <Card title="The agents" testId="agent-roster">
+      <div className="space-y-5">
+        {ROSTER.map(({ workflow, start, href }) => (
+          <section key={workflow} aria-labelledby={`roster-${workflow}`}>
+            <h3 id={`roster-${workflow}`} className="flex flex-wrap items-baseline gap-x-2 text-[14px] font-semibold">
+              {WORKFLOW[workflow]}<Link href={href} className="text-[12.5px] font-normal text-accent-text underline">{start}</Link>
+            </h3>
+            <ol className="mt-2 grid gap-2 sm:grid-cols-2 xl:grid-cols-4">
+              {stages(workflow).map((group, i) => group.map((agent) => (
+                <li key={agent} data-testid={`roster-${agent}`} className="flex gap-2.5 rounded-[10px] border border-border bg-bg p-2.5">
+                  <AgentAvatar agent={agent} size="md" />
+                  <span className="min-w-0">
+                    <span className="flex items-center gap-1.5 text-[13.5px] font-semibold">
+                      {stages(workflow).length > 1 && <span className="text-[11px] font-normal tabular-nums text-muted-text">{i + 1}{group.length > 1 ? " · side by side" : ""}</span>}
+                      {AGENT[agent]}
+                    </span>
+                    <span className="block text-[12.5px] leading-snug text-muted-text">{AGENT_ROLE[agent]}</span>
+                  </span>
+                </li>
+              )))}
+            </ol>
+          </section>
+        ))}
+      </div>
+    </Card>
   );
 }
 

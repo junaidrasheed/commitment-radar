@@ -497,6 +497,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** a mapping kept only in the dataset doc; letting the manager link tickets in the app (not needed for the demo).
 - **Consequences:** stored browser state from seed 1.1.0 is discarded once (including the owner's local test runs). Extraction prompts and the scored eval are unchanged.
 
+## D-078 — Agent roster on Agent activity
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("I can't find the agents page anywhere"; "Yes, add a roster")
+- **Context:** Agent activity lists runs only; with no runs in a browser (first visit, after a reset, before recordings exist) nothing on it says who the agents are. Agents otherwise appear only inside a run or as badges on records.
+- **Decision:** a roster at the top of Agent activity, grouped by the workflows a visitor can start, agents in graph order with name, avatar and role, and where each workflow starts (`specs/15` §3.6). Built from the workflow graphs, so it cannot drift from what runs. Risk review (Sentinel) is not listed because the build has no way to start it.
+- **Alternatives:** a separate "Agents" page in the sidebar (one more nav item); a section in the judge guide only.
+- **Consequences:** presentation only; no data, prompt or budget change.
+
 ---
 
 ## Open decisions
