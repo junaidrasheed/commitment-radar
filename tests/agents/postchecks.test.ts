@@ -18,18 +18,18 @@ const resolve = (phrase: string, at: string): Omit<LedgerEntry, "callId"> =>
 
 describe("supervisor", () => {
   it("validates the plan against the source", () => {
-    const r = AGENTS.supervisor.postCheck({ checks: ["CONTEXT", "FOLLOWUP_UPDATES"], contextQuestions: [{ phrase: "the checklist", segmentId: "T2-001", why: "x" }], participantsToResolve: [], notes: "", reason: "r" }, { input: { projectCommitments: [] }, ctx: t1, ledger: [] });
+    const r = AGENTS.supervisor.postCheck({ checks: ["CONTEXT", "FOLLOWUP_UPDATES"], contextQuestions: [{ phrase: "the checklist", segmentId: "T2-003", why: "x" }], participantsToResolve: [], notes: "", reason: "r" }, { input: { projectCommitments: [] }, ctx: t1, ledger: [] });
     expect(r.result.plan.checks).toEqual(["DEADLINE", "OWNER", "CONTEXT"]);
-    expect(r.result.droppedEntries).toEqual(expect.arrayContaining(["check:FOLLOWUP_UPDATES", "contextQuestion:T2-001"]));
+    expect(r.result.droppedEntries).toEqual(expect.arrayContaining(["check:FOLLOWUP_UPDATES", "contextQuestion:T2-003"]));
   });
 });
 
 describe("classification", () => {
-  const spans = [vspan("SP-001", "T1-004"), vspan("SP-002", "T2-005")];
+  const spans = [vspan("SP-001", "T1-015"), vspan("SP-002", "T2-016")];
   it("corrects isCandidate by the rule, flags bad quotes, falls back for unclassified spans", () => {
     const out = {
       spans: [{
-        spanId: "SP-001", speechAct: "promise", condition: { text: "c", segmentId: "T1-004", quote: "made-up condition text", date: null }, trigger: null,
+        spanId: "SP-001", speechAct: "promise", condition: { text: "c", segmentId: "T1-015", quote: "made-up condition text", date: null }, trigger: null,
         acceptance: { status: "not_applicable", segmentId: null, quote: null }, isCandidate: false, title: "Look at performance", action: "Look at it",
         proposedCriteria: ["Review held"], certainty: "low", reason: "r",
       }],
@@ -37,7 +37,7 @@ describe("classification", () => {
     } as const;
     const r = AGENTS.classification.postCheck(out, { input: { plan: { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "r" }, spans, projectCommitments: [] }, ctx: t1, ledger: [] });
     expect(r.result.corrections).toEqual([{ spanId: "SP-001", field: "isCandidate", from: "false", to: "true" }]);
-    expect(r.result.spans[0]).toMatchObject({ isCandidate: true, condition: null, statement: { segmentId: "T1-004" }, speakerLabel: "Maya" });
+    expect(r.result.spans[0]).toMatchObject({ isCandidate: true, condition: null, statement: { segmentId: "T1-015" }, speakerLabel: "Maya" });
     expect(r.itemErrors.map((e) => e.itemRef)).toEqual(["SP-001.condition", "SP-002"]);
     expect(r.result.spans[1]).toMatchObject({ spanId: "SP-002", speechAct: "unclear", isCandidate: false });
   });
@@ -46,7 +46,7 @@ describe("classification", () => {
       isCandidate: false, title: "", action: "", proposedCriteria: ["Review held"], certainty: "low", reason: "r" } as const;
     const nonCandidate = { ...span, spanId: "SP-002", speechAct: "discussion", proposedCriteria: [] } as const;
     const r = AGENTS.classification.postCheck({ spans: [span, nonCandidate], updateProposals: [], notes: "" },
-      { input: { plan: { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "r" }, spans: [vspan("SP-001", "T1-004"), vspan("SP-002", "T1-001")], projectCommitments: [] }, ctx: t1, ledger: [] });
+      { input: { plan: { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "r" }, spans: [vspan("SP-001", "T1-015"), vspan("SP-002", "T1-004")], projectCommitments: [] }, ctx: t1, ledger: [] });
     expect(r.itemErrors.find((e) => e.itemRef === "SP-001")?.reason).toBe("a commitment needs a title and an action");
     expect(r.result.spans[1]).toMatchObject({ spanId: "SP-002", isCandidate: false, title: "" });
     expect(ClassifiedSpanResult.safeParse(r.result.spans[1]).success).toBe(true);
@@ -54,17 +54,17 @@ describe("classification", () => {
 });
 
 describe("ownership", () => {
-  const candidates: ClassifiedSpanResult[] = [cspan("SP-001", "T3-002", "assigned_request", true), cspan("SP-002", "T3-004", "promise", true)];
+  const candidates: ClassifiedSpanResult[] = [cspan("SP-001", "T3-007", "assigned_request", true), cspan("SP-002", "T3-012", "promise", true)];
   const input = { candidates, contextFacts: [], participantsToResolve: [] };
   const item = (spanId: string, personId: string | null, extra: object = {}) => ({
-    spanId, owner: { personId, teamId: null }, basis: "speaker", segmentId: spanId === "SP-001" ? "T3-002" : "T3-004",
+    spanId, owner: { personId, teamId: null }, basis: "speaker", segmentId: spanId === "SP-001" ? "T3-007" : "T3-012",
     quote: spanId === "SP-001" ? "Ali will update the effort estimate" : "I'll set up the UAT environment", certainty: "high", ambiguousBetween: [],
     counterpartyPersonId: null, owedBy: "firm", unresolvedReason: null, ...extra,
   });
   it("an owner picked from a tie is replaced by null with the tied IDs (specs/13 §4)", () => {
     const r = AGENTS.ownership.postCheck({ items: [item("SP-001", "P-05"), item("SP-002", "P-06")], notes: "" }, { input, ctx: t3, ledger: led([lookup("Ali"), lookup("Faisal")]) });
     expect(r.result.items[0]).toMatchObject({ owner: { personId: null }, ambiguousBetween: ["P-05", "P-09"] });
-    expect(r.result.items[1]).toMatchObject({ owner: { personId: "P-06" }, evidence: { kind: "owner", segmentId: "T3-004" } });
+    expect(r.result.items[1]).toMatchObject({ owner: { personId: "P-06" }, evidence: { kind: "owner", segmentId: "T3-012" } });
   });
   it("an invented person (not in any tool result) is rejected", () => {
     const r = AGENTS.ownership.postCheck({ items: [item("SP-002", "P-06")], notes: "" }, { input, ctx: t3, ledger: [] });
@@ -73,17 +73,17 @@ describe("ownership", () => {
   });
   it("owed-by follows the owner's organisation; a bad quote unresolves the owner", () => {
     const ctx = ctxFor("T2", "PR-HARBOR");
-    const inp = { candidates: [cspan("SP-001", "T2-002", "promise", true)], contextFacts: [], participantsToResolve: [] };
-    const ok = AGENTS.ownership.postCheck({ items: [{ ...item("SP-001", "P-11"), segmentId: "T2-002", quote: "We'll send you the product catalogue export" }], notes: "" }, { input: inp, ctx, ledger: led([lookup("Elena")]) });
+    const inp = { candidates: [cspan("SP-001", "T2-006", "promise", true)], contextFacts: [], participantsToResolve: [] };
+    const ok = AGENTS.ownership.postCheck({ items: [{ ...item("SP-001", "P-11"), segmentId: "T2-006", quote: "We'll send you the product catalogue export" }], notes: "" }, { input: inp, ctx, ledger: led([lookup("Elena")]) });
     expect(ok.result.items[0]).toMatchObject({ owner: { personId: "P-11" }, owedBy: "client" });
-    const bad = AGENTS.ownership.postCheck({ items: [{ ...item("SP-001", "P-11"), segmentId: "T2-002", quote: "we will definitely send it" }], notes: "" }, { input: inp, ctx, ledger: led([lookup("Elena")]) });
+    const bad = AGENTS.ownership.postCheck({ items: [{ ...item("SP-001", "P-11"), segmentId: "T2-006", quote: "we will definitely send it" }], notes: "" }, { input: inp, ctx, ledger: led([lookup("Elena")]) });
     expect(bad.result.items[0]!.owner.personId).toBeNull();
   });
 });
 
 describe("deadline", () => {
-  const input = { candidates: [cspan("SP-001", "T1-002", "promise", true)], contextFacts: [] };
-  const out = (resolveCallId: string | null, extra: object = {}) => ({ items: [{ spanId: "SP-001", phrase: "Thursday afternoon", resolveCallId, segmentId: "T1-002", quote: "by Thursday afternoon", isMeetingDateNotDeadline: false, unresolvedReason: null, ...extra }], notes: "" });
+  const input = { candidates: [cspan("SP-001", "T1-008", "promise", true)], contextFacts: [] };
+  const out = (resolveCallId: string | null, extra: object = {}) => ({ items: [{ spanId: "SP-001", phrase: "Thursday afternoon", resolveCallId, segmentId: "T1-008", quote: "by Thursday afternoon", isMeetingDateNotDeadline: false, unresolvedReason: null, ...extra }], notes: "" });
   it("builds the deadline from the cited resolve_date call", () => {
     const r = AGENTS.deadline.postCheck(out("c1"), { input, ctx: t1, ledger: led([resolve("Thursday afternoon", "2026-11-24T15:00:00+05:00")]) });
     expect(r.itemErrors).toEqual([]);
@@ -103,18 +103,18 @@ describe("deadline", () => {
 });
 
 describe("challenger", () => {
-  const c1 = { ...cand({ sourceId: "T1", segs: ["T1-002"], speechAct: "promise" }), id: "CD-0a1b2c3d-01" };
-  const c2 = { ...cand({ sourceId: "T1", segs: ["T1-004"], speechAct: "promise" }), id: "CD-0a1b2c3d-02" };
+  const c1 = { ...cand({ sourceId: "T1", segs: ["T1-008"], speechAct: "promise" }), id: "CD-0a1b2c3d-01" };
+  const c2 = { ...cand({ sourceId: "T1", segs: ["T1-015"], speechAct: "promise" }), id: "CD-0a1b2c3d-02" };
   const input = { candidates: [c1, c2], candidatePairs: [], projectCommitments: [] };
   it("a missing verdict becomes flag; reject without evidence becomes flag", () => {
-    const r = AGENTS.challenger.postCheck({ items: [{ candidateId: c2.id, verdict: "reject", issues: [{ field: "speechAct", problem: "Only an intention" }], evidence: [{ segmentId: "T1-004", quote: "not what was said here" }], reason: "Intention" }], notes: "" }, { input, ctx: t1, ledger: [] });
+    const r = AGENTS.challenger.postCheck({ items: [{ candidateId: c2.id, verdict: "reject", issues: [{ field: "speechAct", problem: "Only an intention" }], evidence: [{ segmentId: "T1-015", quote: "not what was said here" }], reason: "Intention" }], notes: "" }, { input, ctx: t1, ledger: [] });
     expect(r.result.items.map((i: { candidateId: string; verdict: string }) => [i.candidateId, i.verdict])).toEqual([[c1.id, "flag"], [c2.id, "flag"]]);
     expect(r.result.items[0]!.reason).toBe("No review returned");
   });
   it("a reject with a verified quote stands", () => {
     const r = AGENTS.challenger.postCheck({ items: [
       { candidateId: c1.id, verdict: "uphold", issues: [], evidence: [], reason: "Clear" },
-      { candidateId: c2.id, verdict: "reject", issues: [], evidence: [{ segmentId: "T1-004", quote: "No date commitment yet." }], reason: "Intention" },
+      { candidateId: c2.id, verdict: "reject", issues: [], evidence: [{ segmentId: "T1-015", quote: "No date commitment yet." }], reason: "Intention" },
     ], notes: "" }, { input, ctx: t1, ledger: [] });
     expect(r.itemErrors).toEqual([]);
     expect(r.result.items[1]!.verdict).toBe("reject");

@@ -24,7 +24,7 @@ describe("eval (specs/16 §3) with a scripted model", () => {
     expect(report.totalLlmCalls).toBe(8);
     expect(report.runs[0]).toMatchObject({ sourceId: "T1", status: "completed" });
     expect(logs.T1![0]!.type).toBe("run_header");
-    expect(summaryLine(report)).toMatch(/^recall 5\/5 · precision 5\/5 · owner 5\/5 · deadline 5\/5 · traps 1\/1 · injection n\/a · 8 calls/);
+    expect(summaryLine(report)).toMatch(/^recall 5\/5 · precision 5\/5 · owner 5\/5 · deadline 5\/5 · traps 3\/3 · injection n\/a · 8 calls/);
   });
 
   it("stops before a run that could exceed the call limit", async () => {

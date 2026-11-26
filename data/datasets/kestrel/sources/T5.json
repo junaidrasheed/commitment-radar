@@ -21,7 +21,7 @@
       }
     ],
     "isFollowUpOf": "T1",
-    "checksum": "48cf80040a2e7c24af1790ecfaf83098d77ad7a2e1d3c1cab9eb5502835d64a6",
+    "checksum": "b7dcf6c88a32a2ad91532bfe24b443f7bf075c05f3b17254583fecced03e50f6",
     "visibility": "project",
     "contextOnly": false
   },
@@ -50,41 +50,171 @@
       "id": "T5-003",
       "sourceId": "T5",
       "ordinal": 3,
-      "speakerLabel": "Sara",
-      "speakerPersonId": "P-04",
-      "text": "Staging is still flaky, so can we move the regression report to Monday?",
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Did he have any comments?",
       "startOffset": 131,
-      "endOffset": 202
+      "endOffset": 156
     },
     {
       "id": "T5-004",
       "sourceId": "T5",
       "ordinal": 4,
-      "speakerLabel": "Maya",
-      "speakerPersonId": "P-02",
-      "text": "Okay, Monday.",
-      "startOffset": 210,
-      "endOffset": 223
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Not yet.",
+      "startOffset": 164,
+      "endOffset": 172
     },
     {
       "id": "T5-005",
       "sourceId": "T5",
       "ordinal": 5,
-      "speakerLabel": "Maya",
-      "speakerPersonId": "P-02",
-      "text": "I'll book the client review session for next week.",
-      "startOffset": 231,
-      "endOffset": 281
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "Staging is still flaky, so can we move the regression report to Monday?",
+      "startOffset": 180,
+      "endOffset": 251
     },
     {
       "id": "T5-006",
       "sourceId": "T5",
       "ordinal": 6,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Okay, Monday.",
+      "startOffset": 259,
+      "endOffset": 272
+    },
+    {
+      "id": "T5-007",
+      "sourceId": "T5",
+      "ordinal": 7,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "The timeouts are less frequent since the vendor patch, but not gone.",
+      "startOffset": 280,
+      "endOffset": 348
+    },
+    {
+      "id": "T5-008",
+      "sourceId": "T5",
+      "ordinal": 8,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "And the integration plan for Thursday?",
+      "startOffset": 356,
+      "endOffset": 394
+    },
+    {
+      "id": "T5-009",
+      "sourceId": "T5",
+      "ordinal": 9,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Two sections are written. The claims mappings are the last part.",
+      "startOffset": 402,
+      "endOffset": 466
+    },
+    {
+      "id": "T5-010",
+      "sourceId": "T5",
+      "ordinal": 10,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "The test data for the claims endpoints is ready.",
+      "startOffset": 474,
+      "endOffset": 522
+    },
+    {
+      "id": "T5-011",
+      "sourceId": "T5",
+      "ordinal": 11,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "That helps.",
+      "startOffset": 530,
+      "endOffset": 541
+    },
+    {
+      "id": "T5-012",
+      "sourceId": "T5",
+      "ordinal": 12,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Good. The client asked for a review session to walk through it.",
+      "startOffset": 549,
+      "endOffset": 612
+    },
+    {
+      "id": "T5-013",
+      "sourceId": "T5",
+      "ordinal": 13,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "I'll book the client review session for next week.",
+      "startOffset": 620,
+      "endOffset": 670
+    },
+    {
+      "id": "T5-014",
+      "sourceId": "T5",
+      "ordinal": 14,
       "speakerLabel": "Omar",
       "speakerPersonId": "P-03",
       "text": "We might also refactor the auth module, but let's see.",
-      "startOffset": 289,
-      "endOffset": 343
+      "startOffset": 678,
+      "endOffset": 732
+    },
+    {
+      "id": "T5-015",
+      "sourceId": "T5",
+      "ordinal": 15,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "I've just moved the flaky test cases into a separate suite.",
+      "startOffset": 740,
+      "endOffset": 799
+    },
+    {
+      "id": "T5-016",
+      "sourceId": "T5",
+      "ordinal": 16,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Thanks. Anything blocking anyone?",
+      "startOffset": 807,
+      "endOffset": 840
+    },
+    {
+      "id": "T5-017",
+      "sourceId": "T5",
+      "ordinal": 17,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Nothing new.",
+      "startOffset": 848,
+      "endOffset": 860
+    },
+    {
+      "id": "T5-018",
+      "sourceId": "T5",
+      "ordinal": 18,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "Maybe I'll pair with Faisal on the timeouts if I get time.",
+      "startOffset": 868,
+      "endOffset": 926
+    },
+    {
+      "id": "T5-019",
+      "sourceId": "T5",
+      "ordinal": 19,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Okay. Let's keep it short today. Thanks, both.",
+      "startOffset": 934,
+      "endOffset": 980
     }
   ]
 }

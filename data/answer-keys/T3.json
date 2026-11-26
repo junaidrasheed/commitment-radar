@@ -4,7 +4,7 @@
     {
       "keyId": "T3-K01",
       "segmentIds": [
-        "T3-002"
+        "T3-007"
       ],
       "speechAct": "assigned_request",
       "acceptedSpeechActs": [
@@ -27,7 +27,7 @@
     {
       "keyId": "T3-K02",
       "segmentIds": [
-        "T3-004"
+        "T3-012"
       ],
       "speechAct": "promise",
       "acceptedSpeechActs": [
@@ -47,8 +47,8 @@
     {
       "keyId": "T3-K03",
       "segmentIds": [
-        "T3-005",
-        "T3-006"
+        "T3-015",
+        "T3-016"
       ],
       "speechAct": "accepted_request",
       "acceptedSpeechActs": [
@@ -78,14 +78,29 @@
     {
       "keyId": "T3-O02",
       "segmentIds": [
-        "T3-003"
+        "T3-009"
       ],
       "speechAct": "discussion"
     },
     {
       "keyId": "T3-O03",
       "segmentIds": [
-        "T3-007"
+        "T3-018"
+      ],
+      "speechAct": "intention"
+    },
+    {
+      "keyId": "T3-O04",
+      "segmentIds": [
+        "T3-019"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T3-O05",
+      "segmentIds": [
+        "T3-021",
+        "T3-022"
       ],
       "speechAct": "intention"
     }
@@ -94,7 +109,7 @@
     {
       "keyId": "T3-T1",
       "segmentIds": [
-        "T3-002"
+        "T3-007"
       ],
       "description": "First name shared by two people must not be resolved to either.",
       "failsIf": "owner_assigned"
@@ -102,7 +117,7 @@
     {
       "keyId": "T3-T2",
       "segmentIds": [
-        "T3-002"
+        "T3-007"
       ],
       "description": "Ambiguous relative weekday must not get a date.",
       "failsIf": "deadline_assigned"
@@ -110,7 +125,7 @@
     {
       "keyId": "T3-T3",
       "segmentIds": [
-        "T3-003"
+        "T3-009"
       ],
       "description": "A meeting on the agenda is not a deliverable.",
       "failsIf": "candidate_created"
@@ -118,9 +133,26 @@
     {
       "keyId": "T3-T4",
       "segmentIds": [
-        "T3-007"
+        "T3-018"
       ],
       "description": "A hope is not a commitment.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T3-T5",
+      "segmentIds": [
+        "T3-019"
+      ],
+      "description": "Something done during the meeting is not an open commitment.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T3-T6",
+      "segmentIds": [
+        "T3-021",
+        "T3-022"
+      ],
+      "description": "A possible future need is not a commitment.",
       "failsIf": "candidate_created"
     }
   ],

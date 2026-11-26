@@ -17,7 +17,7 @@ describe("norm / tokens", () => {
 });
 
 describe("locateQuote (specs/13 §2)", () => {
-  const seg = segment("T1-002");
+  const seg = segment("T1-008");
   const canonical = (id: string) => {
     const s = sources().get(id)!;
     return s.segments.map((x) => `${x.speakerLabel}: ${x.text}`).join("\n\n");
@@ -29,7 +29,7 @@ describe("locateQuote (specs/13 §2)", () => {
     if (r.ok) expect(canonical("T1").slice(r.startOffset, r.endOffset)).toBe("revised API integration plan");
   });
   it("curly quotes and double spaces pass", () => {
-    const s = segment("T1-006");
+    const s = segment("T1-018");
     const r = locateQuote(s, "Yes,  I’ll take that.");
     expect(r.ok).toBe(true);
     if (r.ok) expect(r.quote).toBe("Yes, I'll take that.");
@@ -52,6 +52,6 @@ describe("locateQuote (specs/13 §2)", () => {
   });
   it("buildEvidence fills source and segment", () => {
     const e = buildEvidence(seg, "by Thursday afternoon", "deadline");
-    expect(isEvidence(e) && e).toMatchObject({ sourceId: "T1", segmentId: "T1-002", kind: "deadline" });
+    expect(isEvidence(e) && e).toMatchObject({ sourceId: "T1", segmentId: "T1-008", kind: "deadline" });
   });
 });

@@ -12,7 +12,7 @@ Status: **Implementation spec v1 (2026-11-25).** Tools: Vitest (unit/integration
 | `engines/candidateRule` | every speech act × acceptance status row |
 | `engines/plan` | unknown checks dropped; OWNER/DEADLINE forced; FOLLOWUP_UPDATES dropped for non-follow-up sources; default plan on invalid |
 | `engines/assemble` | IDs; evidence merge; review reasons for unresolved/ambiguous owner and deadline, acceptance not evidenced, conditional, trigger; certainty mapping; missing ownership item → `resolution_failed` |
-| `engines/dedupe` | T3-004 "set up the UAT environment" vs C-06 → pair; T1-002 vs C-01 → no pair; threshold boundary |
+| `engines/dedupe` | T3-012 "set up the UAT environment" vs C-06 → pair; T1-008 vs C-01 → no pair; threshold boundary |
 | `engines/lifecycle` | every allowed transition in `specs/04` and 10 disallowed ones; confirm requires criteria; reasons required; reschedule count; verification decision mapping for each verdict; attestation |
 | `engines/risk` | each rule at its boundary using C-01…C-10 and the demo clock: C-04 overdue at offset 0; C-05 due soon at offset 0 and overdue at +2; C-07 blocked at 0 and overdue at +1; C-02 done without proof (reported 20 Nov) at 0; C-06 no owner; C-08 owed by client not overdue until +6 |
 | `engines/metrics` | each metric's value at offsets 0 and +3 equals the filtered list length; at offset 0 the headline reads "6 client promises are at risk; 2 were reported done without proof.", Overdue = 1, Verified this week = 1 (C-01); zero-case sentences |

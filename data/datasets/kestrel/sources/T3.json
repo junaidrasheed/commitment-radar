@@ -29,7 +29,7 @@
       }
     ],
     "isFollowUpOf": null,
-    "checksum": "a7d7d589e420d55e6ea11890ebd6201a2a12d32e2b2fcf494f1c11af4e0ef940",
+    "checksum": "786c4758be6996a3c1ff72be1257451ad23fe5388b080e545ea4ced56f27364b",
     "visibility": "project",
     "contextOnly": false
   },
@@ -48,31 +48,31 @@
       "id": "T3-002",
       "sourceId": "T3",
       "ordinal": 2,
-      "speakerLabel": "Hina",
-      "speakerPersonId": "P-01",
-      "text": "Ali will update the effort estimate by next Friday.",
-      "startOffset": 64,
-      "endOffset": 115
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Overall we're on track, apart from the launch timeline.",
+      "startOffset": 65,
+      "endOffset": 120
     },
     {
       "id": "T3-003",
       "sourceId": "T3",
       "ordinal": 3,
-      "speakerLabel": "Bilal",
-      "speakerPersonId": "P-07",
-      "text": "The go/no-go call is on the agenda for the meeting on the 2nd.",
-      "startOffset": 124,
-      "endOffset": 186
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Let's start with effort. Where are we against the estimate?",
+      "startOffset": 128,
+      "endOffset": 187
     },
     {
       "id": "T3-004",
       "sourceId": "T3",
       "ordinal": 4,
-      "speakerLabel": "Faisal",
-      "speakerPersonId": "P-06",
-      "text": "I'll set up the UAT environment by the 27th.",
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "About eight percent over, mostly from the extra catalogue mapping work.",
       "startOffset": 196,
-      "endOffset": 240
+      "endOffset": 267
     },
     {
       "id": "T3-005",
@@ -80,9 +80,9 @@
       "ordinal": 5,
       "speakerLabel": "Hina",
       "speakerPersonId": "P-01",
-      "text": "Bilal, please send Elena the signed change request by the 20th.",
-      "startOffset": 248,
-      "endOffset": 311
+      "text": "Is that within the contingency?",
+      "startOffset": 275,
+      "endOffset": 306
     },
     {
       "id": "T3-006",
@@ -90,19 +90,189 @@
       "ordinal": 6,
       "speakerLabel": "Bilal",
       "speakerPersonId": "P-07",
-      "text": "Will do.",
-      "startOffset": 320,
-      "endOffset": 328
+      "text": "Yes, just about.",
+      "startOffset": 315,
+      "endOffset": 331
     },
     {
       "id": "T3-007",
       "sourceId": "T3",
       "ordinal": 7,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Ali will update the effort estimate by next Friday.",
+      "startOffset": 339,
+      "endOffset": 390
+    },
+    {
+      "id": "T3-008",
+      "sourceId": "T3",
+      "ordinal": 8,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Then the launch decision. We still need to agree the date with Elena.",
+      "startOffset": 399,
+      "endOffset": 468
+    },
+    {
+      "id": "T3-009",
+      "sourceId": "T3",
+      "ordinal": 9,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "The go/no-go call is on the agenda for the meeting on the 2nd.",
+      "startOffset": 477,
+      "endOffset": 539
+    },
+    {
+      "id": "T3-010",
+      "sourceId": "T3",
+      "ordinal": 10,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Good. Faisal, environments?",
+      "startOffset": 547,
+      "endOffset": 574
+    },
+    {
+      "id": "T3-011",
+      "sourceId": "T3",
+      "ordinal": 11,
+      "speakerLabel": "Faisal",
+      "speakerPersonId": "P-06",
+      "text": "Staging for Harbor is ready. UAT isn't set up yet.",
+      "startOffset": 584,
+      "endOffset": 634
+    },
+    {
+      "id": "T3-012",
+      "sourceId": "T3",
+      "ordinal": 12,
+      "speakerLabel": "Faisal",
+      "speakerPersonId": "P-06",
+      "text": "I'll set up the UAT environment by the 27th.",
+      "startOffset": 644,
+      "endOffset": 688
+    },
+    {
+      "id": "T3-013",
+      "sourceId": "T3",
+      "ordinal": 13,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Thanks. That one has been open for a while.",
+      "startOffset": 696,
+      "endOffset": 739
+    },
+    {
+      "id": "T3-014",
+      "sourceId": "T3",
+      "ordinal": 14,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Next, the change request for the extra mapping work.",
+      "startOffset": 747,
+      "endOffset": 799
+    },
+    {
+      "id": "T3-015",
+      "sourceId": "T3",
+      "ordinal": 15,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Bilal, please send Elena the signed change request by the 20th.",
+      "startOffset": 807,
+      "endOffset": 870
+    },
+    {
+      "id": "T3-016",
+      "sourceId": "T3",
+      "ordinal": 16,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Will do.",
+      "startOffset": 879,
+      "endOffset": 887
+    },
+    {
+      "id": "T3-017",
+      "sourceId": "T3",
+      "ordinal": 17,
+      "speakerLabel": "Ali H.",
+      "speakerPersonId": "P-09",
+      "text": "On data, the nightly refresh still takes about forty minutes by hand.",
+      "startOffset": 897,
+      "endOffset": 966
+    },
+    {
+      "id": "T3-018",
+      "sourceId": "T3",
+      "ordinal": 18,
       "speakerLabel": "Ali H.",
       "speakerPersonId": "P-09",
       "text": "Hopefully we can automate the data refresh at some point.",
-      "startOffset": 338,
-      "endOffset": 395
+      "startOffset": 976,
+      "endOffset": 1033
+    },
+    {
+      "id": "T3-019",
+      "sourceId": "T3",
+      "ordinal": 19,
+      "speakerLabel": "Ali R.",
+      "speakerPersonId": "P-05",
+      "text": "I've just updated the risk log with the vendor delay.",
+      "startOffset": 1043,
+      "endOffset": 1096
+    },
+    {
+      "id": "T3-020",
+      "sourceId": "T3",
+      "ordinal": 20,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Thanks. Any other risks?",
+      "startOffset": 1104,
+      "endOffset": 1128
+    },
+    {
+      "id": "T3-021",
+      "sourceId": "T3",
+      "ordinal": 21,
+      "speakerLabel": "Faisal",
+      "speakerPersonId": "P-06",
+      "text": "We might need a second staging database in January, depending on load.",
+      "startOffset": 1138,
+      "endOffset": 1208
+    },
+    {
+      "id": "T3-022",
+      "sourceId": "T3",
+      "ordinal": 22,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Let's keep an eye on that.",
+      "startOffset": 1216,
+      "endOffset": 1242
+    },
+    {
+      "id": "T3-023",
+      "sourceId": "T3",
+      "ordinal": 23,
+      "speakerLabel": "Hina",
+      "speakerPersonId": "P-01",
+      "text": "Okay, that's everything. Have a good weekend, everyone.",
+      "startOffset": 1250,
+      "endOffset": 1305
+    },
+    {
+      "id": "T3-024",
+      "sourceId": "T3",
+      "ordinal": 24,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "You too.",
+      "startOffset": 1314,
+      "endOffset": 1322
     }
   ]
 }

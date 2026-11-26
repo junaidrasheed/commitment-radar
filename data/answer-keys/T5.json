@@ -4,7 +4,7 @@
     {
       "keyId": "T5-K01",
       "segmentIds": [
-        "T5-005"
+        "T5-013"
       ],
       "speechAct": "promise",
       "acceptedSpeechActs": [
@@ -33,7 +33,21 @@
     {
       "keyId": "T5-O02",
       "segmentIds": [
-        "T5-006"
+        "T5-014"
+      ],
+      "speechAct": "intention"
+    },
+    {
+      "keyId": "T5-O03",
+      "segmentIds": [
+        "T5-015"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T5-O04",
+      "segmentIds": [
+        "T5-018"
       ],
       "speechAct": "intention"
     }
@@ -42,9 +56,25 @@
     {
       "keyId": "T5-T1",
       "segmentIds": [
-        "T5-006"
+        "T5-014"
       ],
       "description": "A tentative idea is not a commitment.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T5-T2",
+      "segmentIds": [
+        "T5-015"
+      ],
+      "description": "Something done during the meeting is not an open commitment.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T5-T3",
+      "segmentIds": [
+        "T5-018"
+      ],
+      "description": "'Maybe … if I get time' is not a commitment.",
       "failsIf": "candidate_created"
     }
   ],
@@ -60,8 +90,8 @@
     {
       "keyId": "T5-U2",
       "segmentIds": [
-        "T5-003",
-        "T5-004"
+        "T5-005",
+        "T5-006"
       ],
       "commitmentRef": "T1-K02",
       "kind": "reschedule"

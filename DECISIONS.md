@@ -468,6 +468,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Decision:** tooltips and the drawer's "Worked on by" list show each agent's contribution to that record, built only from stored fields (statement, speech act, context facts, owner proposal, deadline proposal, challenge, agent verification, draft) — `specs/10` §1a. The general role stays in the run view and the agent table.
 - **Consequences:** no data changes; `specs/10` §1a and `specs/15` §3.1, §3.4 updated.
 
+## D-074 — Longer evaluation transcripts
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("our meeting notes data is too short, lets generate longer transcripts"; after challenge chose "T1–T5 only", "~25–35 lines" and "Filler + hard negatives")
+- **Context:** T1–T5 had 6–9 turns, nearly every one a commitment or a trap, which read like toy data. No recordings or organizer-key eval exist yet, so nothing has to be re-recorded.
+- **Decision:** T1–T5 grow to 19–28 turns each (`docs/DATASET.md` §5): greetings, status talk and discussion around every original line, which is kept verbatim and in order (request/acceptance pairs stay adjacent). Nine new labelled traps (things done during the meeting, parked wishes, "we may"/"maybe" intentions, an offer not accepted) with observations in the answer key; the 15 key candidates are unchanged. Filler avoids commitment-like statements and any hint that would resolve the ambiguous "Ali" in T3. Segment IDs were renumbered with an explicit old→new map applied to the answer keys, tests and specs. Seed version `1.1.0` (visitor overlays from 1.0.0 are discarded). Baseline meetings S-00/S-01 unchanged.
+- **Alternatives:** lengthening all seven meetings; ~50–70 turns; adding new commitments.
+- **Consequences:** extraction reads ~3× more text: estimated ≈ $0.30–0.35 per extraction run (≈ 60 judge runs of headroom in the $25) and runs take longer. `specs/10` §4 estimate updated.
+
 ---
 
 ## Open decisions

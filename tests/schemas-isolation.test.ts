@@ -19,10 +19,10 @@ describe("schema refinements", () => {
     expect(OwnerRef.safeParse({ personId: "P-01", teamId: "TM-ATLAS" }).success).toBe(false);
   });
   it("objects are strict", () => {
-    expect(Evidence.safeParse({ sourceId: "T1", segmentId: "T1-001", quote: "12345678", startOffset: 0, endOffset: 8, kind: "statement", extra: 1 }).success).toBe(false);
+    expect(Evidence.safeParse({ sourceId: "T1", segmentId: "T1-004", quote: "12345678", startOffset: 0, endOffset: 8, kind: "statement", extra: 1 }).success).toBe(false);
   });
   it("SegmentId format", () => {
-    expect(SegmentId.safeParse("T1-002").success).toBe(true);
+    expect(SegmentId.safeParse("T1-008").success).toBe(true);
     expect(SegmentId.safeParse("T1-2").success).toBe(false);
   });
   it("run events discriminate on type", () => {

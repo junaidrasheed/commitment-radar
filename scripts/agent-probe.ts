@@ -32,7 +32,7 @@ function scripted(target: AgentId): LlmClient {
     ...t1Handlers,
     supervisor: () => final({
       checks: ["OWNER", "DEADLINE", "CONTEXT", "DUPLICATES"],
-      contextQuestions: [{ phrase: "flag it", segmentId: "T1-007", why: "What does 'it' refer to, and was it discussed in an earlier meeting?" }],
+      contextQuestions: [{ phrase: "flag it", segmentId: "T1-020", why: "What does 'it' refer to, and was it discussed in an earlier meeting?" }],
       participantsToResolve: ["Daniel"], notes: "", reason: "Scripted plan with one context question for the Investigator test.",
     }),
   });

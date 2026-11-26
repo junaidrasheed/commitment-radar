@@ -62,7 +62,7 @@ describe("step handler validation (specs/12 §2, §4)", () => {
     expect(r).toMatchObject({ ok: false, status });
   });
   it("rejects tampered evidence offsets and unknown people", () => {
-    const span = vspan("SP-001", "T1-002");
+    const span = vspan("SP-001", "T1-008");
     const tampered = { ...span, evidence: { ...span.evidence, startOffset: span.evidence.startOffset + 1 } };
     const plan = { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "r" };
     expect(prepareStep(req({ stepId: "classify", inputs: { plan, spans: [tampered], projectCommitments: [] } }), {})).toMatchObject({ ok: false, status: 400 });
@@ -79,7 +79,7 @@ describe("step handler validation (specs/12 §2, §4)", () => {
     const p = prepareStep(req({}), {});
     if (!p.ok) throw new Error("prepare failed");
     const events: RunEvent[] = [];
-    const llm = agentLlm({ discovery: () => final({ spans: [{ spanId: "SP-001", segmentId: "T1-002", quote: "I'll send the revised API integration plan", speakerLabel: "Omar", cue: "obligation", relatedSpanIds: [] }], injectionSuspected: false, notes: "" }) });
+    const llm = agentLlm({ discovery: () => final({ spans: [{ spanId: "SP-001", segmentId: "T1-008", quote: "I'll send the revised API integration plan", speakerLabel: "Omar", cue: "obligation", relatedSpanIds: [] }], injectionSuspected: false, notes: "" }) });
     await runStep(p.prepared, { llm, toolMode: "native" }, (e) => events.push(e));
     expect(events.map((e) => e.type)).toEqual(["step_started", "llm_call", "handoff", "output", "step_completed"]);
     expect(events.map((e) => e.seq)).toEqual([5, 6, 7, 8, 9]);

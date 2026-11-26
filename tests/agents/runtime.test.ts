@@ -7,14 +7,14 @@ import type { DiscoverInput } from "@/lib/schemas";
 import { collector, ctxFor, fakeLlm, text, toolCall } from "./fakeLlm";
 
 const plan: DiscoverInput["plan"] = { checks: ["OWNER", "DEADLINE"], contextQuestions: [], participantsToResolve: [], notes: "", reason: "Plan" };
-const discoveryOut = { spans: [{ spanId: "SP-001", segmentId: "T1-002", quote: "I'll send the revised API integration plan to Daniel by Thursday afternoon.", speakerLabel: "Omar", cue: "obligation", relatedSpanIds: [] }], injectionSuspected: false, notes: "" };
+const discoveryOut = { spans: [{ spanId: "SP-001", segmentId: "T1-008", quote: "I'll send the revised API integration plan to Daniel by Thursday afternoon.", speakerLabel: "Omar", cue: "obligation", relatedSpanIds: [] }], injectionSuspected: false, notes: "" };
 const opts = (llm: ReturnType<typeof fakeLlm>, extra: object = {}) => {
   const c = collector();
   return { c, o: { input: { plan }, ctx: ctxFor("T1", "PR-ATLAS"), llm, emit: c.emit, callLimit: 8, toolMode: "auto" as const, sleep: async () => {}, ...extra } };
 };
 
 describe("malformed items (D-064)", () => {
-  const bad = { spanId: "SP-002", segmentId: "T1-003", quote: "x", speaker: "Sara", cue: "promise", relatedSpanIds: [] };
+  const bad = { spanId: "SP-002", segmentId: "T1-012", quote: "x", speaker: "Sara", cue: "promise", relatedSpanIds: [] };
   it("a bad item is repaired once, then dropped visibly; the step completes", async () => {
     const withBad = { ...discoveryOut, spans: [...discoveryOut.spans, bad] };
     const llm = fakeLlm([text(withBad), text(withBad)]);
@@ -44,7 +44,7 @@ describe("agent runtime (specs/12 §8)", () => {
     const { c, o } = opts(llm);
     const r = await runAgent(AGENTS.discovery, o);
     expect(r).toMatchObject({ llmCalls: 2, toolCalls: 1, toolMode: "native" });
-    expect(r.output.spans[0].evidence).toMatchObject({ segmentId: "T1-002", kind: "statement" });
+    expect(r.output.spans[0].evidence).toMatchObject({ segmentId: "T1-008", kind: "statement" });
     expect(c.types()).toEqual(["llm_call", "tool_called", "tool_result", "llm_call"]);
     // The tool result goes back as a tool message for the model's call ID.
     expect(llm.requests[1]!.messages.at(-1)).toMatchObject({ role: "tool", tool_call_id: "tc_get_segments" });

@@ -47,10 +47,10 @@ describe("isCandidate (specs/13 §5)", () => {
 });
 
 describe("validatePlan (specs/13 §6)", () => {
-  const segs = new Set(["T1-001", "T1-005"]);
+  const segs = new Set(["T1-004", "T1-017"]);
   it("forces OWNER and DEADLINE, drops unknowns and bad segments", () => {
     const r = validatePlan(
-      { checks: ["CONTEXT", "BOGUS", "CONTEXT"], contextQuestions: [{ phrase: "x", segmentId: "T1-005", why: "y" }, { phrase: "x", segmentId: "T9-001", why: "y" }], reason: "r" },
+      { checks: ["CONTEXT", "BOGUS", "CONTEXT"], contextQuestions: [{ phrase: "x", segmentId: "T1-017", why: "y" }, { phrase: "x", segmentId: "T9-001", why: "y" }], reason: "r" },
       { isFollowUpOf: null }, segs, true,
     );
     expect(new Set(r.plan.checks)).toEqual(new Set(["OWNER", "DEADLINE", "CONTEXT"]));

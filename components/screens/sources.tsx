@@ -111,7 +111,7 @@ function MeetingRows({ list }: { list: Source[] }) {
               const obs = s.eff.observations.filter((o) => o.sourceId === src.id).length;
               return (
                 <tr key={src.id} className="hover:bg-bg">
-                  <td className="px-3 py-2"><Link href={`/sources/${src.id}`} className="font-medium hover:underline">{src.title}</Link> <Chip>Demo data</Chip></td>
+                  <td className="px-3 py-2"><Link href={`/sources/${src.id}`} className="font-medium hover:underline">{src.title}</Link></td>
                   <td className="px-3 py-2">{projectById(src.projectId)?.name}</td>
                   <td className="px-3 py-2">{fmtDateTime(src.startedAt)}</td>
                   <td className="px-3 py-2">{src.participants.map((p) => p.label).join(", ")}</td>

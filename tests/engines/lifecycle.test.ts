@@ -8,14 +8,14 @@ const seed = seedBase();
 const byId = (id: string) => seed.commitments.find((c) => c.id === id)!;
 const withState = (state: CommitmentState): Commitment => ({ ...byId("C-04"), state });
 
-const seg = segment("T1-002");
+const seg = segment("T1-008");
 const candidate: Candidate = {
   id: "CD-0a1b2c3d-01", workspaceId: "ws-kestrel", sourceId: "T1", runId: "run-0a1b2c3d", title: "Send revised API integration plan",
   action: "Send the revised API integration plan to Daniel", speechAct: "promise", condition: null, trigger: null,
   acceptance: { status: "not_applicable", evidence: null },
   ownerProposal: { owner: { personId: "P-03", teamId: null }, basis: "speaker", evidence: null, certainty: "high", ambiguousBetween: [], unresolvedReason: null },
   counterpartyPersonId: "P-10", owedBy: "firm", deadlineProposal: noDeadline("Asia/Karachi"), proposedCriteria: ["Plan shared with Daniel"],
-  evidence: [{ sourceId: "T1", segmentId: "T1-002", quote: seg.text, startOffset: seg.startOffset, endOffset: seg.endOffset, kind: "statement" }],
+  evidence: [{ sourceId: "T1", segmentId: "T1-008", quote: seg.text, startOffset: seg.startOffset, endOffset: seg.endOffset, kind: "statement" }],
   fieldCertainty: { speechAct: "high", owner: "high", deadline: "low", criteria: "medium" }, contextFacts: [], challenge: null,
   possibleDuplicates: [], duplicateOf: null, reviewReasons: [], status: "pending_review", clarification: null, rejectionReason: null,
   createdAt: "2026-11-25T18:00:00+05:00",

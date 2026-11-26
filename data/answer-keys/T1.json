@@ -4,7 +4,7 @@
     {
       "keyId": "T1-K01",
       "segmentIds": [
-        "T1-002"
+        "T1-008"
       ],
       "speechAct": "promise",
       "acceptedSpeechActs": [
@@ -24,7 +24,7 @@
     {
       "keyId": "T1-K02",
       "segmentIds": [
-        "T1-003"
+        "T1-012"
       ],
       "speechAct": "promise",
       "acceptedSpeechActs": [
@@ -44,8 +44,8 @@
     {
       "keyId": "T1-K03",
       "segmentIds": [
-        "T1-005",
-        "T1-006"
+        "T1-017",
+        "T1-018"
       ],
       "speechAct": "accepted_request",
       "acceptedSpeechActs": [
@@ -65,8 +65,8 @@
     {
       "keyId": "T1-K04",
       "segmentIds": [
-        "T1-007",
-        "T1-008"
+        "T1-020",
+        "T1-021"
       ],
       "speechAct": "assigned_request",
       "acceptedSpeechActs": [
@@ -87,7 +87,7 @@
     {
       "keyId": "T1-K05",
       "segmentIds": [
-        "T1-008"
+        "T1-021"
       ],
       "speechAct": "promise",
       "acceptedSpeechActs": [
@@ -109,14 +109,29 @@
     {
       "keyId": "T1-O01",
       "segmentIds": [
-        "T1-001"
+        "T1-004"
       ],
       "speechAct": "discussion"
     },
     {
       "keyId": "T1-O02",
       "segmentIds": [
-        "T1-004"
+        "T1-015"
+      ],
+      "speechAct": "intention"
+    },
+    {
+      "keyId": "T1-O03",
+      "segmentIds": [
+        "T1-022"
+      ],
+      "speechAct": "discussion"
+    },
+    {
+      "keyId": "T1-O04",
+      "segmentIds": [
+        "T1-024",
+        "T1-025"
       ],
       "speechAct": "intention"
     }
@@ -125,9 +140,26 @@
     {
       "keyId": "T1-T1",
       "segmentIds": [
-        "T1-004"
+        "T1-015"
       ],
       "description": "Vague future intention with an explicit 'no date commitment'.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T1-T2",
+      "segmentIds": [
+        "T1-022"
+      ],
+      "description": "Something done during the meeting is not an open commitment.",
+      "failsIf": "candidate_created"
+    },
+    {
+      "keyId": "T1-T3",
+      "segmentIds": [
+        "T1-024",
+        "T1-025"
+      ],
+      "description": "A non-urgent wish parked for later is not a commitment.",
       "failsIf": "candidate_created"
     }
   ],

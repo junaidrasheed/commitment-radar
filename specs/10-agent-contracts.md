@@ -157,7 +157,7 @@ Caps: **T** = max tool calls; **C** = max LLM calls for the step (T + 2 for the 
 | Classifier (`classification`), Skeptic (`challenger`), Auditor (`verification`) | strong |
 | Planner, Scout, Investigator, Attributor, Timekeeper, Scribe, Sentinel | fast |
 
-**Budget: $25 in total, one-off (Q-5 update).** Estimated cost (±2×, thinking length is the unknown): extraction ≈ $0.15/run, verification ≈ $0.10, clarification < $0.01. Allocation: probe ≤ $0.10 · one eval over T1–T5 ≤ $3 · recordings (WF-1 on T1 and T2, WF-2 on C-02 and C-03) ≤ $2 · everything else (≈ $20) for judges' live runs and the weekly health checks. No development or prompt iteration on the key: that runs on a local model (D-061). If the gateway reports the budget is spent (`LLM_BUDGET`), live runs switch off and recorded runs keep working.
+**Budget: $25 in total, one-off (Q-5 update).** Estimated cost (±2×, thinking length is the unknown): extraction ≈ $0.30–0.35/run with the longer transcripts (D-074), verification ≈ $0.10, clarification < $0.01. Allocation: probe ≤ $0.10 · one eval over T1–T5 ≤ $3 · recordings (WF-1 on T1 and T2, WF-2 on C-02 and C-03) ≤ $2 · everything else (≈ $20) for judges' live runs and the weekly health checks. No development or prompt iteration on the key: that runs on a local model (D-061). If the gateway reports the budget is spent (`LLM_BUDGET`), live runs switch off and recorded runs keep working.
 
 | Workflow | Steps | Max LLM calls |
 |---|---|---|

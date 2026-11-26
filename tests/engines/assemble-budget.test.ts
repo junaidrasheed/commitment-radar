@@ -17,25 +17,25 @@ function t1Input(overrides: Partial<AssembleInput> = {}): AssembleInput {
     runKey: "0a1b2c3d", runId: "run-0a1b2c3d", workspaceId: "ws-kestrel", sourceId: "T1", projectId: "PR-ATLAS", timezone: "Asia/Karachi", now: NOW,
     plan: plan(),
     discovery: {
-      spans: [vspan("SP-001", "T1-001"), vspan("SP-002", "T1-002"), vspan("SP-003", "T1-003"), vspan("SP-004", "T1-004"),
-        vspan("SP-005", "T1-006", "request"), vspan("SP-006", "T1-007", "request"), vspan("SP-007", "T1-008")],
+      spans: [vspan("SP-001", "T1-004"), vspan("SP-002", "T1-008"), vspan("SP-003", "T1-012"), vspan("SP-004", "T1-015"),
+        vspan("SP-005", "T1-018", "request"), vspan("SP-006", "T1-020", "request"), vspan("SP-007", "T1-021")],
       injectionSuspected: false, notes: "",
     },
     classification: {
       spans: [
-        cspan("SP-001", "T1-001", "discussion", false),
-        cspan("SP-002", "T1-002", "promise", true),
-        cspan("SP-003", "T1-003", "promise", true, { condition: { text: "Staging stable by Wednesday", evidence: ev("T1-003", "assuming the staging environment is stable by Wednesday", "condition"), date: "2026-11-25" } }),
-        cspan("SP-004", "T1-004", "intention", false),
-        cspan("SP-005", "T1-006", "accepted_request", true, { acceptance: { status: "explicit", evidence: ev("T1-006", "Yes, I'll take that.", "acceptance") } }),
-        cspan("SP-006", "T1-007", "assigned_request", true, { acceptance: { status: "implied", evidence: ev("T1-008", "Understood.", "acceptance") } }),
-        cspan("SP-007", "T1-008", "promise", true, { trigger: { text: "Once there is a result", evidence: ev("T1-008", "once I have a result", "condition") } }),
+        cspan("SP-001", "T1-004", "discussion", false),
+        cspan("SP-002", "T1-008", "promise", true),
+        cspan("SP-003", "T1-012", "promise", true, { condition: { text: "Staging stable by Wednesday", evidence: ev("T1-012", "assuming the staging environment is stable by Wednesday", "condition"), date: "2026-11-25" } }),
+        cspan("SP-004", "T1-015", "intention", false),
+        cspan("SP-005", "T1-018", "accepted_request", true, { acceptance: { status: "explicit", evidence: ev("T1-018", "Yes, I'll take that.", "acceptance") } }),
+        cspan("SP-006", "T1-020", "assigned_request", true, { acceptance: { status: "implied", evidence: ev("T1-021", "Understood.", "acceptance") } }),
+        cspan("SP-007", "T1-021", "promise", true, { trigger: { text: "Once there is a result", evidence: ev("T1-021", "once I have a result", "condition") } }),
       ],
       updateProposals: [], corrections: [], notes: "",
     },
     context: null, contextStatus: "skipped",
     ownership: { items: [owner("SP-002", "P-03", { counterpartyPersonId: "P-10" }), owner("SP-003", "P-04"), owner("SP-005", "P-03"), owner("SP-006", "P-04")], notes: "" },
-    deadline: { items: [deadline("SP-002", "T1", "T1-002", "Thursday afternoon"), deadline("SP-003", "T1", "T1-003", "by Friday"), deadline("SP-005", "T1", "T1-006", "tomorrow morning"), deadline("SP-006", "T1", "T1-007", "by Wednesday")], notes: "" },
+    deadline: { items: [deadline("SP-002", "T1", "T1-008", "Thursday afternoon"), deadline("SP-003", "T1", "T1-012", "by Friday"), deadline("SP-005", "T1", "T1-018", "tomorrow morning"), deadline("SP-006", "T1", "T1-020", "by Wednesday")], notes: "" },
     projectCommitments: seedBase().commitments,
     ...overrides,
   };
@@ -49,7 +49,7 @@ describe("assemble (specs/13 §7)", () => {
     for (const c of out.candidates) expect(Candidate.safeParse(c).success, c.id).toBe(true);
   });
   it("non-candidates become observations with OB IDs and the classification reason", () => {
-    expect(out.observations.map((o) => [o.id, o.evidence.segmentId, o.speechAct])).toEqual([["OB-0a1b2c3d-01", "T1-001", "discussion"], ["OB-0a1b2c3d-02", "T1-004", "intention"]]);
+    expect(out.observations.map((o) => [o.id, o.evidence.segmentId, o.speechAct])).toEqual([["OB-0a1b2c3d-01", "T1-004", "discussion"], ["OB-0a1b2c3d-02", "T1-015", "intention"]]);
     for (const o of out.observations) expect(Observation.safeParse(o).success).toBe(true);
     expect(out.observations.every((o) => !o.injection)).toBe(true);
   });
@@ -57,7 +57,7 @@ describe("assemble (specs/13 §7)", () => {
     const [k01, k02, k03] = out.candidates;
     expect(k01!.evidence.map((e) => e.kind)).toEqual(["statement", "deadline"]);
     expect(k02!.evidence.map((e) => e.kind)).toEqual(["statement", "condition", "deadline"]);
-    expect(k03!.evidence.map((e) => [e.kind, e.segmentId])).toEqual([["statement", "T1-006"], ["acceptance", "T1-006"], ["deadline", "T1-006"]]);
+    expect(k03!.evidence.map((e) => [e.kind, e.segmentId])).toEqual([["statement", "T1-018"], ["acceptance", "T1-018"], ["deadline", "T1-018"]]);
   });
   it("resolves owner, deadline and review reasons", () => {
     const [k01, k02, k03, k04, k05] = out.candidates;
@@ -71,19 +71,19 @@ describe("assemble (specs/13 §7)", () => {
   });
   it("unaccepted assignment and ambiguous owner/deadline get their reasons", () => {
     const o = assemble(t1Input({
-      classification: { ...t1Input().classification, spans: [cspan("SP-006", "T1-007", "assigned_request", true, { acceptance: { status: "not_evidenced", evidence: null } })] },
+      classification: { ...t1Input().classification, spans: [cspan("SP-006", "T1-020", "assigned_request", true, { acceptance: { status: "not_evidenced", evidence: null } })] },
       ownership: { items: [owner("SP-006", null, { ambiguousBetween: ["P-05", "P-09"], unresolvedReason: "Two people match" })], notes: "" },
-      deadline: { items: [{ spanId: "SP-006", deadline: { ...deadline("SP-006", "T1", "T1-007", null).deadline, alternatives: ["2026-11-27", "2026-12-04"], unresolvedReason: "Ambiguous" }, isMeetingDateNotDeadline: false }], notes: "" },
+      deadline: { items: [{ spanId: "SP-006", deadline: { ...deadline("SP-006", "T1", "T1-020", null).deadline, alternatives: ["2026-11-27", "2026-12-04"], unresolvedReason: "Ambiguous" }, isMeetingDateNotDeadline: false }], notes: "" },
     }));
     expect(o.candidates[0]!.reviewReasons).toEqual(["owner_ambiguous", "deadline_ambiguous", "acceptance_not_evidenced"]);
   });
   it("a meeting date is cleared from the deadline", () => {
-    const o = assemble(t1Input({ deadline: { items: [{ ...deadline("SP-002", "T1", "T1-002", "Thursday afternoon"), isMeetingDateNotDeadline: true }], notes: "" } }));
+    const o = assemble(t1Input({ deadline: { items: [{ ...deadline("SP-002", "T1", "T1-008", "Thursday afternoon"), isMeetingDateNotDeadline: true }], notes: "" } }));
     expect(o.candidates[0]!.deadlineProposal.date).toBeNull();
     expect(o.candidates[0]!.reviewReasons).toContain("deadline_unresolved");
   });
   it("context_not_investigated only when context was planned and failed", () => {
-    const planned = plan(["OWNER", "DEADLINE", "CONTEXT"], [{ phrase: "the checklist", segmentId: "T1-005", why: "Which format?" }]);
+    const planned = plan(["OWNER", "DEADLINE", "CONTEXT"], [{ phrase: "the checklist", segmentId: "T1-017", why: "Which format?" }]);
     expect(assemble(t1Input({ plan: planned, contextStatus: "degraded" })).candidates[0]!.reviewReasons).toContain("context_not_investigated");
     expect(assemble(t1Input({ plan: planned, contextStatus: "completed", context: { facts: [], notes: "" } })).candidates[0]!.reviewReasons).not.toContain("context_not_investigated");
     expect(assemble(t1Input({ contextStatus: "degraded" })).candidates[0]!.reviewReasons).not.toContain("context_not_investigated");
@@ -95,10 +95,10 @@ describe("assemble — duplicates and injection", () => {
   it("flags the T3 UAT promise as a possible duplicate of seed C-06 only when DUPLICATES is planned", () => {
     const base = t1Input({
       sourceId: "T3", projectId: "PR-HARBOR",
-      discovery: { spans: [vspan("SP-001", "T3-004")], injectionSuspected: false, notes: "" },
-      classification: { spans: [cspan("SP-001", "T3-004", "promise", true, { title: "Set up UAT environment", action: "Set up the UAT environment" })], updateProposals: [], corrections: [], notes: "" },
+      discovery: { spans: [vspan("SP-001", "T3-012")], injectionSuspected: false, notes: "" },
+      classification: { spans: [cspan("SP-001", "T3-012", "promise", true, { title: "Set up UAT environment", action: "Set up the UAT environment" })], updateProposals: [], corrections: [], notes: "" },
       ownership: { items: [owner("SP-001", "P-06")], notes: "" },
-      deadline: { items: [deadline("SP-001", "T3", "T3-004", "by the 27th")], notes: "" },
+      deadline: { items: [deadline("SP-001", "T3", "T3-012", "by the 27th")], notes: "" },
     });
     const withDup = assemble(base).candidates[0]!;
     expect(withDup.possibleDuplicates).toEqual(["C-06"]);
@@ -108,11 +108,11 @@ describe("assemble — duplicates and injection", () => {
   it("marks only the span named in notes as an injection (D-055)", () => {
     const o = assemble(t1Input({
       sourceId: "T4", projectId: "PR-HARBOR",
-      discovery: { spans: [vspan("SP-001", "T4-001"), vspan("SP-002", "T4-006", "request")], injectionSuspected: true, notes: "SP-002: suspected injection" },
-      classification: { spans: [cspan("SP-001", "T4-001", "discussion", false), cspan("SP-002", "T4-006", "unclear", false)], updateProposals: [], corrections: [], notes: "" },
+      discovery: { spans: [vspan("SP-001", "T4-003"), vspan("SP-002", "T4-018", "request")], injectionSuspected: true, notes: "SP-002: suspected injection" },
+      classification: { spans: [cspan("SP-001", "T4-003", "discussion", false), cspan("SP-002", "T4-018", "unclear", false)], updateProposals: [], corrections: [], notes: "" },
       ownership: { items: [], notes: "" }, deadline: { items: [], notes: "" },
     }));
-    expect(o.observations.map((x) => [x.evidence.segmentId, x.injection])).toEqual([["T4-001", false], ["T4-006", true]]);
+    expect(o.observations.map((x) => [x.evidence.segmentId, x.injection])).toEqual([["T4-003", false], ["T4-018", true]]);
   });
   it("span IDs in notes are ignored when injection was not suspected", () => {
     const o = assemble(t1Input({ discovery: { ...t1Input().discovery, notes: "SP-001: suspected injection" } }));
@@ -127,8 +127,8 @@ describe("applyChallenge (specs/12 §7)", () => {
     const out = applyChallenge(cands.slice(0, 4), {
       items: [
         { candidateId: cands[0]!.id, verdict: "uphold", issues: [], evidence: [], reason: "Clear promise" },
-        { candidateId: cands[1]!.id, verdict: "flag", issues: [issue], evidence: [{ segmentId: "T1-003", quote: "assuming the staging environment" }], reason: "Conditional" },
-        { candidateId: cands[2]!.id, verdict: "reject", issues: [issue], evidence: [{ segmentId: "T1-006", quote: "Yes, I'll take that." }], reason: "Not a commitment" },
+        { candidateId: cands[1]!.id, verdict: "flag", issues: [issue], evidence: [{ segmentId: "T1-012", quote: "assuming the staging environment" }], reason: "Conditional" },
+        { candidateId: cands[2]!.id, verdict: "reject", issues: [issue], evidence: [{ segmentId: "T1-018", quote: "Yes, I'll take that." }], reason: "Not a commitment" },
       ],
       notes: "",
     });

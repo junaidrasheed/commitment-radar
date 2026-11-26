@@ -25,7 +25,7 @@
       }
     ],
     "isFollowUpOf": null,
-    "checksum": "e5182890486f11142dec9b43f731f7829eae691a7ac1c5d6034d24960200e52b",
+    "checksum": "b018aeba4fda3754ea628ece4aa3fb8fcd88b2ec9358ec989899a54e1ead5f7f",
     "visibility": "project",
     "contextOnly": false
   },
@@ -34,21 +34,21 @@
       "id": "T2-001",
       "sourceId": "T2",
       "ordinal": 1,
-      "speakerLabel": "Bilal",
-      "speakerPersonId": "P-07",
-      "text": "Thanks, Elena. Let's agree next steps for the catalogue migration.",
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Morning, all. Sorry I'm a few minutes late.",
       "startOffset": 7,
-      "endOffset": 73
+      "endOffset": 50
     },
     {
       "id": "T2-002",
       "sourceId": "T2",
       "ordinal": 2,
-      "speakerLabel": "Elena",
-      "speakerPersonId": "P-11",
-      "text": "We'll send you the product catalogue export by Monday.",
-      "startOffset": 82,
-      "endOffset": 136
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "No problem, we've only just started.",
+      "startOffset": 59,
+      "endOffset": 95
     },
     {
       "id": "T2-003",
@@ -56,29 +56,29 @@
       "ordinal": 3,
       "speakerLabel": "Bilal",
       "speakerPersonId": "P-07",
-      "text": "We can't commit to the November launch date; realistically it's mid-December.",
-      "startOffset": 145,
-      "endOffset": 222
+      "text": "Thanks, Elena. Let's agree next steps for the catalogue migration.",
+      "startOffset": 104,
+      "endOffset": 170
     },
     {
       "id": "T2-004",
       "sourceId": "T2",
       "ordinal": 4,
-      "speakerLabel": "Bilal",
-      "speakerPersonId": "P-07",
-      "text": "QA will handle the smoke tests before each release.",
-      "startOffset": 231,
-      "endOffset": 282
+      "speakerLabel": "Zoya",
+      "speakerPersonId": "P-08",
+      "text": "The product data review last week went well. Most of the category mappings were approved.",
+      "startOffset": 178,
+      "endOffset": 267
     },
     {
       "id": "T2-005",
       "sourceId": "T2",
       "ordinal": 5,
-      "speakerLabel": "Zoya",
-      "speakerPersonId": "P-08",
-      "text": "I can share the mobile navigation prototype by Thursday if that helps.",
-      "startOffset": 290,
-      "endOffset": 360
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Good. The remaining issue on our side is the export format.",
+      "startOffset": 276,
+      "endOffset": 335
     },
     {
       "id": "T2-006",
@@ -86,9 +86,9 @@
       "ordinal": 6,
       "speakerLabel": "Elena",
       "speakerPersonId": "P-11",
-      "text": "Yes please.",
-      "startOffset": 369,
-      "endOffset": 380
+      "text": "We'll send you the product catalogue export by Monday.",
+      "startOffset": 344,
+      "endOffset": 398
     },
     {
       "id": "T2-007",
@@ -96,9 +96,9 @@
       "ordinal": 7,
       "speakerLabel": "Ali H.",
       "speakerPersonId": "P-09",
-      "text": "I'll draft the analytics event spec.",
-      "startOffset": 390,
-      "endOffset": 426
+      "text": "CSV is fine for us, as long as the variant attributes are in separate columns.",
+      "startOffset": 408,
+      "endOffset": 486
     },
     {
       "id": "T2-008",
@@ -106,19 +106,199 @@
       "ordinal": 8,
       "speakerLabel": "Elena",
       "speakerPersonId": "P-11",
-      "text": "It would be great to get a weekly status email.",
-      "startOffset": 435,
-      "endOffset": 482
+      "text": "That's how our system exports it by default.",
+      "startOffset": 495,
+      "endOffset": 539
     },
     {
       "id": "T2-009",
       "sourceId": "T2",
       "ordinal": 9,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "And the launch date. Where are we on November?",
+      "startOffset": 548,
+      "endOffset": 594
+    },
+    {
+      "id": "T2-010",
+      "sourceId": "T2",
+      "ordinal": 10,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "We can't commit to the November launch date; realistically it's mid-December.",
+      "startOffset": 603,
+      "endOffset": 680
+    },
+    {
+      "id": "T2-011",
+      "sourceId": "T2",
+      "ordinal": 11,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "That's disappointing, but I'd rather have a stable launch.",
+      "startOffset": 689,
+      "endOffset": 747
+    },
+    {
+      "id": "T2-012",
+      "sourceId": "T2",
+      "ordinal": 12,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "How will releases be tested before they go live?",
+      "startOffset": 756,
+      "endOffset": 804
+    },
+    {
+      "id": "T2-013",
+      "sourceId": "T2",
+      "ordinal": 13,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "QA will handle the smoke tests before each release.",
+      "startOffset": 813,
+      "endOffset": 864
+    },
+    {
+      "id": "T2-014",
+      "sourceId": "T2",
+      "ordinal": 14,
+      "speakerLabel": "Ali H.",
+      "speakerPersonId": "P-09",
+      "text": "The test data is ready. It mirrors the structure of the production catalogue.",
+      "startOffset": 874,
+      "endOffset": 951
+    },
+    {
+      "id": "T2-015",
+      "sourceId": "T2",
+      "ordinal": 15,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "The mobile navigation was the main complaint from our store managers.",
+      "startOffset": 960,
+      "endOffset": 1029
+    },
+    {
+      "id": "T2-016",
+      "sourceId": "T2",
+      "ordinal": 16,
+      "speakerLabel": "Zoya",
+      "speakerPersonId": "P-08",
+      "text": "I can share the mobile navigation prototype by Thursday if that helps.",
+      "startOffset": 1037,
+      "endOffset": 1107
+    },
+    {
+      "id": "T2-017",
+      "sourceId": "T2",
+      "ordinal": 17,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Yes please.",
+      "startOffset": 1116,
+      "endOffset": 1127
+    },
+    {
+      "id": "T2-018",
+      "sourceId": "T2",
+      "ordinal": 18,
+      "speakerLabel": "Zoya",
+      "speakerPersonId": "P-08",
+      "text": "The prototype covers the category menu and search, not checkout yet.",
+      "startOffset": 1135,
+      "endOffset": 1203
+    },
+    {
+      "id": "T2-019",
+      "sourceId": "T2",
+      "ordinal": 19,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "On analytics, we need to know which events will be tracked.",
+      "startOffset": 1212,
+      "endOffset": 1271
+    },
+    {
+      "id": "T2-020",
+      "sourceId": "T2",
+      "ordinal": 20,
+      "speakerLabel": "Ali H.",
+      "speakerPersonId": "P-09",
+      "text": "I'll draft the analytics event spec.",
+      "startOffset": 1281,
+      "endOffset": 1317
+    },
+    {
+      "id": "T2-021",
+      "sourceId": "T2",
+      "ordinal": 21,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Thank you. Our marketing team will want to see it.",
+      "startOffset": 1326,
+      "endOffset": 1376
+    },
+    {
+      "id": "T2-022",
+      "sourceId": "T2",
+      "ordinal": 22,
+      "speakerLabel": "Zoya",
+      "speakerPersonId": "P-08",
+      "text": "We could also run a short usability session with your store managers, if that's ever useful.",
+      "startOffset": 1384,
+      "endOffset": 1476
+    },
+    {
+      "id": "T2-023",
+      "sourceId": "T2",
+      "ordinal": 23,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Let me think about it.",
+      "startOffset": 1485,
+      "endOffset": 1507
+    },
+    {
+      "id": "T2-024",
+      "sourceId": "T2",
+      "ordinal": 24,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "It would be great to get a weekly status email.",
+      "startOffset": 1516,
+      "endOffset": 1563
+    },
+    {
+      "id": "T2-025",
+      "sourceId": "T2",
+      "ordinal": 25,
       "speakerLabel": "Bilal",
       "speakerPersonId": "P-07",
       "text": "Let's discuss cadence next week.",
-      "startOffset": 491,
-      "endOffset": 523
+      "startOffset": 1572,
+      "endOffset": 1604
+    },
+    {
+      "id": "T2-026",
+      "sourceId": "T2",
+      "ordinal": 26,
+      "speakerLabel": "Elena",
+      "speakerPersonId": "P-11",
+      "text": "Fine. I have to drop off now.",
+      "startOffset": 1613,
+      "endOffset": 1642
+    },
+    {
+      "id": "T2-027",
+      "sourceId": "T2",
+      "ordinal": 27,
+      "speakerLabel": "Bilal",
+      "speakerPersonId": "P-07",
+      "text": "Thanks, Elena. Thanks, everyone.",
+      "startOffset": 1651,
+      "endOffset": 1683
     }
   ]
 }

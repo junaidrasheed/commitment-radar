@@ -25,7 +25,7 @@
       }
     ],
     "isFollowUpOf": null,
-    "checksum": "eba0a279ae7800924bdf028ae52d7d6bb0d62af2428d22585df2602356632ecc",
+    "checksum": "9e336bced6e7f5015d023b4511ab0251480ed62b2aa1a880488c52034929a681",
     "visibility": "project",
     "contextOnly": false
   },
@@ -36,29 +36,29 @@
       "ordinal": 1,
       "speakerLabel": "Maya",
       "speakerPersonId": "P-02",
-      "text": "We need to close the remaining API integration gaps before the client review.",
+      "text": "Afternoon, everyone. Thanks for joining, Daniel.",
       "startOffset": 6,
-      "endOffset": 83
+      "endOffset": 54
     },
     {
       "id": "T1-002",
       "sourceId": "T1",
       "ordinal": 2,
-      "speakerLabel": "Omar",
-      "speakerPersonId": "P-03",
-      "text": "I'll send the revised API integration plan to Daniel by Thursday afternoon.",
-      "startOffset": 91,
-      "endOffset": 166
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Happy to. I have about forty minutes before my next call.",
+      "startOffset": 64,
+      "endOffset": 121
     },
     {
       "id": "T1-003",
       "sourceId": "T1",
       "ordinal": 3,
-      "speakerLabel": "Sara",
-      "speakerPersonId": "P-04",
-      "text": "I can complete the regression test report by Friday, assuming the staging environment is stable by Wednesday.",
-      "startOffset": 174,
-      "endOffset": 283
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "That works. Quick agenda: integration status, testing, then deployment.",
+      "startOffset": 129,
+      "endOffset": 200
     },
     {
       "id": "T1-004",
@@ -66,49 +66,249 @@
       "ordinal": 4,
       "speakerLabel": "Maya",
       "speakerPersonId": "P-02",
-      "text": "We should look at the performance improvements next month. No date commitment yet.",
-      "startOffset": 291,
-      "endOffset": 373
+      "text": "We need to close the remaining API integration gaps before the client review.",
+      "startOffset": 208,
+      "endOffset": 285
     },
     {
       "id": "T1-005",
       "sourceId": "T1",
       "ordinal": 5,
-      "speakerLabel": "Daniel",
-      "speakerPersonId": "P-10",
-      "text": "Can your team also share the updated deployment checklist?",
-      "startOffset": 383,
-      "endOffset": 441
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Most of the gaps are on the claims endpoints. Two of the four mappings are done and tested.",
+      "startOffset": 293,
+      "endOffset": 384
     },
     {
       "id": "T1-006",
       "sourceId": "T1",
       "ordinal": 6,
-      "speakerLabel": "Omar",
-      "speakerPersonId": "P-03",
-      "text": "Yes, I'll take that. I'll share it tomorrow morning.",
-      "startOffset": 449,
-      "endOffset": 501
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Are the other two blocked on our side?",
+      "startOffset": 394,
+      "endOffset": 432
     },
     {
       "id": "T1-007",
       "sourceId": "T1",
       "ordinal": 7,
-      "speakerLabel": "Maya",
-      "speakerPersonId": "P-02",
-      "text": "The staging environment issue is still blocking the final regression run. Sara, please flag it if it isn't resolved by Wednesday.",
-      "startOffset": 509,
-      "endOffset": 638
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Partly. We're waiting on field definitions from your data team, but there's enough to draft the approach.",
+      "startOffset": 440,
+      "endOffset": 545
     },
     {
       "id": "T1-008",
       "sourceId": "T1",
       "ordinal": 8,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "I'll send the revised API integration plan to Daniel by Thursday afternoon.",
+      "startOffset": 553,
+      "endOffset": 628
+    },
+    {
+      "id": "T1-009",
+      "sourceId": "T1",
+      "ordinal": 9,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Thursday works for us.",
+      "startOffset": 638,
+      "endOffset": 660
+    },
+    {
+      "id": "T1-010",
+      "sourceId": "T1",
+      "ordinal": 10,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Sara, where are we on testing?",
+      "startOffset": 668,
+      "endOffset": 698
+    },
+    {
+      "id": "T1-011",
+      "sourceId": "T1",
+      "ordinal": 11,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "Functional tests pass on the new build. Regression is the open item.",
+      "startOffset": 706,
+      "endOffset": 774
+    },
+    {
+      "id": "T1-012",
+      "sourceId": "T1",
+      "ordinal": 12,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "I can complete the regression test report by Friday, assuming the staging environment is stable by Wednesday.",
+      "startOffset": 782,
+      "endOffset": 891
+    },
+    {
+      "id": "T1-013",
+      "sourceId": "T1",
+      "ordinal": 13,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "What's causing the instability?",
+      "startOffset": 901,
+      "endOffset": 932
+    },
+    {
+      "id": "T1-014",
+      "sourceId": "T1",
+      "ordinal": 14,
+      "speakerLabel": "Sara",
+      "speakerPersonId": "P-04",
+      "text": "Mostly intermittent timeouts on the shared database. Faisal has a ticket open with the hosting vendor.",
+      "startOffset": 940,
+      "endOffset": 1042
+    },
+    {
+      "id": "T1-015",
+      "sourceId": "T1",
+      "ordinal": 15,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "We should look at the performance improvements next month. No date commitment yet.",
+      "startOffset": 1050,
+      "endOffset": 1132
+    },
+    {
+      "id": "T1-016",
+      "sourceId": "T1",
+      "ordinal": 16,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "That's fine. Performance can wait until the integration is stable.",
+      "startOffset": 1142,
+      "endOffset": 1208
+    },
+    {
+      "id": "T1-017",
+      "sourceId": "T1",
+      "ordinal": 17,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Can your team also share the updated deployment checklist?",
+      "startOffset": 1218,
+      "endOffset": 1276
+    },
+    {
+      "id": "T1-018",
+      "sourceId": "T1",
+      "ordinal": 18,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "Yes, I'll take that. I'll share it tomorrow morning.",
+      "startOffset": 1284,
+      "endOffset": 1336
+    },
+    {
+      "id": "T1-019",
+      "sourceId": "T1",
+      "ordinal": 19,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Great. The version from the kickoff was a useful template.",
+      "startOffset": 1346,
+      "endOffset": 1404
+    },
+    {
+      "id": "T1-020",
+      "sourceId": "T1",
+      "ordinal": 20,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "The staging environment issue is still blocking the final regression run. Sara, please flag it if it isn't resolved by Wednesday.",
+      "startOffset": 1412,
+      "endOffset": 1541
+    },
+    {
+      "id": "T1-021",
+      "sourceId": "T1",
+      "ordinal": 21,
       "speakerLabel": "Sara",
       "speakerPersonId": "P-04",
       "text": "Understood. I'll update the project channel once I have a result.",
-      "startOffset": 646,
-      "endOffset": 711
+      "startOffset": 1549,
+      "endOffset": 1614
+    },
+    {
+      "id": "T1-022",
+      "sourceId": "T1",
+      "ordinal": 22,
+      "speakerLabel": "Omar",
+      "speakerPersonId": "P-03",
+      "text": "I've just posted the link to the current build notes in the chat.",
+      "startOffset": 1622,
+      "endOffset": 1687
+    },
+    {
+      "id": "T1-023",
+      "sourceId": "T1",
+      "ordinal": 23,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "Got it, thanks.",
+      "startOffset": 1697,
+      "endOffset": 1712
+    },
+    {
+      "id": "T1-024",
+      "sourceId": "T1",
+      "ordinal": 24,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "At some point it would be nice to see a cost breakdown per environment, but it's not urgent.",
+      "startOffset": 1722,
+      "endOffset": 1814
+    },
+    {
+      "id": "T1-025",
+      "sourceId": "T1",
+      "ordinal": 25,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Noted. Let's keep that for a later conversation.",
+      "startOffset": 1822,
+      "endOffset": 1870
+    },
+    {
+      "id": "T1-026",
+      "sourceId": "T1",
+      "ordinal": 26,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Anything else before we wrap up?",
+      "startOffset": 1878,
+      "endOffset": 1910
+    },
+    {
+      "id": "T1-027",
+      "sourceId": "T1",
+      "ordinal": 27,
+      "speakerLabel": "Daniel",
+      "speakerPersonId": "P-10",
+      "text": "No, that's everything from me. Thanks, all.",
+      "startOffset": 1920,
+      "endOffset": 1963
+    },
+    {
+      "id": "T1-028",
+      "sourceId": "T1",
+      "ordinal": 28,
+      "speakerLabel": "Maya",
+      "speakerPersonId": "P-02",
+      "text": "Thanks, everyone.",
+      "startOffset": 1971,
+      "endOffset": 1988
     }
   ]
 }
