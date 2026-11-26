@@ -8,6 +8,8 @@ import type { Metrics } from "@/lib/engines/metrics";
 import { useStore } from "@/lib/client/store";
 import { fmtClock, fmtDateTime, fmtDeadline, ownerName } from "@/lib/client/format";
 import { Card, Empty, InfoTip, PageHeader, ReasonButton, RiskChip, StateChip, CandidateChip } from "../ui";
+import { ResetDialog } from "../shell";
+import { artifacts, sources } from "@/lib/client/data";
 import { AgentStack, agentsForCandidate, agentsForCommitment } from "../agents";
 
 const CARDS: { key: keyof Omit<Metrics, "headline" | "atRisk">; label: string; def: string; href: string; tone?: string }[] = [
@@ -52,6 +54,7 @@ export function OverviewScreen() {
           <button type="button" onClick={dismiss} aria-label="Dismiss" className="inline-flex size-8 items-center justify-center rounded hover:bg-surface"><X className="size-4" aria-hidden /></button>
         </div>
       )}
+      <BasisStrip />
       <p data-testid="headline" className="mb-5 text-[19px] font-semibold">{s.metrics.headline}</p>
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
         {CARDS.map((m) => (
@@ -125,5 +128,41 @@ export function OverviewScreen() {
         </Card>
       </div>
     </>
+  );
+}
+
+/** specs/15 §3.1 (D-070): what the numbers are computed from, and what this browser added on top. Counts come from the data. */
+function BasisStrip() {
+  const s = useStore();
+  const [resetOpen, setResetOpen] = useState(false);
+  const meetings = sources.filter((x) => x.contextOnly);
+  const baseline = s.eff.commitments.filter((c) => c.candidateId === null).length;
+  const docs = artifacts.filter((a) => a.kind === "document").length;
+  const tickets = artifacts.filter((a) => a.kind === "ticket").length;
+  const runs = Object.values(s.overlay.runs).filter((r) => r.status === "completed");
+  const recorded = runs.filter((r) => r.mode === "recorded").length;
+  const live = runs.filter((r) => r.mode === "live").length;
+  const found = Object.keys(s.overlay.candidates).length;
+  const decisions = s.overlay.audit.filter((a) => a.actor === "manager" && a.action !== "clock_changed").length;
+  const added = [
+    recorded && `${recorded} recorded run${recorded === 1 ? "" : "s"} watched`,
+    live && `${live} live run${live === 1 ? "" : "s"}`,
+    found && `${found} suggestion${found === 1 ? "" : "s"} found`,
+    decisions && `${decisions} of your decision${decisions === 1 ? "" : "s"}`,
+  ].filter(Boolean);
+  const plural = (n: number, w: string) => `${n} ${w}${n === 1 ? "" : "s"}`;
+  return (
+    <div className="mb-5 space-y-1 text-[13px]">
+      <p data-testid="baseline-strip" className="text-muted-text">
+        Based on <Link className="text-text underline" href="/commitments">{plural(baseline, "commitment")}</Link> tracked from {meetings.length} earlier meeting{meetings.length === 1 ? "" : "s"} (
+        {meetings.map((m, i) => <span key={m.id}>{i > 0 && ", "}<Link className="text-text underline" href={`/sources/${m.id}`}>{m.title}</Link></span>)}
+        ) · completion checked against <Link className="text-text underline" href="/sources?tab=evidence">{plural(docs, "document")} and {plural(tickets, "ticket")}</Link> · {fmtClock(s.now).replace(/^As of/, "as of")}
+      </p>
+      <p data-testid="your-changes" className="text-muted-text">
+        {added.length ? <>Added in this browser: {added.join(" · ")}. </> : <>Nothing added yet — watch a recorded run or run a meeting live from <Link className="text-text underline" href="/sources">Sources</Link>. </>}
+        Saved in this browser · <button type="button" className="text-text underline" onClick={() => setResetOpen(true)}>Reset</button>
+      </p>
+      <ResetDialog open={resetOpen} onOpenChange={setResetOpen} />
+    </div>
   );
 }

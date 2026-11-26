@@ -441,6 +441,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Consequences:** no tool loop is possible; on the organizer key each extraction run saves one or two Sonnet calls. `specs/10` §3.3 updated; the WF-1 call cap (45) is unchanged.
 - **Result (local qwen2.5:7b):** the Classifier completes in one call; the first full T1 run on the local model completed end to end (25 calls; 1/5 found — the Scout's recall and the Timekeeper skipping the date tool are the 7B model's limits). The fix also exposed that `ClassifiedSpanResult` still required a title for non-candidates (now aligned with D-064) and the runner's validation error now names the failing field.
 
+## D-070 — Say what the numbers are based on; Sources grouped by role
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("first look on the app is kind of confusing, the numbers do not reflect what data they were based on"; after challenge, chose "Keep tracked baseline", "Watch to apply" and "presentation only")
+- **Context:** the owner proposed rebuilding the baseline from recorded runs of two meetings. Challenged: the baseline already is two earlier meetings (Atlas Kickoff, Harbor Planning) plus documents and tickets; the Overview's interesting numbers come from history after extraction (done reports, blocks, verifications) that no agent produces, so re-deriving it from runs would either invent history or empty the Overview; it would also need the key and a dataset rework the day before kickoff. Live runs already persist in browser storage (D-013/D-014).
+- **Decision:** presentation only. Overview gets a data-driven "Based on" strip and a "your changes" line (what this browser added, with Reset). Sources groups meetings as Baseline (already tracked), Demo runs (recorded, watch to apply) and Run live, each meeting with its processed status and time. A live-run explainer says what happens, how long, where results are kept and the budget limit. The bundled baseline stays labelled as tracked before the demo; recorded runs stay watch-to-apply.
+- **Alternatives:** re-deriving the baseline from recorded runs; pre-applying T2's recorded suggestions (DATASET §6.2 option, only once the recording exists).
+- **Consequences:** no dataset, answer-key or seed changes; `specs/15` §3.1 and §3.5 updated.
+
 ---
 
 ## Open decisions

@@ -202,7 +202,7 @@ function AccessDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o:
   );
 }
 
-function ResetDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
+export function ResetDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
   const { resetDemo } = useStore();
   return (
     <Modal open={open} onOpenChange={onOpenChange} title="Reset the demo?" description="Reset the demo? This clears your reviews, changes and live runs in this browser and returns to the demo date.">

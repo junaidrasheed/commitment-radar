@@ -4,23 +4,46 @@ import * as Tabs from "@radix-ui/react-tabs";
 import { ChevronRight, FileText, ShieldAlert, Ticket } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode } from "react";
 import type { Artifact, Source } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
-import { artifacts, projectById, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
+import { artifacts, projectById, RECORDED_RUNS, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
 import { fmtDateTime, personName, SPEECH_ACT } from "@/lib/client/format";
 import { Button, Card, Chip, Empty, Modal, PageHeader, ReasonButton } from "../ui";
 
+const when = (ms: number | null | undefined) => (ms ? new Date(ms).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "");
+
+/** specs/15 §3.5 (D-070): status for this visitor, with when it was processed. */
 function useSourceStatus() {
   const s = useStore();
   return (src: Source) => {
-    if (src.contextOnly) return "Context only";
-    const runs = (s.eff.processedSources[src.id] ?? []).map((id) => s.overlay.runs[id]);
-    if (runs.some((r) => r?.mode === "live")) return "Processed — live run";
-    if ((s.eff.processedSources[src.id] ?? []).length) return "Processed — recorded run";
+    if (src.contextOnly) {
+      const n = s.eff.commitments.filter((c) => c.candidateId === null && c.evidence.some((e) => e.sourceId === src.id)).length;
+      return `Tracked before the demo · ${n} commitment${n === 1 ? "" : "s"}`;
+    }
+    const runs = (s.eff.processedSources[src.id] ?? []).map((id) => s.overlay.runs[id]).filter(Boolean);
+    const last = runs.at(-1);
+    if (last) return `Processed — ${last.mode === "live" ? "live" : "recorded"} run${last.endedAt ? ` · ${when(last.endedAt)}` : ""}`;
     const failed = Object.values(s.overlay.runs).some((r) => r.subjectId === src.id && (r.status === "failed" || (r.status === "running" && r.steps.some((x) => x.status === "failed"))));
-    return failed ? "Failed" : "Not processed";
+    return failed ? "Failed — retry from Agent activity" : "Not processed";
   };
+}
+
+/** specs/15 §3.5 live-run explainer (D-070). */
+export function LiveRunExplainer({ compact }: { compact?: boolean }) {
+  const s = useStore();
+  const items = [
+    "The agents read the meeting step by step; you watch each one on Agent activity (about 1–2 minutes).",
+    "Suggestions go to the Review queue. Nothing becomes a tracked commitment until you confirm it.",
+    "Results are saved in this browser and survive a refresh; Reset clears them.",
+    `Live runs use the real model budget: ${s.access.liveEnabled ? `${s.access.runsLeftToday} of 3 left today in this browser` : "3 per browser per day"}, with the access code from the submission.`,
+  ];
+  return (
+    <div data-testid="live-explainer" className="rounded-[10px] border border-border bg-bg px-3 py-2 text-[13px]">
+      {!compact && <p className="mb-1 font-medium">What happens when you run live</p>}
+      <ul className="list-disc space-y-0.5 pl-5 text-muted-text">{items.map((t) => <li key={t}>{t}</li>)}</ul>
+    </div>
+  );
 }
 
 const TAB_CLS = "-mb-px border-b-2 border-transparent px-3 py-2 text-[13.5px] text-muted-text data-[state=active]:border-accent data-[state=active]:font-semibold data-[state=active]:text-text";
@@ -45,13 +68,40 @@ export function SourcesScreen() {
   );
 }
 
+const GROUPS: { id: "baseline" | "recorded" | "live"; title: string; intro: ReactNode }[] = [
+  { id: "baseline", title: "Baseline — already tracked", intro: "The Overview starts from the commitments made in these earlier meetings and their history. Agents can search them as earlier meetings; they are not processed again." },
+  { id: "recorded", title: "Demo runs — recorded", intro: "Watch the agents process these meetings in a run recorded from this app. Watching adds the suggestions in this browser; you can also run them live." },
+  { id: "live", title: "Run live", intro: <LiveRunExplainer compact /> },
+];
+const groupOf = (src: Source) => (src.contextOnly ? "baseline" : recordedFor(src.id) ? "recorded" : "live");
+
+/** specs/15 §3.5 (D-070): meetings grouped by their role in the demo. */
 function MeetingsTable() {
   const s = useStore();
+  // Recordings are made from the deployed app once the model key exists; until then say so (no promise the app can't keep).
+  const missing = Object.keys(RECORDED_RUNS).filter((id) => RECORDED_RUNS[id]!.workflow === "extraction").some((id) => s.recordingBlocker(id) !== null);
+  return (
+    <div className="space-y-5">
+      {GROUPS.map((g) => (
+        <section key={g.id} data-testid={`group-${g.id}`}>
+          <h2 className="text-[15px] font-semibold">{g.title}</h2>
+          <div className="mb-2 mt-1 text-[13px] text-muted-text">{g.intro}{g.id === "recorded" && missing && <> <strong className="font-medium text-warning-text">The recordings are not available yet</strong> — they are made from this app once the organizer&apos;s model key is available; until then these meetings can be run live.</>}</div>
+          <MeetingRows list={sources.filter((x) => groupOf(x) === g.id)} />
+        </section>
+      ))}
+    </div>
+  );
+}
+
+function MeetingRows({ list }: { list: Source[] }) {
+  const s = useStore();
   const status = useSourceStatus();
+  const sources = list;
   return (
     <>
       <div className="overflow-x-auto rounded-[12px] border border-border bg-surface">
-        <table className="w-full text-[13px]">
+        <table className="w-full table-fixed text-[13px]">
+          <colgroup><col className="w-[26%]" /><col className="w-[13%]" /><col className="w-[12%]" /><col className="w-[19%]" /><col className="w-[18%]" /><col className="w-[12%]" /></colgroup>
           <thead className="bg-bg text-left text-[12px] text-muted-text">
             <tr><th className="px-3 py-2 font-medium">Meeting</th><th className="px-3 py-2 font-medium">Project</th><th className="px-3 py-2 font-medium">Date</th><th className="px-3 py-2 font-medium">Participants</th><th className="px-3 py-2 font-medium">Status</th><th className="px-3 py-2 font-medium">Found</th></tr>
           </thead>
@@ -217,12 +267,13 @@ export function SourceDetail({ id }: { id: string }) {
   return (
     <>
       <PageHeader title={src.title} subtitle={<>{projectById(src.projectId)?.name} · {fmtDateTime(src.startedAt)} · {src.participants.map((p) => p.label).join(", ")} · <strong>{status(src)}</strong></>}
-        actions={src.contextOnly ? <Chip>Context only — searchable by agents, not processed</Chip> : (
+        actions={src.contextOnly ? <Chip>Baseline — tracked before the demo; searchable by agents, not processed again</Chip> : (
           <div data-testid="act-process" className="flex flex-wrap gap-2">
             {rec && <ReasonButton variant="primary" reason={s.recordingBlocker(rec)} onClick={() => void watch()}>Watch recorded run</ReasonButton>}
             <ReasonButton variant={rec ? "secondary" : "primary"} reason={s.liveBlocker()} onClick={() => (processed ? setConfirm(true) : void runLive())}>Run live</ReasonButton>
           </div>
         )} />
+      {!src.contextOnly && <div className="mb-4"><LiveRunExplainer /></div>}
       {!src.contextOnly && !s.access.active && (
         <p className="mb-4 text-[13px] text-muted-text">Live runs need the access code from the submission.{!rec && <> You can <Link className="text-accent-text underline" href="/sources/T1">watch the recorded run of Weekly Client Delivery Review</Link> instead.</>}</p>
       )}
