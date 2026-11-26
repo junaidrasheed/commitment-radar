@@ -130,9 +130,9 @@ const DEMO_NOTE = "All people, companies, meetings and documents are fictional."
 /** specs/15 §2 (D-082): judge guide and the Demo Mode label at the foot of the sidebar. */
 function SidebarFoot({ collapsed, onGuide }: { collapsed: boolean; onGuide: () => void }) {
   const guide = (
-    <button data-testid="judge-guide-open" type="button" onClick={onGuide} aria-label={collapsed ? "How to judge in 60 seconds" : undefined}
+    <button data-testid="judge-guide-open" type="button" onClick={onGuide} aria-label="How to judge in 60 seconds"
       className={cx("flex min-h-10 w-full items-center gap-3 rounded-[8px] px-3 text-left text-[13.5px] font-medium text-accent-text hover:bg-accent-soft", collapsed && "justify-center px-0")}>
-      <HelpCircle className="size-[18px] shrink-0" aria-hidden />{!collapsed && "How to judge in 60 seconds"}
+      <HelpCircle className="size-[18px] shrink-0" aria-hidden />{!collapsed && <span className="truncate whitespace-nowrap">Judge in 60 seconds</span>}
     </button>
   );
   const demo = (
