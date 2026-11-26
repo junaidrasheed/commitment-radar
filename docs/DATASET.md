@@ -236,25 +236,45 @@ Seed verification records exist for C-01 (artifact_check, verified, accepted) an
 ### 6.2 Seed candidates (from `rec-wf1-t2`)
 The output of the recorded T2 extraction run, applied at seed build time: candidates for T2-006, T2-013, T2-016/006, T2-020 with the status that real run produced (`pending_review`, or `cleared` if the Challenger rejected one), its review reasons and verdicts and observations for T2-010 and T2-024/009. The seed is regenerated whenever `rec-wf1-t2` is re-recorded.
 
-### 6.3 Mock artifact store (all timestamps +05:00)
-| ID | Project | Kind | Title | Versions (status, created, author) | Shares / ticket |
-|---|---|---|---|---|---|
-| A-01 | ATLAS | document | Atlas environment access list | 1.0 final 2026-11-19 11:00 P-03 | P-10 at 2026-11-19 11:05 |
-| A-02 | ATLAS | document | Weekly status report — week ending 20 Nov | 1.0 final 2026-11-20 17:20 P-02 | P-10 at 2026-11-20 17:30 |
-| A-03 | ATLAS | document | Data migration runbook | 0.8 draft 2026-11-20 16:00 P-05; 0.9 draft 2026-11-23 17:45 P-05 | P-03 at 2026-11-23 17:50 (internal only) |
-| A-04 | ATLAS | ticket | STG-114 Staging instability | — | assignee P-06; to_do 11-17 09:00 → in_progress 11-18 10:00 → waiting_on_vendor 11-23 15:00 |
-| A-05 | ATLAS | document | Revised API integration plan | 0.3 draft 2026-11-24 19:00 P-03 | none |
-| A-06 | HARBOR | document | Checkout wireframes | 0.5 in_review 2026-11-24 13:00 P-08 | P-07 at 2026-11-24 13:10 |
-| A-07 | ATLAS | document | Deployment checklist (client format) | 1.0 final 2026-11-25 09:40 P-03 | P-10 at 2026-11-25 09:45 |
-| A-08 | HARBOR | ticket | HAR-22 UAT environment | — | assignee none; to_do 11-16 15:00 |
-| A-09 | HARBOR | document | Harbor change request CR-03 | 1.0 draft 2026-11-20 14:00 P-07 | P-11 at 2026-11-20 15:00 |
-| A-10 | HARBOR | document | Escalation summary — checkout call, 24 Nov | 1.0 final 2026-11-24 17:20 P-07 | P-08, P-09 at 2026-11-24 17:25 |
-| A-11 | ATLAS | ticket | QA-31 Final regression run | — | assignee P-04; to_do 11-18 09:00 → in_progress 11-23 10:00 |
-| A-12 | HARBOR | document | Mobile navigation prototype | 1.0 final 2026-11-25 15:30 P-08 | P-11 at 2026-11-25 15:40 |
-A-09…A-12 give the Auditor something to check for transcript commitments a judge confirms live (D-075): A-09 is an unsigned draft (its excerpt shows both signature lines blank), A-11's ticket has no linked report.
+### 6.3 Mock tracker and document store (all timestamps +05:00)
+Work is tracked in a Linear/Jira-style issue tracker (D-076); documents are the deliverables, linked from tickets. A ticket in Done is a claim, like a done report; the Auditor checks the linked document's versions and shares. Ticket states: backlog, todo, in_progress, in_review, done, canceled; "blocked" is a label plus `blockedBy`. Small promises made in a meeting (e.g. "I'll update the channel") have no ticket.
+
+**Tracker** (artifacts of kind `ticket`; title without the key)
+| ID | Project | Key | Title | Assignee | Due | States | Labels / blocked by | Links | Comments | For |
+|---|---|---|---|---|---|---|---|---|---|---|
+| A-13 | ATLAS | ATL-101 | Send environment access list to Daniel | P-03 | 11-19 | todo 11-17 11:00 → in_progress 11-18 14:00 → done 11-19 11:10 | — | A-01 | P-03 11-19 11:10 "Shared with Daniel." | C-01 |
+| A-14 | ATLAS | ATL-104 | Weekly status report, week ending 20 Nov | P-02 | 11-20 | todo 11-17 11:00 → in_progress 11-20 15:00 → done 11-20 17:35 | — | A-02 | — | C-02 |
+| A-15 | ATLAS | ATL-105 | Data migration runbook for Daniel | P-05 | 11-23 | todo 11-17 11:00 → in_progress 11-18 09:30 → done 11-23 18:00 | — | A-03 | P-05 11-23 18:00 "Runbook done, see attached." | C-03 |
+| A-16 | HARBOR | HAR-15 | Send revised timeline to Elena | P-07 | 11-20 | todo 11-16 15:30 | — | — | — | C-04 |
+| A-17 | HARBOR | HAR-18 | Checkout wireframes | P-08 | 11-26 | todo 11-16 15:30 → in_progress 11-19 10:00 → in_review 11-24 13:10 | — | A-06 | P-08 11-24 13:10 "Ready for internal review." | C-05 |
+| A-08 | HARBOR | HAR-22 | Set up UAT environment | none | 11-27 | backlog 11-16 15:00 | — | — | — | C-06, T3-K02 |
+| A-04 | ATLAS | STG-114 | Staging instability | P-06 | 11-25 | todo 11-17 09:00 → in_progress 11-18 10:00 | blocked | — | P-06 11-23 15:00 "Waiting on the hosting vendor to replace the faulty load balancer node." | C-07 |
+| A-18 | HARBOR | HAR-24 | Receive brand asset pack from client | P-07 | 11-30 | backlog 11-16 15:30 | client | — | — | C-08 |
+| A-19 | ATLAS | ATL-109 | UAT defect triage | P-04 | 11-18 | todo 11-17 11:00 → canceled 11-19 10:00 | — | — | P-02 11-19 10:00 "Triage moved to the client's UAT team." | C-09 |
+| A-20 | HARBOR | HAR-12 | Share data dictionary with the team | P-09 | — | todo 11-16 15:30 → done 11-18 15:30 | — | — | P-09 11-18 15:30 "Posted in the team space." | C-10 |
+| A-21 | ATLAS | ATL-121 | Revised API integration plan for Daniel | P-03 | 11-26 | todo 11-24 16:00 → in_progress 11-24 19:00 | — | A-05 | — | T1-K01 |
+| A-11 | ATLAS | QA-31 | Final regression run | P-04 | 11-27 | todo 11-18 09:00 → in_progress 11-23 10:00 | blocked; blocked by A-04 | — | P-04 11-24 11:00 "Two suites fail on staging restarts; rerun once STG-114 is fixed." | T1-K02 |
+| A-22 | ATLAS | ATL-122 | Share updated deployment checklist with Daniel | P-03 | 11-25 | todo 11-24 16:00 → done 11-25 09:50 | — | A-07 | P-03 11-25 09:50 "Sent to Daniel this morning." | T1-K03 |
+| A-23 | HARBOR | HAR-27 | Mobile navigation prototype for Elena | P-08 | 11-26 | todo 11-23 12:30 → in_progress 11-24 10:00 → done 11-25 15:45 | — | A-12 | — | T2-K03 |
+| A-24 | HARBOR | HAR-20 | Send signed change request CR-03 to Elena | P-07 | 11-20 | todo 11-20 16:30 → done 11-20 17:35 | — | A-09 | P-07 11-20 17:35 "Sent to Elena." | T3-K03 |
+| A-25 | HARBOR | HAR-28 | Circulate escalation summary | P-07 | 11-24 | todo 11-24 12:40 → done 11-24 17:30 | — | A-10 | — | T4-K02 |
+Each ticket has a one-line fictional description (≤ 300 chars) in `artifacts.json`. The "For" column is documentation only; the tracker data never names commitments or answer keys.
+
+**Documents** (artifacts of kind `document`)
+| ID | Project | Title | Versions (status, created, author) | Shares |
+|---|---|---|---|---|
+| A-01 | ATLAS | Atlas environment access list | 1.0 final 2026-11-19 11:00 P-03 | P-10 at 2026-11-19 11:05 |
+| A-02 | ATLAS | Weekly status report — week ending 20 Nov | 1.0 final 2026-11-20 17:20 P-02 | P-10 at 2026-11-20 17:30 |
+| A-03 | ATLAS | Data migration runbook | 0.8 draft 2026-11-20 16:00 P-05; 0.9 draft 2026-11-23 17:45 P-05 | P-03 at 2026-11-23 17:50 (internal only) |
+| A-05 | ATLAS | Revised API integration plan | 0.3 draft 2026-11-24 19:00 P-03 | none |
+| A-06 | HARBOR | Checkout wireframes | 0.5 in_review 2026-11-24 13:00 P-08 | P-07 at 2026-11-24 13:10 |
+| A-07 | ATLAS | Deployment checklist (client format) | 1.0 final 2026-11-25 09:40 P-03 | P-10 at 2026-11-25 09:45 |
+| A-09 | HARBOR | Harbor change request CR-03 | 1.0 draft 2026-11-20 17:00 P-07 (both signature lines blank) | P-11 at 2026-11-20 17:30 |
+| A-10 | HARBOR | Escalation summary — checkout call, 24 Nov | 1.0 final 2026-11-24 17:20 P-07 | P-08, P-09 at 2026-11-24 17:25 |
+| A-12 | HARBOR | Mobile navigation prototype | 1.0 final 2026-11-25 15:30 P-08 | P-11 at 2026-11-25 15:40 |
 Excerpts (≤ 600 chars each) are short fictional bodies consistent with the title and status, e.g. A-03 v0.9 begins "DRAFT — not for client distribution. Sections 4–6 to be completed…"; A-02 v1.0 begins "Weekly status report, week ending 20 November. Overall status: amber…". Exact excerpt text is written in `data/datasets/kestrel/artifacts.json` and must not mention verification verdicts.
-Expected verification outcomes: C-02 → **verified** (A-02 final, shared with Daniel before the demo date); C-03 → **conflicting** (latest A-03 is a 0.9 draft marked not for client distribution, shared internally only, though done was reported).
-Expected outcomes for commitments confirmed from transcripts (not scored; for live verification): T1-K03 → verified (A-07); T1-K01 → not verified (A-05 draft, unshared); T1-K02 → not verified (A-11 in progress, no report); T2-K03 → verified (A-12 shared with Elena before the 26th); T3-K03 → conflicting (A-09 sent on time but unsigned); T4-K02 → verified (A-10 shared with the team the same day); T3-K02 → not verified (A-08 to do, unassigned). Other transcript commitments have no artifact and verify as "No completion evidence found".
+Expected verification outcomes: C-02 → **verified** (A-02 final, shared with Daniel before the demo date); C-03 → **conflicting** (latest A-03 is a 0.9 draft marked not for client distribution, shared internally only, though done was reported and its ticket ATL-105 is Done).
+Expected outcomes for commitments confirmed from transcripts (not scored; for live verification): T1-K03 → verified (ATL-122 Done, A-07 final shared with Daniel); T1-K01 → not verified (ATL-121 in progress, A-05 draft unshared); T1-K02 → not verified (QA-31 in progress, blocked by STG-114, no report); T2-K03 → verified (HAR-27 Done, A-12 shared with Elena before the 26th); T3-K03 → conflicting (HAR-20 Done and A-09 sent on time, but unsigned); T4-K02 → verified (HAR-28 Done, A-10 shared with the team the same day); T3-K02 → not verified (HAR-22 in backlog, unassigned). Other transcript commitments have no artifact and verify as "No completion evidence found".
 
 ### 6.4 Recorded runs to bundle
 `rec-wf1-t1` (WF-1 on T1), `rec-wf1-t2` (WF-1 on T2; also the seed's candidate source), `rec-wf2-c02`, `rec-wf2-c03` (WF-2), `rec-wf4` (WF-4, only if built). All produced from real runs of the deployed code (`specs/16` §4).

@@ -1,7 +1,7 @@
 // Authored dataset for ws-kestrel (docs/DATASET.md §2–§4, §6, §7). ALL FICTIONAL (R-12).
 // Transcript text is NOT here: build-data.ts parses it verbatim from docs/DATASET.md §5.
 import type { AnswerKey } from "@/lib/schemas/eval";
-import type { Artifact, Client, Person, Project, Team, Workspace } from "@/lib/schemas";
+import type { Artifact, Client, Person, Project, Team, TicketState, Workspace } from "@/lib/schemas";
 
 export const TZ = "Asia/Karachi";
 
@@ -62,6 +62,59 @@ export const sourceMeta: SourceMeta[] = [
   { id: "T5", projectId: "PR-ATLAS", title: "Mid-week Stand-up", startedAt: "2026-11-25T10:00:00+05:00", isFollowUpOf: "T1", contextOnly: false },
 ];
 
+/** A Linear/Jira-style tracker ticket (D-076, `docs/DATASET.md` §6.3). Times are +05:00; dates are "MM-DD hh:mm" in Nov 2026. */
+const at = (md: string) => `2026-${md.slice(0, 5)}T${md.slice(6)}:00+05:00`;
+function ticket(id: string, projectId: string, key: string, title: string, o: {
+  description: string; assignee: string | null; due: string | null; states: [TicketState, string][];
+  labels?: string[]; blockedBy?: string[]; links?: string[]; comments?: [string, string, string][];
+}): Artifact {
+  return {
+    id, projectId, kind: "ticket", title, versions: [], shares: [],
+    ticket: {
+      key, description: o.description, assigneePersonId: o.assignee, dueDate: o.due ? `2026-${o.due}` : null, labels: o.labels ?? [],
+      stateHistory: o.states.map(([state, t]) => ({ state, at: at(t) })), blockedBy: o.blockedBy ?? [], links: o.links ?? [],
+      comments: (o.comments ?? []).map(([authorPersonId, t, body]) => ({ authorPersonId, at: at(t), body })),
+    },
+  };
+}
+
+const tracker: Artifact[] = [
+  ticket("A-13", "PR-ATLAS", "ATL-101", "Send environment access list to Daniel", { description: "Compile named accounts and access levels for dev, staging and UAT and send the list to the client.", assignee: "P-03", due: "11-19",
+    states: [["todo", "11-17 11:00"], ["in_progress", "11-18 14:00"], ["done", "11-19 11:10"]], links: ["A-01"], comments: [["P-03", "11-19 11:10", "Shared with Daniel."]] }),
+  ticket("A-14", "PR-ATLAS", "ATL-104", "Weekly status report, week ending 20 Nov", { description: "Weekly status report for the client: progress, risks and next week's plan.", assignee: "P-02", due: "11-20",
+    states: [["todo", "11-17 11:00"], ["in_progress", "11-20 15:00"], ["done", "11-20 17:35"]], links: ["A-02"] }),
+  ticket("A-15", "PR-ATLAS", "ATL-105", "Data migration runbook for Daniel", { description: "Runbook for the claims data migration: cut-over sequence, rollback and reconciliation checks, for client sign-off.", assignee: "P-05", due: "11-23",
+    states: [["todo", "11-17 11:00"], ["in_progress", "11-18 09:30"], ["done", "11-23 18:00"]], links: ["A-03"], comments: [["P-05", "11-23 18:00", "Runbook done, see attached."]] }),
+  ticket("A-16", "PR-HARBOR", "HAR-15", "Send revised timeline to Elena", { description: "Revised delivery timeline reflecting the new checkout scope.", assignee: "P-07", due: "11-20",
+    states: [["todo", "11-16 15:30"]] }),
+  ticket("A-17", "PR-HARBOR", "HAR-18", "Checkout wireframes", { description: "Wireframes for cart, delivery options, payment and confirmation, desktop and mobile.", assignee: "P-08", due: "11-26",
+    states: [["todo", "11-16 15:30"], ["in_progress", "11-19 10:00"], ["in_review", "11-24 13:10"]], links: ["A-06"], comments: [["P-08", "11-24 13:10", "Ready for internal review."]] }),
+  ticket("A-08", "PR-HARBOR", "HAR-22", "Set up UAT environment", { description: "UAT environment for Harbor: hosting, test data load and client access.", assignee: null, due: "11-27",
+    states: [["backlog", "11-16 15:00"]] }),
+  ticket("A-04", "PR-ATLAS", "STG-114", "Staging instability", { description: "Staging restarts under load and integration tests fail intermittently.", assignee: "P-06", due: "11-25",
+    states: [["todo", "11-17 09:00"], ["in_progress", "11-18 10:00"]], labels: ["blocked"],
+    comments: [["P-06", "11-23 15:00", "Waiting on the hosting vendor to replace the faulty load balancer node."]] }),
+  ticket("A-18", "PR-HARBOR", "HAR-24", "Receive brand asset pack from client", { description: "Logo files, colour palette and photography from the client's brand team.", assignee: "P-07", due: "11-30",
+    states: [["backlog", "11-16 15:30"]], labels: ["client"] }),
+  ticket("A-19", "PR-ATLAS", "ATL-109", "UAT defect triage", { description: "Triage the open UAT defects and agree priorities.", assignee: "P-04", due: "11-18",
+    states: [["todo", "11-17 11:00"], ["canceled", "11-19 10:00"]], comments: [["P-02", "11-19 10:00", "Triage moved to the client's UAT team."]] }),
+  ticket("A-20", "PR-HARBOR", "HAR-12", "Share data dictionary with the team", { description: "Data dictionary for the catalogue and order entities.", assignee: "P-09", due: null,
+    states: [["todo", "11-16 15:30"], ["done", "11-18 15:30"]], comments: [["P-09", "11-18 15:30", "Posted in the team space."]] }),
+  ticket("A-21", "PR-ATLAS", "ATL-121", "Revised API integration plan for Daniel", { description: "Update the API integration plan with the open gaps and send it to the client.", assignee: "P-03", due: "11-26",
+    states: [["todo", "11-24 16:00"], ["in_progress", "11-24 19:00"]], links: ["A-05"] }),
+  ticket("A-11", "PR-ATLAS", "QA-31", "Final regression run", { description: "Full regression suite on staging and the regression test report for the client.", assignee: "P-04", due: "11-27",
+    states: [["todo", "11-18 09:00"], ["in_progress", "11-23 10:00"]], labels: ["blocked"], blockedBy: ["A-04"],
+    comments: [["P-04", "11-24 11:00", "Two suites fail on staging restarts; rerun once STG-114 is fixed."]] }),
+  ticket("A-22", "PR-ATLAS", "ATL-122", "Share updated deployment checklist with Daniel", { description: "Deployment checklist in the client's one-page format.", assignee: "P-03", due: "11-25",
+    states: [["todo", "11-24 16:00"], ["done", "11-25 09:50"]], links: ["A-07"], comments: [["P-03", "11-25 09:50", "Sent to Daniel this morning."]] }),
+  ticket("A-23", "PR-HARBOR", "HAR-27", "Mobile navigation prototype for Elena", { description: "Clickable prototype of the mobile navigation for client feedback.", assignee: "P-08", due: "11-26",
+    states: [["todo", "11-23 12:30"], ["in_progress", "11-24 10:00"], ["done", "11-25 15:45"]], links: ["A-12"] }),
+  ticket("A-24", "PR-HARBOR", "HAR-20", "Send signed change request CR-03 to Elena", { description: "Change request for guest checkout and saved addresses, signed by Kestrel, for client approval.", assignee: "P-07", due: "11-20",
+    states: [["todo", "11-20 16:30"], ["done", "11-20 17:35"]], links: ["A-09"], comments: [["P-07", "11-20 17:35", "Sent to Elena."]] }),
+  ticket("A-25", "PR-HARBOR", "HAR-28", "Circulate escalation summary", { description: "Summary of the checkout escalation call with actions and owners.", assignee: "P-07", due: "11-24",
+    states: [["todo", "11-24 12:40"], ["done", "11-24 17:30"]], links: ["A-10"] }),
+];
+
 export const artifacts: Artifact[] = [
   {
     id: "A-01", projectId: "PR-ATLAS", kind: "document", title: "Atlas environment access list",
@@ -86,15 +139,6 @@ export const artifacts: Artifact[] = [
     shares: [{ toPersonId: "P-03", at: "2026-11-23T17:50:00+05:00" }], ticket: null,
   },
   {
-    id: "A-04", projectId: "PR-ATLAS", kind: "ticket", title: "STG-114 Staging instability",
-    versions: [], shares: [],
-    ticket: { key: "STG-114", assigneePersonId: "P-06", stateHistory: [
-      { state: "to_do", at: "2026-11-17T09:00:00+05:00" },
-      { state: "in_progress", at: "2026-11-18T10:00:00+05:00" },
-      { state: "waiting_on_vendor", at: "2026-11-23T15:00:00+05:00" },
-    ] },
-  },
-  {
     id: "A-05", projectId: "PR-ATLAS", kind: "document", title: "Revised API integration plan",
     versions: [{ version: "0.3", status: "draft", createdAt: "2026-11-24T19:00:00+05:00", authorPersonId: "P-03",
       excerpt: "DRAFT. Revised API integration plan: open gaps in claim status callbacks and document upload limits, proposed sequencing, and owners per gap. Timeline section not yet written." }],
@@ -112,17 +156,12 @@ export const artifacts: Artifact[] = [
       excerpt: "Deployment checklist in the client's one-page format: pre-deployment checks, deployment steps, rollback steps and named approvers from both teams." }],
     shares: [{ toPersonId: "P-10", at: "2026-11-25T09:45:00+05:00" }], ticket: null,
   },
-  {
-    id: "A-08", projectId: "PR-HARBOR", kind: "ticket", title: "HAR-22 UAT environment",
-    versions: [], shares: [],
-    ticket: { key: "HAR-22", assigneePersonId: null, stateHistory: [{ state: "to_do", at: "2026-11-16T15:00:00+05:00" }] },
-  },
   // A-09…A-12: evidence for transcript commitments confirmed in a live run (D-075).
   {
     id: "A-09", projectId: "PR-HARBOR", kind: "document", title: "Harbor change request CR-03",
-    versions: [{ version: "1.0", status: "draft", createdAt: "2026-11-20T14:00:00+05:00", authorPersonId: "P-07",
+    versions: [{ version: "1.0", status: "draft", createdAt: "2026-11-20T17:00:00+05:00", authorPersonId: "P-07",
       excerpt: "Change request CR-03. Adds guest checkout and saved delivery addresses to the Harbor scope. Effort: six additional days; the UAT milestone moves one week. Signatures: Kestrel delivery lead ____________; client approver ____________." }],
-    shares: [{ toPersonId: "P-11", at: "2026-11-20T15:00:00+05:00" }], ticket: null,
+    shares: [{ toPersonId: "P-11", at: "2026-11-20T17:30:00+05:00" }], ticket: null,
   },
   {
     id: "A-10", projectId: "PR-HARBOR", kind: "document", title: "Escalation summary — checkout call, 24 Nov",
@@ -131,19 +170,12 @@ export const artifacts: Artifact[] = [
     shares: [{ toPersonId: "P-08", at: "2026-11-24T17:25:00+05:00" }, { toPersonId: "P-09", at: "2026-11-24T17:25:00+05:00" }], ticket: null,
   },
   {
-    id: "A-11", projectId: "PR-ATLAS", kind: "ticket", title: "QA-31 Final regression run",
-    versions: [], shares: [],
-    ticket: { key: "QA-31", assigneePersonId: "P-04", stateHistory: [
-      { state: "to_do", at: "2026-11-18T09:00:00+05:00" },
-      { state: "in_progress", at: "2026-11-23T10:00:00+05:00" },
-    ] },
-  },
-  {
     id: "A-12", projectId: "PR-HARBOR", kind: "document", title: "Mobile navigation prototype",
     versions: [{ version: "1.0", status: "final", createdAt: "2026-11-25T15:30:00+05:00", authorPersonId: "P-08",
       excerpt: "Mobile navigation prototype: bottom tab bar with Home, Catalogue, Cart and Account; category drill-down and search from the top bar. Clickable flow covers browsing to cart." }],
     shares: [{ toPersonId: "P-11", at: "2026-11-25T15:40:00+05:00" }], ticket: null,
   },
+  ...tracker,
 ];
 
 /** Seed commitments (§6.1). Deadline phrases are resolved by the date engine at build time; `resolveAs` overrides the phrase fed to it. */

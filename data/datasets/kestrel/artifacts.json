@@ -73,32 +73,6 @@
     "ticket": null
   },
   {
-    "id": "A-04",
-    "projectId": "PR-ATLAS",
-    "kind": "ticket",
-    "title": "STG-114 Staging instability",
-    "versions": [],
-    "shares": [],
-    "ticket": {
-      "key": "STG-114",
-      "stateHistory": [
-        {
-          "state": "to_do",
-          "at": "2026-11-17T09:00:00+05:00"
-        },
-        {
-          "state": "in_progress",
-          "at": "2026-11-18T10:00:00+05:00"
-        },
-        {
-          "state": "waiting_on_vendor",
-          "at": "2026-11-23T15:00:00+05:00"
-        }
-      ],
-      "assigneePersonId": "P-06"
-    }
-  },
-  {
     "id": "A-05",
     "projectId": "PR-ATLAS",
     "kind": "document",
@@ -160,24 +134,6 @@
     "ticket": null
   },
   {
-    "id": "A-08",
-    "projectId": "PR-HARBOR",
-    "kind": "ticket",
-    "title": "HAR-22 UAT environment",
-    "versions": [],
-    "shares": [],
-    "ticket": {
-      "key": "HAR-22",
-      "stateHistory": [
-        {
-          "state": "to_do",
-          "at": "2026-11-16T15:00:00+05:00"
-        }
-      ],
-      "assigneePersonId": null
-    }
-  },
-  {
     "id": "A-09",
     "projectId": "PR-HARBOR",
     "kind": "document",
@@ -186,7 +142,7 @@
       {
         "version": "1.0",
         "status": "draft",
-        "createdAt": "2026-11-20T14:00:00+05:00",
+        "createdAt": "2026-11-20T17:00:00+05:00",
         "authorPersonId": "P-07",
         "excerpt": "Change request CR-03. Adds guest checkout and saved delivery addresses to the Harbor scope. Effort: six additional days; the UAT milestone moves one week. Signatures: Kestrel delivery lead ____________; client approver ____________."
       }
@@ -194,7 +150,7 @@
     "shares": [
       {
         "toPersonId": "P-11",
-        "at": "2026-11-20T15:00:00+05:00"
+        "at": "2026-11-20T17:30:00+05:00"
       }
     ],
     "ticket": null
@@ -226,28 +182,6 @@
     "ticket": null
   },
   {
-    "id": "A-11",
-    "projectId": "PR-ATLAS",
-    "kind": "ticket",
-    "title": "QA-31 Final regression run",
-    "versions": [],
-    "shares": [],
-    "ticket": {
-      "key": "QA-31",
-      "stateHistory": [
-        {
-          "state": "to_do",
-          "at": "2026-11-18T09:00:00+05:00"
-        },
-        {
-          "state": "in_progress",
-          "at": "2026-11-23T10:00:00+05:00"
-        }
-      ],
-      "assigneePersonId": "P-04"
-    }
-  },
-  {
     "id": "A-12",
     "projectId": "PR-HARBOR",
     "kind": "document",
@@ -268,5 +202,541 @@
       }
     ],
     "ticket": null
+  },
+  {
+    "id": "A-13",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Send environment access list to Daniel",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "ATL-101",
+      "description": "Compile named accounts and access levels for dev, staging and UAT and send the list to the client.",
+      "assigneePersonId": "P-03",
+      "dueDate": "2026-11-19",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-17T11:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-18T14:00:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-19T11:10:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-01"
+      ],
+      "comments": [
+        {
+          "authorPersonId": "P-03",
+          "at": "2026-11-19T11:10:00+05:00",
+          "body": "Shared with Daniel."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-14",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Weekly status report, week ending 20 Nov",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "ATL-104",
+      "description": "Weekly status report for the client: progress, risks and next week's plan.",
+      "assigneePersonId": "P-02",
+      "dueDate": "2026-11-20",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-17T11:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-20T15:00:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-20T17:35:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-02"
+      ],
+      "comments": []
+    }
+  },
+  {
+    "id": "A-15",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Data migration runbook for Daniel",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "ATL-105",
+      "description": "Runbook for the claims data migration: cut-over sequence, rollback and reconciliation checks, for client sign-off.",
+      "assigneePersonId": "P-05",
+      "dueDate": "2026-11-23",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-17T11:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-18T09:30:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-23T18:00:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-03"
+      ],
+      "comments": [
+        {
+          "authorPersonId": "P-05",
+          "at": "2026-11-23T18:00:00+05:00",
+          "body": "Runbook done, see attached."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-16",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Send revised timeline to Elena",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-15",
+      "description": "Revised delivery timeline reflecting the new checkout scope.",
+      "assigneePersonId": "P-07",
+      "dueDate": "2026-11-20",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-16T15:30:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [],
+      "comments": []
+    }
+  },
+  {
+    "id": "A-17",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Checkout wireframes",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-18",
+      "description": "Wireframes for cart, delivery options, payment and confirmation, desktop and mobile.",
+      "assigneePersonId": "P-08",
+      "dueDate": "2026-11-26",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-16T15:30:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-19T10:00:00+05:00"
+        },
+        {
+          "state": "in_review",
+          "at": "2026-11-24T13:10:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-06"
+      ],
+      "comments": [
+        {
+          "authorPersonId": "P-08",
+          "at": "2026-11-24T13:10:00+05:00",
+          "body": "Ready for internal review."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-08",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Set up UAT environment",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-22",
+      "description": "UAT environment for Harbor: hosting, test data load and client access.",
+      "assigneePersonId": null,
+      "dueDate": "2026-11-27",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "backlog",
+          "at": "2026-11-16T15:00:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [],
+      "comments": []
+    }
+  },
+  {
+    "id": "A-04",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Staging instability",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "STG-114",
+      "description": "Staging restarts under load and integration tests fail intermittently.",
+      "assigneePersonId": "P-06",
+      "dueDate": "2026-11-25",
+      "labels": [
+        "blocked"
+      ],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-17T09:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-18T10:00:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [],
+      "comments": [
+        {
+          "authorPersonId": "P-06",
+          "at": "2026-11-23T15:00:00+05:00",
+          "body": "Waiting on the hosting vendor to replace the faulty load balancer node."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-18",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Receive brand asset pack from client",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-24",
+      "description": "Logo files, colour palette and photography from the client's brand team.",
+      "assigneePersonId": "P-07",
+      "dueDate": "2026-11-30",
+      "labels": [
+        "client"
+      ],
+      "stateHistory": [
+        {
+          "state": "backlog",
+          "at": "2026-11-16T15:30:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [],
+      "comments": []
+    }
+  },
+  {
+    "id": "A-19",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "UAT defect triage",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "ATL-109",
+      "description": "Triage the open UAT defects and agree priorities.",
+      "assigneePersonId": "P-04",
+      "dueDate": "2026-11-18",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-17T11:00:00+05:00"
+        },
+        {
+          "state": "canceled",
+          "at": "2026-11-19T10:00:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [],
+      "comments": [
+        {
+          "authorPersonId": "P-02",
+          "at": "2026-11-19T10:00:00+05:00",
+          "body": "Triage moved to the client's UAT team."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-20",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Share data dictionary with the team",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-12",
+      "description": "Data dictionary for the catalogue and order entities.",
+      "assigneePersonId": "P-09",
+      "dueDate": null,
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-16T15:30:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-18T15:30:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [],
+      "comments": [
+        {
+          "authorPersonId": "P-09",
+          "at": "2026-11-18T15:30:00+05:00",
+          "body": "Posted in the team space."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-21",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Revised API integration plan for Daniel",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "ATL-121",
+      "description": "Update the API integration plan with the open gaps and send it to the client.",
+      "assigneePersonId": "P-03",
+      "dueDate": "2026-11-26",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-24T16:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-24T19:00:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-05"
+      ],
+      "comments": []
+    }
+  },
+  {
+    "id": "A-11",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Final regression run",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "QA-31",
+      "description": "Full regression suite on staging and the regression test report for the client.",
+      "assigneePersonId": "P-04",
+      "dueDate": "2026-11-27",
+      "labels": [
+        "blocked"
+      ],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-18T09:00:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-23T10:00:00+05:00"
+        }
+      ],
+      "blockedBy": [
+        "A-04"
+      ],
+      "links": [],
+      "comments": [
+        {
+          "authorPersonId": "P-04",
+          "at": "2026-11-24T11:00:00+05:00",
+          "body": "Two suites fail on staging restarts; rerun once STG-114 is fixed."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-22",
+    "projectId": "PR-ATLAS",
+    "kind": "ticket",
+    "title": "Share updated deployment checklist with Daniel",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "ATL-122",
+      "description": "Deployment checklist in the client's one-page format.",
+      "assigneePersonId": "P-03",
+      "dueDate": "2026-11-25",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-24T16:00:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-25T09:50:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-07"
+      ],
+      "comments": [
+        {
+          "authorPersonId": "P-03",
+          "at": "2026-11-25T09:50:00+05:00",
+          "body": "Sent to Daniel this morning."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-23",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Mobile navigation prototype for Elena",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-27",
+      "description": "Clickable prototype of the mobile navigation for client feedback.",
+      "assigneePersonId": "P-08",
+      "dueDate": "2026-11-26",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-23T12:30:00+05:00"
+        },
+        {
+          "state": "in_progress",
+          "at": "2026-11-24T10:00:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-25T15:45:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-12"
+      ],
+      "comments": []
+    }
+  },
+  {
+    "id": "A-24",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Send signed change request CR-03 to Elena",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-20",
+      "description": "Change request for guest checkout and saved addresses, signed by Kestrel, for client approval.",
+      "assigneePersonId": "P-07",
+      "dueDate": "2026-11-20",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-20T16:30:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-20T17:35:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-09"
+      ],
+      "comments": [
+        {
+          "authorPersonId": "P-07",
+          "at": "2026-11-20T17:35:00+05:00",
+          "body": "Sent to Elena."
+        }
+      ]
+    }
+  },
+  {
+    "id": "A-25",
+    "projectId": "PR-HARBOR",
+    "kind": "ticket",
+    "title": "Circulate escalation summary",
+    "versions": [],
+    "shares": [],
+    "ticket": {
+      "key": "HAR-28",
+      "description": "Summary of the checkout escalation call with actions and owners.",
+      "assigneePersonId": "P-07",
+      "dueDate": "2026-11-24",
+      "labels": [],
+      "stateHistory": [
+        {
+          "state": "todo",
+          "at": "2026-11-24T12:40:00+05:00"
+        },
+        {
+          "state": "done",
+          "at": "2026-11-24T17:30:00+05:00"
+        }
+      ],
+      "blockedBy": [],
+      "links": [
+        "A-10"
+      ],
+      "comments": []
+    }
   }
 ]

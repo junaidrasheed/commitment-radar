@@ -57,7 +57,7 @@ Every agent has a unique one-word name, a one-line role and an avatar: a solid b
 | `search_artifacts` | `projectId, query, kind?` | ≤ 8 artifacts with title, kind, latest version status | mock store |
 | `get_artifact` | `artifactId` | metadata and latest content excerpt (≤ 2 KB) | |
 | `get_artifact_history` | `artifactId` | versions (status, author, timestamp) and share events (recipient, timestamp) | |
-| `get_ticket` | `artifactId` (a ticket artifact, e.g. A-04) | ticket key, state, assignee, state history | mock tracker |
+| `get_ticket` | `artifactId` (a ticket artifact, e.g. A-04) | key, title, description, state, assignee, due date, labels, state history, blocked-by tickets (key, state), linked documents (ID, title), comments | mock tracker, Linear/Jira-style (D-076) |
 
 Tool errors (`BAD_ARGS`, `NOT_FOUND`, `OUT_OF_SCOPE`) are returned to the model as results; they never fail a step. Results are truncated to 12 KB with a truncation note. No tool reads the answer key, recorded runs or anything outside the bundled data folder (unit-test enforced).
 

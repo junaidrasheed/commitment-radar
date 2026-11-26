@@ -483,6 +483,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** an artifact for every commitment (unrealistic; hides the honest "no evidence" state); leaving the store as it was.
 - **Consequences:** no change to the scored extraction eval, prompts or budget; verification costs only when someone runs it. The tracker is a mock store, not Linear (D-028).
 
+## D-076 — Tracker-first evidence, Linear/Jira style
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("in SSI we usually use Linear/Jira tools for tracking everything, so our mock data should follow the same format"; options chosen after challenge)
+- **Context:** the mock store (D-028, D-075) was nine documents and three bare tickets (key, assignee, four ad-hoc states). Teams at SSI track work in Linear or Jira, so the evidence looked unlike a real workspace. Challenge raised: a ticket moved to Done is the same kind of claim as a done report, so tickets alone cannot prove completion.
+- **Decision:** tickets become the primary record: Linear-style states (backlog, todo, in_progress, in_review, done, canceled), "blocked" as a label plus `blockedBy`, due date, description, comments and links to documents (`specs/11` §5, `docs/DATASET.md` §6.3). Every seeded commitment and the seven transcript commitments a team would really track get a ticket; small in-meeting promises do not. Documents stay as the linked deliverables. The Auditor starts from the ticket and treats Done or a "sent" comment as a claim to check against the linked document (`specs/14` §2.8). The UI says "issue tracker" and names Linear/Jira only in the Evidence intro; no third-party logos.
+- **Alternatives:** tickets only, dropping documents (verification would rest on self-reported status); Jira-style states with a Blocked status; a ticket for every commitment.
+- **Consequences:** `get_ticket` returns the richer ticket; the verification prompt changes (the WF-2 recordings, not yet made, use the new prompt; extraction prompts and the scored eval are unchanged). A-09's times move to after the T3 meeting (17:00/17:30). Seed commitment C-07's reason keeps citing A-04 (STG-114).
+
 ---
 
 ## Open decisions

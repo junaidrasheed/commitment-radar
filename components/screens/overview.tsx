@@ -156,7 +156,7 @@ function BasisStrip() {
       <p data-testid="baseline-strip" className="text-muted-text">
         Based on <Link className="text-text underline" href="/commitments">{plural(baseline, "commitment")}</Link> tracked from {meetings.length} earlier meeting{meetings.length === 1 ? "" : "s"} (
         {meetings.map((m, i) => <span key={m.id}>{i > 0 && ", "}<Link className="text-text underline" href={`/sources/${m.id}`}>{m.title}</Link></span>)}
-        ) · completion checked against <Link className="text-text underline" href="/sources?tab=evidence">{plural(docs, "document")} and {plural(tickets, "ticket")}</Link> · {fmtClock(s.now).replace(/^As of/, "as of")}
+        ) · completion checked against <Link className="text-text underline" href="/sources?tab=evidence">{plural(tickets, "tracker ticket")} and {plural(docs, "document")}</Link> · {fmtClock(s.now).replace(/^As of/, "as of")}
       </p>
       <p data-testid="your-changes" className="text-muted-text">
         {added.length ? <>Added in this browser: {added.join(" · ")}. </> : <>Nothing added yet — watch a recorded run or run a meeting live from <Link className="text-text underline" href="/sources">Sources</Link>. </>}

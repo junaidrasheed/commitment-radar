@@ -5,10 +5,10 @@ import { ChevronRight, FileText, ShieldAlert, Ticket } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import type { Artifact, Source } from "@/lib/schemas";
+import type { Artifact, Source, TicketState } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { artifacts, projectById, RECORDED_RUNS, recordedFor, segmentsBySource, sources } from "@/lib/client/data";
-import { fmtDateTime, personName, SPEECH_ACT } from "@/lib/client/format";
+import { fmtDateTime, fmtDay, personName, SPEECH_ACT } from "@/lib/client/format";
 import { Button, Card, Chip, Empty, Modal, PageHeader, ReasonButton } from "../ui";
 
 const when = (ms: number | null | undefined) => (ms ? new Date(ms).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "");
@@ -55,7 +55,7 @@ export function SourcesScreen() {
   const tab = params.get("tab") === "evidence" ? "evidence" : "meetings";
   return (
     <>
-      <PageHeader title="Sources" subtitle="Meeting transcripts the agents process, and the documents and tickets completion is checked against. All fictional demo data." />
+      <PageHeader title="Sources" subtitle="Meeting transcripts the agents process, and the tracker tickets and documents completion is checked against. All fictional demo data." />
       <Tabs.Root value={tab} onValueChange={(v) => router.replace(v === "evidence" ? "/sources?tab=evidence" : "/sources", { scroll: false })}>
         <Tabs.List aria-label="Source types" className="mb-4 flex flex-wrap gap-1 border-b border-border">
           <Tabs.Trigger value="meetings" data-testid="tab-meetings" className={TAB_CLS}>Meetings ({sources.length})</Tabs.Trigger>
@@ -130,8 +130,17 @@ function MeetingRows({ list }: { list: Source[] }) {
 const VERSION_STATUS: Record<Artifact["versions"][number]["status"], { label: string; tone: "neutral" | "warning" | "success" }> = {
   draft: { label: "Draft", tone: "warning" }, in_review: { label: "In review", tone: "neutral" }, final: { label: "Final", tone: "success" },
 };
-const ticketState = (st: string) => st.replace(/_/g, " ").replace(/^./, (c) => c.toUpperCase());
-const ticketTone = (st: string) => (st === "done" ? "success" : st === "to_do" ? "neutral" : st.startsWith("waiting") || st === "blocked" ? "warning" : "info") as "success" | "neutral" | "warning" | "info";
+// Linear-style ticket states (D-076).
+const TICKET_STATE: Record<TicketState, { label: string; tone: "success" | "neutral" | "warning" | "info" }> = {
+  backlog: { label: "Backlog", tone: "neutral" }, todo: { label: "Todo", tone: "neutral" }, in_progress: { label: "In Progress", tone: "info" },
+  in_review: { label: "In Review", tone: "info" }, done: { label: "Done", tone: "success" }, canceled: { label: "Canceled", tone: "neutral" },
+};
+const StateChip = ({ state }: { state: TicketState }) => <Chip tone={TICKET_STATE[state].tone}>{TICKET_STATE[state].label}</Chip>;
+/** Open and scroll to a document row from a ticket's link. */
+const openDoc = (id: string) => {
+  const el = document.querySelector<HTMLDetailsElement>(`[data-testid="evidence-${id}"]`);
+  if (el) { el.open = true; el.scrollIntoView({ block: "center" }); }
+};
 
 /** An artifact as the Auditor's tools see it at the demo clock: later versions, shares and state changes are hidden. */
 function asOf(a: Artifact, now: number) {
@@ -140,6 +149,7 @@ function asOf(a: Artifact, now: number) {
     versions: a.versions.filter((v) => at(v.createdAt)),
     shares: a.shares.filter((x) => at(x.at)),
     states: (a.ticket?.stateHistory ?? []).filter((x) => at(x.at)),
+    comments: (a.ticket?.comments ?? []).filter((x) => at(x.at)),
   };
 }
 
@@ -163,7 +173,46 @@ function EvidenceList() {
   };
   return (
     <div data-testid="evidence-list" className="space-y-4">
-      <p className="text-[13px] text-muted-text">Fictional document store and issue tracker. The Auditor checks reported completions against these; a real deployment would connect the firm&apos;s drive and tracker. Shown as of {fmtDateTime(s.now)}.</p>
+      <p className="text-[13px] text-muted-text">Fictional issue tracker and document store. Work is tracked as tickets; documents are the deliverables linked from them. The Auditor treats a ticket marked Done as a claim and checks the linked document. A real deployment would connect the firm&apos;s tracker (Linear or Jira) and drive. Shown as of {fmtDateTime(s.now)}.</p>
+      <Card title={<span className="inline-flex items-center gap-2"><Ticket className="size-4" aria-hidden />Issue tracker</span>} testId="evidence-tickets">
+        <ul className="divide-y divide-border">
+          {tickets.map((a) => {
+            const v = asOf(a, now);
+            const t = a.ticket!;
+            const current = v.states.at(-1);
+            const byId = (id: string) => artifacts.find((x) => x.id === id);
+            return (
+              <li key={a.id} className="py-2">
+                <details data-testid={`evidence-${a.id}`} className="group">
+                  <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
+                    <ChevronRight className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" aria-hidden />
+                    <span className="font-mono text-[12px] text-muted-text">{t.key}</span>
+                    <span className="font-medium">{a.title}</span>
+                    {current ? <StateChip state={current.state} /> : <Chip>Not created yet</Chip>}
+                    {t.labels.map((l) => <Chip key={l} tone={l === "blocked" ? "warning" : "neutral"}>{l === "blocked" ? "Blocked" : l.replace(/^./, (c) => c.toUpperCase())}</Chip>)}
+                    <span className="text-[12.5px] text-muted-text">{projectById(a.projectId)?.name} · {t.assigneePersonId ? personName(t.assigneePersonId) : "Unassigned"}{t.dueDate ? ` · due ${fmtDay(t.dueDate)}` : ""}{t.links.length ? ` · ${t.links.length} linked doc${t.links.length === 1 ? "" : "s"}` : ""}</span>
+                  </summary>
+                  <div className="mt-2 space-y-2 pl-6 text-[13px]">
+                    <p className="text-muted-text">{t.description}</p>
+                    {t.blockedBy.length > 0 && <p><span className="font-medium">Blocked by:</span> {t.blockedBy.map((id) => { const b = byId(id); const st = b ? asOf(b, now).states.at(-1) : undefined; return <span key={id} className="inline-flex items-center gap-1.5">{b?.ticket?.key} {b?.title}{st && <StateChip state={st.state} />}</span>; })}</p>}
+                    {t.links.length > 0 && <p><span className="font-medium">Linked:</span> {t.links.map((id, i) => <span key={id}>{i > 0 && ", "}<button type="button" className="text-accent-text underline" onClick={() => openDoc(id)}>{byId(id)?.title ?? id}</button></span>)}</p>}
+                    <ol className="space-y-1">
+                      {v.states.map((x, i) => <li key={i} className="flex flex-wrap items-center gap-2"><StateChip state={x.state} /><span className="text-[12px] text-muted-text">{fmtDateTime(x.at)}</span></li>)}
+                    </ol>
+                    {v.comments.map((c, i) => (
+                      <div key={i} className="rounded-[8px] border border-border bg-bg px-3 py-2">
+                        <span className="text-[12px] text-muted-text">{personName(c.authorPersonId)} · {fmtDateTime(c.at)}</span>
+                        <p className="mt-0.5">{c.body}</p>
+                      </div>
+                    ))}
+                    {cited(a.id)}
+                  </div>
+                </details>
+              </li>
+            );
+          })}
+        </ul>
+      </Card>
       <Card title={<span className="inline-flex items-center gap-2"><FileText className="size-4" aria-hidden />Documents</span>} testId="evidence-docs">
         <ul className="divide-y divide-border">
           {docs.map((a) => {
@@ -186,32 +235,6 @@ function EvidenceList() {
                       </div>
                     ))}
                     {v.shares.length > 0 && <p><span className="font-medium">Shares:</span> {v.shares.map((x) => `${personName(x.toPersonId) ?? x.toPersonId} (${fmtDateTime(x.at)})`).join(" · ")}</p>}
-                    {cited(a.id)}
-                  </div>
-                </details>
-              </li>
-            );
-          })}
-        </ul>
-      </Card>
-      <Card title={<span className="inline-flex items-center gap-2"><Ticket className="size-4" aria-hidden />Tracker tickets</span>} testId="evidence-tickets">
-        <ul className="divide-y divide-border">
-          {tickets.map((a) => {
-            const v = asOf(a, now);
-            const current = v.states.at(-1);
-            return (
-              <li key={a.id} className="py-2">
-                <details data-testid={`evidence-${a.id}`} className="group">
-                  <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1">
-                    <ChevronRight className="size-4 shrink-0 text-muted transition-transform group-open:rotate-90" aria-hidden />
-                    <span className="font-medium">{a.title}</span>
-                    {current ? <Chip tone={ticketTone(current.state)}>{ticketState(current.state)}</Chip> : <Chip>Not created yet</Chip>}
-                    <span className="text-[12.5px] text-muted-text">{projectById(a.projectId)?.name} · {a.ticket?.assigneePersonId ? personName(a.ticket.assigneePersonId) : "Unassigned"}{current ? ` · last change ${fmtDateTime(current.at)}` : ""}</span>
-                  </summary>
-                  <div className="mt-2 pl-6 text-[13px]">
-                    <ol className="space-y-1">
-                      {v.states.map((x, i) => <li key={i} className="flex flex-wrap items-center gap-2"><Chip tone={ticketTone(x.state)}>{ticketState(x.state)}</Chip><span className="text-[12px] text-muted-text">{fmtDateTime(x.at)}</span></li>)}
-                    </ol>
                     {cited(a.id)}
                   </div>
                 </details>

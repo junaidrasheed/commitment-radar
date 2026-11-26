@@ -146,7 +146,22 @@ export function buildAll(): Map<string, string> {
   });
   put(`${DS}/people.json`, z.array(Person).parse(K.people));
   put(`${DS}/projects.json`, z.array(Project).parse(K.projects));
-  put(`${DS}/artifacts.json`, z.array(Artifact).parse(K.artifacts));
+  const artifacts = z.array(Artifact).parse(K.artifacts);
+  // D-076: tickets link documents and are blocked by tickets, all in the same project; keys are unique.
+  const artById = new Map(artifacts.map((a) => [a.id, a]));
+  if (artById.size !== artifacts.length) fail("duplicate artifact ID");
+  const keys = artifacts.flatMap((a) => (a.ticket ? [a.ticket.key] : []));
+  if (new Set(keys).size !== keys.length) fail("duplicate ticket key");
+  for (const a of artifacts) {
+    if ((a.kind === "ticket") !== (a.ticket !== null)) fail(`${a.id}: kind and ticket data disagree`);
+    for (const [ids, kind] of [[a.ticket?.links ?? [], "document"], [a.ticket?.blockedBy ?? [], "ticket"]] as const) {
+      for (const id of ids) {
+        const t = artById.get(id);
+        if (!t || t.kind !== kind || t.projectId !== a.projectId) fail(`${a.id}: ${id} must be a ${kind} of ${a.projectId}`);
+      }
+    }
+  }
+  put(`${DS}/artifacts.json`, artifacts);
 
   const segById = new Map<string, Segment>();
   const sourceById = new Map<string, Source>();

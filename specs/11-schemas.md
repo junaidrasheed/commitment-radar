@@ -83,7 +83,10 @@ Segment     { id: SegmentId, sourceId: SourceId, ordinal: int ≥ 1, speakerLabe
 Artifact    { id: ArtifactId, projectId: ProjectId, kind: "document" | "ticket", title: Text80,
               versions: { version: string, status: "draft" | "in_review" | "final", createdAt: IsoDateTime, authorPersonId: PersonId, excerpt: Text600 }[],
               shares: { toPersonId: PersonId, at: IsoDateTime }[],
-              ticket: { key: string, stateHistory: { state: "to_do" | "in_progress" | "waiting_on_vendor" | "done", at: IsoDateTime }[], assigneePersonId: PersonId | null } | null }
+              ticket: { key: string, description: Text300, assigneePersonId: PersonId | null, dueDate: IsoDate | null, labels: string[],
+                       stateHistory: { state: TicketState, at: IsoDateTime }[], blockedBy: ArtifactId[], links: ArtifactId[],
+                       comments: { authorPersonId: PersonId, at: IsoDateTime, body: Text300 }[] } | null }
+TicketState "backlog" | "todo" | "in_progress" | "in_review" | "done" | "canceled"   // Linear-style (D-076); "blocked" is a label plus blockedBy
 ```
 Canonical source text = `"<speakerLabel>: <text>"` turns joined by `"\n\n"`; segment offsets cover only `<text>` (not the label).
 

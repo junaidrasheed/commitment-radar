@@ -15,7 +15,9 @@ export function visibleArtifact(a: Artifact, clockNow: string): Artifact | null 
   const now = Date.parse(clockNow);
   const before = (t: string) => Date.parse(t) <= now;
   const versions = a.versions.filter((v) => before(v.createdAt));
-  const ticket = a.ticket ? { ...a.ticket, stateHistory: a.ticket.stateHistory.filter((s) => before(s.at)) } : null;
+  const ticket = a.ticket
+    ? { ...a.ticket, stateHistory: a.ticket.stateHistory.filter((s) => before(s.at)), comments: a.ticket.comments.filter((c) => before(c.at)) }
+    : null;
   if (versions.length === 0 && (!ticket || ticket.stateHistory.length === 0)) return null;
   return { ...a, versions, shares: a.shares.filter((s) => before(s.at)), ticket };
 }
@@ -67,11 +69,11 @@ export const recordTools: Tool[] = [
         .filter((a) => a.projectId === projectId && (!kind || a.kind === kind))
         .map((a) => visibleArtifact(a, ctx.clockNow))
         .filter((a): a is Artifact => a !== null)
-        .map((a) => ({ a, hits: q.filter((t) => tokens(a.title).includes(t)).length }))
+        .map((a) => ({ a, hits: q.filter((t) => tokens(`${a.ticket?.key ?? ""} ${a.title}`).includes(t)).length }))
         .filter((x) => x.hits > 0)
         .sort((x, y) => y.hits - x.hits || x.a.id.localeCompare(y.a.id))
         .slice(0, 8)
-        .map(({ a }) => ({ artifactId: a.id, title: a.title, kind: a.kind, latestVersion: a.versions.at(-1)?.version ?? null,
+        .map(({ a }) => ({ artifactId: a.id, key: a.ticket?.key ?? null, title: a.title, kind: a.kind, latestVersion: a.versions.at(-1)?.version ?? null,
           latestStatus: a.versions.at(-1)?.status ?? null, ticketState: a.ticket?.stateHistory.at(-1)?.state ?? null })));
     },
   }),
@@ -96,13 +98,27 @@ export const recordTools: Tool[] = [
     },
   }),
   defineTool({
-    name: "get_ticket", description: "Ticket key, current state, assignee and state history of a ticket artifact.",
+    name: "get_ticket",
+    description: "An issue-tracker ticket: key, title, description, state, assignee, due date, labels, state history, blocking tickets, linked documents and comments.",
     args: z.strictObject({ artifactId: z.string() }),
     run: ({ artifactId }, ctx) => {
       const a = artifactInScope(ctx, artifactId);
       if ("ok" in a) return a;
       if (!a.ticket) return fail("BAD_ARGS", `${artifactId} is not a ticket`);
-      return ok({ artifactId: a.id, key: a.ticket.key, state: a.ticket.stateHistory.at(-1)?.state ?? null, assigneePersonId: a.ticket.assigneePersonId, stateHistory: a.ticket.stateHistory });
+      const t = a.ticket;
+      const visible = (id: string) => {
+        const x = ctx.data.artifacts.find((y) => y.id === id && y.projectId === a.projectId);
+        return x ? visibleArtifact(x, ctx.clockNow) : null;
+      };
+      const blockedBy = t.blockedBy.flatMap((id) => {
+        const b = visible(id);
+        return b?.ticket ? [{ artifactId: b.id, key: b.ticket.key, title: b.title, state: b.ticket.stateHistory.at(-1)?.state ?? null }] : [];
+      });
+      const links = t.links.flatMap((id) => { const d = visible(id); return d ? [{ artifactId: d.id, title: d.title, kind: d.kind }] : []; });
+      return ok({
+        artifactId: a.id, key: t.key, title: a.title, description: t.description, state: t.stateHistory.at(-1)?.state ?? null,
+        assigneePersonId: t.assigneePersonId, dueDate: t.dueDate, labels: t.labels, stateHistory: t.stateHistory, blockedBy, links, comments: t.comments,
+      });
     },
   }),
 ];

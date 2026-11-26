@@ -41,6 +41,7 @@ export const AuditId = z.string().regex(/^AU-[0-9a-z]{8}$/);
 const trimmed = (max: number) => z.string().trim().min(1).max(max);
 export const Text80 = trimmed(80);
 export const Text200 = trimmed(200);
+export const Text300 = trimmed(300);
 export const Text600 = trimmed(600);
 
 export type IsoDate = z.infer<typeof IsoDate>;

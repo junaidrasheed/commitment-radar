@@ -1,7 +1,7 @@
 // specs/11 §3 — bundled workspace data.
 import { z } from "zod";
 import {
-  ArtifactId, ClientId, IsoDateTime, PersonId, ProjectId, SegmentId, SourceId, TeamId, Text600, Text80, Tz, WorkspaceId,
+  ArtifactId, ClientId, IsoDate, IsoDateTime, PersonId, ProjectId, SegmentId, SourceId, TeamId, Text300, Text600, Text80, Tz, WorkspaceId,
 } from "./primitives";
 
 export const Workspace = z.strictObject({
@@ -50,6 +50,9 @@ export const Segment = z.strictObject({
   startOffset: z.number().int().nonnegative(),
   endOffset: z.number().int().nonnegative(),
 });
+export const TicketState = z.enum(["backlog", "todo", "in_progress", "in_review", "done", "canceled"]);
+export type TicketState = z.infer<typeof TicketState>;
+
 export const Artifact = z.strictObject({
   id: ArtifactId,
   projectId: ProjectId,
@@ -59,10 +62,17 @@ export const Artifact = z.strictObject({
     version: z.string(), status: z.enum(["draft", "in_review", "final"]), createdAt: IsoDateTime, authorPersonId: PersonId, excerpt: Text600,
   })),
   shares: z.array(z.strictObject({ toPersonId: PersonId, at: IsoDateTime })),
+  // Linear/Jira-style issue (D-076); "blocked" is a label plus blockedBy.
   ticket: z.strictObject({
-    key: z.string(),
-    stateHistory: z.array(z.strictObject({ state: z.enum(["to_do", "in_progress", "waiting_on_vendor", "done"]), at: IsoDateTime })),
+    key: z.string().regex(/^[A-Z]{2,4}-\d{1,4}$/),
+    description: Text300,
     assigneePersonId: PersonId.nullable(),
+    dueDate: IsoDate.nullable(),
+    labels: z.array(z.string().min(1).max(20)),
+    stateHistory: z.array(z.strictObject({ state: TicketState, at: IsoDateTime })).min(1),
+    blockedBy: z.array(ArtifactId),
+    links: z.array(ArtifactId),
+    comments: z.array(z.strictObject({ authorPersonId: PersonId, at: IsoDateTime, body: Text300 })),
   }).nullable(),
 });
 

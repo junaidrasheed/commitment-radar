@@ -43,7 +43,22 @@ describe("tool catalogue (specs/10 §2)", () => {
     expect(h).toMatchObject({ ok: true, result: { versions: [{ version: "0.8" }, { version: "0.9" }], shares: [] } });
     expect(runTool("get_artifact", { artifactId: "A-07" }, early, all)).toMatchObject({ ok: false, error: { code: "NOT_FOUND" } });
     const t = runTool("get_ticket", { artifactId: "A-04" }, ctxFor(null, "PR-ATLAS"), all);
-    expect(t).toMatchObject({ ok: true, result: { key: "STG-114", state: "waiting_on_vendor" } });
+    expect(t).toMatchObject({ ok: true, result: { key: "STG-114", state: "in_progress", labels: ["blocked"] } });
+    // The vendor comment (23 Nov 15:00) is hidden from an earlier clock.
+    const t0 = runTool("get_ticket", { artifactId: "A-04" }, ctxFor(null, "PR-ATLAS", "2026-11-23T14:00:00+05:00"), all);
+    expect(t0.ok && (t0.result as { comments: unknown[] }).comments).toEqual([]);
+  });
+  it("tickets are Linear/Jira-style with links, blockers and comments (D-076)", () => {
+    const atlas = ctxFor(null, "PR-ATLAS");
+    const qa = runTool("get_ticket", { artifactId: "A-11" }, atlas, all);
+    expect(qa).toMatchObject({ ok: true, result: { key: "QA-31", title: "Final regression run", dueDate: "2026-11-27", blockedBy: [{ key: "STG-114", state: "in_progress" }], links: [] } });
+    // C-03's ticket is Done but links the draft runbook: the claim and the deliverable disagree.
+    expect(runTool("get_ticket", { artifactId: "A-15" }, atlas, all)).toMatchObject({ ok: true, result: { key: "ATL-105", state: "done", links: [{ artifactId: "A-03", kind: "document" }] } });
+    const byKey = runTool("search_artifacts", { projectId: "PR-ATLAS", query: "ATL-105" }, atlas, all);
+    expect(byKey.ok && (byKey.result as { artifactId: string }[])[0]).toMatchObject({ artifactId: "A-15", key: "ATL-105" });
+    // A linked document not yet created at the clock is left out of the links.
+    const early = runTool("get_ticket", { artifactId: "A-21" }, ctxFor(null, "PR-ATLAS", "2026-11-24T17:00:00+05:00"), all);
+    expect(early).toMatchObject({ ok: true, result: { key: "ATL-121", state: "todo", links: [] } });
   });
   it("transcript commitments have artifacts to check (D-075)", () => {
     const harbor = ctxFor(null, "PR-HARBOR");
