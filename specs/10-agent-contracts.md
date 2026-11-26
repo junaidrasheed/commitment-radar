@@ -28,7 +28,7 @@ Every agent has a unique one-word name, a one-line role and an avatar: a solid b
 | `ownership` | Attributor | Works out who owns it and who it's owed to, from the directory | user-search | `#D4537E` |
 | `deadline` | Timekeeper | Turns the deadline phrase into a date, only through the date tool | calendar-clock | `#D85A30` |
 | `challenger` | Skeptic | Tries to prove each suggestion wrong before a person sees it | shield-question | `#534AB7` |
-| `verification` | Auditor | Checks documents and tickets to see whether "done" is really done | file-check-2 | `#0F6E56` |
+| `verification` | Auditor | Checks the tracker ticket and its linked documents to see whether "done" is really done | file-check-2 | `#0F6E56` |
 | `drafting` | Scribe | Writes short clarification drafts; never sends anything | pen-line | `#185FA5` |
 | `riskEscalation` | Sentinel | Writes impact notes for at-risk commitments (SHOULD) | radar | `#993C1D` |
 

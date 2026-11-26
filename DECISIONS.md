@@ -504,6 +504,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** a separate "Agents" page in the sidebar (one more nav item); a section in the judge guide only.
 - **Consequences:** presentation only; no data, prompt or budget change.
 
+## D-079 — Agent graph with prompts and tools
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("create it as connected graph instead with each node mentioning the agent, clicking on a node would open up details of the agent, prompts, tool description etc.")
+- **Context:** the D-078 roster was a grid of cards; it did not show how agents hand work on, and nothing in the app showed what an agent is actually told or which tools it can call.
+- **Decision:** the roster becomes a graph per startable workflow (start node, steps in graph order, end node), with a details panel per agent: role, model tier, tool budget, tools with descriptions and arguments, the verbatim prompt plus the shared rules, and output fields (`specs/15` §3.6). The details are read on the server from the agent definitions, tool registry and generated prompts, so they cannot drift from what runs. The Auditor's role now reads "Checks the tracker ticket and its linked documents…" (`specs/10` §1a), matching D-076.
+- **Alternatives:** a horizontal graph (does not fit beside the details panel at 1280 px); a graph library (not in the allowed dependencies, D-049); showing model names (they come from environment variables and stay private).
+- **Consequences:** prompts and tool descriptions are visible to visitors; they hold no secrets and the prompt-leak scan already keeps dataset names and answers out of them. No data, prompt or budget change.
+
 ---
 
 ## Open decisions

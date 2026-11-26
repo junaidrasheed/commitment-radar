@@ -56,7 +56,7 @@ export const AGENT_ROLE: Record<AgentId | "assemble", string> = {
   ownership: "Works out who owns it and who it's owed to, from the directory",
   deadline: "Turns the deadline phrase into a date, only through the date tool",
   challenger: "Tries to prove each suggestion wrong before a person sees it",
-  verification: "Checks documents and tickets to see whether \"done\" is really done",
+  verification: "Checks the tracker ticket and its linked documents to see whether \"done\" is really done",
   drafting: "Writes short clarification drafts; never sends anything",
   riskEscalation: "Writes impact notes for at-risk commitments",
   assemble: "Deterministic engine, no AI: combines the agents' results into suggestions",
