@@ -29,7 +29,7 @@ Application shell (D-052, `VISUAL_PRODUCTION_CONCEPT.md` §3): persistent **left
 
 Sidebar:
 - Brand: Commitment Radar logo and name; the workspace name "Kestrel Point Consulting" in full (the header's "Demo Mode" pill marks the data as fictional).
-- Navigation: **Overview** · **Commitments** · **Review queue** (badge with count) · **Sources** · **Agent activity** · **Accuracy**. Selected item: subtle indigo background, strong text, small indicator.
+- Navigation: **Overview** · **Commitments** · **Review queue** (badge with count) · **Sources** · **Agents** · **Accuracy**. Selected item: subtle indigo background, strong text, small indicator.
 
 Top header (always visible):
 - Current page title or breadcrumb.
@@ -82,8 +82,8 @@ The UI always distinguishes what was said in the source from what the system inf
 ### 4.5 Sources
 Library: title, project, date/time, participants, processing status for this visitor, counts, "Demo data". Detail: full transcript with highlighted evidence spans, observations alongside, "Process meeting" (recorded or live).
 
-### 4.6 Agent activity
-- Agent graph: who the agents are, as a connected graph per workflow in the order they run; clicking an agent shows its prompt, tools and limits, so the page explains itself before any run exists.
+### 4.6 Agents
+- "Meet the agents": who the agents are, as a connected graph per workflow in the order they run; clicking an agent shows its prompt, tools and limits, so the page explains itself before any run exists.
 - Run list (workflow, subject, mode badge "Recorded · date · model" or "Live", status, calls).
 - Run view: Supervisor's plan at top; one lane per agent with state; readable feed of events; expandable tool calls with argument/result summaries; handoffs; failures with Retry; replay controls for recorded runs.
 - Example feed lines: "Discovery found 9 possible statements", "Ownership: 'Ali' matches 2 people — left unresolved", "Challenger rejected 1: withdrawn later in the meeting", "Ignored an instruction found inside the transcript".

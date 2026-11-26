@@ -511,6 +511,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** a horizontal graph (does not fit beside the details panel at 1280 px); a graph library (not in the allowed dependencies, D-049); showing model names (they come from environment variables and stay private).
 - **Consequences:** prompts and tool descriptions are visible to visitors; they hold no secrets and the prompt-leak scan already keeps dataset names and answers out of them. No data, prompt or budget change.
 
+## D-080 — "Agents" page and readable prompts
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("'Agent Activity' now does not make sense… 'The agents' should say something cheerful like 'Meet the Agents'. The prompt and rules sections are not properly formatted")
+- **Context:** since D-078/D-079 the page introduces the agents as well as listing their runs; its prompts showed as one block of raw text.
+- **Decision:** the page and nav item are "Agents" (route `/activity` unchanged); the graph section is "Meet the agents"; prompts and shared rules render as formatted text (paragraphs, numbered lists, bold leading labels, mono code spans) without changing a word (`specs/15` §3.6). Other copy that pointed to "Agent activity" now says "Agents".
+- **Alternatives:** "Agents & runs" (longer nav label); keeping the raw text in a code box.
+- **Consequences:** presentation only.
+
 ---
 
 ## Open decisions

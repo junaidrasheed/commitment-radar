@@ -13,7 +13,7 @@ Step: agent, status, attempt, inputs summary, output, error code and category (r
 Full list and fields in `specs/11` §8: `run_header`, `step_started`, `plan`, `llm_call`, `tool_called` (name, argument summary), `tool_result` (result summary), `validation_failed`, `dropped` (item and reason), `note` (e.g. injection ignored, default plan, degraded step), `handoff`, `output`, `step_failed`, `step_completed`, `run_completed`, `run_failed`. Summaries ≤ 200 characters; no secrets; source text only as short quotes already shown as evidence.
 
 ## UI
-- Agent activity: one lane or row per agent with live state (waiting, working, done, failed), the Supervisor's plan at the top, a readable feed ("Discovery found 9 possible statements", "Classification marked 2 as intentions", "Ownership: 'Ali' matches 2 people — left unresolved", "Challenger rejected 1: withdrawn later in the meeting"), expandable tool calls and handoffs.
+- Agents page: one lane or row per agent with live state (waiting, working, done, failed), the Supervisor's plan at the top, a readable feed ("Discovery found 9 possible statements", "Classification marked 2 as intentions", "Ownership: 'Ali' matches 2 people — left unresolved", "Challenger rejected 1: withdrawn later in the meeting"), expandable tool calls and handoffs.
 - Failed steps show the error, a Retry action and keep everything completed.
 - Business screens link to the run that produced each item ("Found by run … · Challenger: upheld").
 

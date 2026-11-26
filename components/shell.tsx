@@ -18,7 +18,7 @@ const NAV = [
   { href: "/commitments", label: "Commitments", icon: ListChecks },
   { href: "/review", label: "Review queue", icon: ClipboardCheck, badge: true },
   { href: "/sources", label: "Sources", icon: FileText },
-  { href: "/activity", label: "Agent activity", icon: Activity },
+  { href: "/activity", label: "Agents", icon: Activity },
   { href: "/accuracy", label: "Accuracy", icon: BarChart3 },
 ];
 
@@ -118,7 +118,7 @@ function Sidebar({ collapsed, onToggle, overlay, onClose }: { collapsed: boolean
   );
 }
 
-const TITLES: [RegExp, string][] = [[/^\/$/, "Overview"], [/^\/review/, "Review queue"], [/^\/commitments/, "Commitments"], [/^\/sources/, "Sources"], [/^\/activity/, "Agent activity"], [/^\/accuracy/, "Accuracy"]];
+const TITLES: [RegExp, string][] = [[/^\/$/, "Overview"], [/^\/review/, "Review queue"], [/^\/commitments/, "Commitments"], [/^\/sources/, "Sources"], [/^\/activity/, "Agents"], [/^\/accuracy/, "Accuracy"]];
 
 function Header({ onMenu }: { onMenu: () => void }) {
   const path = usePathname();
@@ -274,7 +274,7 @@ export function JudgeGuide({ open, onOpenChange }: { open: boolean; onOpenChange
           </li>
         ))}
       </ol>
-      <p className="text-[13px] text-muted-text">The agents&apos; work is under Agent activity. All data is fictional; nothing is ever sent.</p>
+      <p className="text-[13px] text-muted-text">Meet the agents and their runs under Agents. All data is fictional; nothing is ever sent.</p>
     </Modal>
   );
 }

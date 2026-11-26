@@ -3,7 +3,7 @@ import { AGENTS } from "@/lib/agents";
 import { AGENT_PROMPTS, PREAMBLE } from "@/lib/agents/prompts";
 import { agentCatalogue } from "@/lib/server/agentCatalogue";
 
-// specs/15 §3.6 (D-079): the agent details on Agent activity come from the code the agents run with.
+// specs/15 §3.6 (D-079): the agent details on the Agents page come from the code the agents run with.
 describe("agent catalogue", () => {
   const cat = agentCatalogue();
   it("covers every agent with its own prompt, tools and limits", () => {

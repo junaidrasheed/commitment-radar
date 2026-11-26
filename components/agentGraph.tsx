@@ -53,7 +53,7 @@ export function AgentGraph({ catalogue }: { catalogue: AgentCatalogue }) {
   const f = FLOWS.find((x) => x.workflow === flow)!;
   const pick = (w: Workflow) => { setFlow(w); setSelected(stages(w)[0]![0]!); };
   return (
-    <Card title="The agents" testId="agent-roster">
+    <Card title="Meet the agents" testId="agent-roster">
       <div className="mb-4 flex flex-wrap items-center gap-2" role="group" aria-label="Workflow">
         {FLOWS.map((x) => (
           <button key={x.workflow} type="button" aria-pressed={flow === x.workflow} onClick={() => pick(x.workflow)}
@@ -131,10 +131,10 @@ function AgentDetails({ agent, catalogue }: { agent: AgentKey; catalogue: AgentC
           </div>
           <div data-testid="agent-prompt">
             <h4 className="mb-1 text-[13px] font-semibold">Prompt</h4>
-            <pre className="max-h-72 overflow-auto whitespace-pre-wrap rounded-[8px] border border-border bg-surface p-2.5 font-mono text-[12px] leading-relaxed">{a.prompt}</pre>
+            <div className="max-h-96 overflow-auto rounded-[8px] border border-border bg-surface p-3"><ReadableText text={a.prompt} /></div>
             <details className="mt-2">
               <summary className="cursor-pointer text-[12.5px] text-accent-text">Shared rules every agent gets</summary>
-              <pre className="mt-1 max-h-60 overflow-auto whitespace-pre-wrap rounded-[8px] border border-border bg-surface p-2.5 font-mono text-[12px] leading-relaxed">{catalogue.sharedRules}</pre>
+              <div className="mt-1 max-h-80 overflow-auto rounded-[8px] border border-border bg-surface p-3"><ReadableText text={catalogue.sharedRules} /></div>
             </details>
             <p className="mt-1 text-[12px] text-muted-text">The output schema and, without native tool calling, the JSON protocol are appended when it runs. Its answer is validated and checked by code before anything is used.</p>
           </div>
@@ -149,5 +149,46 @@ function AgentDetails({ agent, catalogue }: { agent: AgentKey; catalogue: AgentC
         </div>
       )}
     </section>
+  );
+}
+
+/** `code` spans in mono; everything else as plain text. */
+function inline(text: string): React.ReactNode[] {
+  return text.split(/(`[^`]+`)/g).map((part, i) =>
+    part.startsWith("`") && part.endsWith("`") && part.length > 2
+      ? <code key={i} className="break-words rounded-[4px] bg-bg px-1 py-px font-mono text-[12px]">{part.slice(1, -1)}</code>
+      : part);
+}
+
+/** A short leading label ("Output:", "Verdicts:", "Rules:") in bold, then the rest of the line. */
+function labelled(line: string): React.ReactNode {
+  const m = /^([A-Z][A-Za-z ]{1,24}):(\s|$)/.exec(line);
+  if (!m) return inline(line);
+  return <><strong className="font-semibold">{m[1]}:</strong>{" "}{inline(line.slice(m[0].length))}</>;
+}
+
+/**
+ * specs/15 §3.6 (D-080): a prompt formatted for reading, words unchanged —
+ * paragraphs per line, consecutive "1. …" lines as a numbered list, "- …" lines as bullets.
+ */
+export function ReadableText({ text }: { text: string }) {
+  const lines = text.split("\n").map((l) => l.trim()).filter(Boolean);
+  const blocks: ({ kind: "p"; line: string } | { kind: "ol" | "ul"; items: string[] })[] = [];
+  for (const line of lines) {
+    const num = /^\d+\.\s+(.*)$/.exec(line);
+    const bullet = /^[-•]\s+(.*)$/.exec(line);
+    const kind = num ? "ol" : bullet ? "ul" : "p";
+    const body = num?.[1] ?? bullet?.[1] ?? line;
+    const last = blocks.at(-1);
+    if (kind !== "p" && last && last.kind === kind) last.items.push(body);
+    else blocks.push(kind === "p" ? { kind, line: body } : { kind, items: [body] });
+  }
+  return (
+    <div className="space-y-2 text-[13px] leading-relaxed">
+      {blocks.map((b, i) =>
+        b.kind === "p" ? <p key={i}>{labelled(b.line)}</p>
+        : b.kind === "ol" ? <ol key={i} className="list-decimal space-y-1 pl-5 marker:text-muted-text">{b.items.map((x, j) => <li key={j}>{labelled(x)}</li>)}</ol>
+        : <ul key={i} className="list-disc space-y-1 pl-5 marker:text-muted-text">{b.items.map((x, j) => <li key={j}>{labelled(x)}</li>)}</ul>)}
+    </div>
   );
 }

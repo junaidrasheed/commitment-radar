@@ -1,5 +1,5 @@
 "use client";
-// specs/15 §3.6, specs/08 — Agent activity: run list and run view (plan, lanes, feed, replay controls, retry).
+// specs/15 §3.6, specs/08 — Agents page: run list and run view (plan, lanes, feed, replay controls, retry).
 import { CheckCircle2, CircleDashed, CircleSlash, Download, Loader2, Pause, Play, RotateCcw, SkipForward, XCircle, AlertCircle } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -24,7 +24,7 @@ export function ActivityScreen({ catalogue }: { catalogue: AgentCatalogue }) {
   const notPlayed = Object.entries(RECORDED_RUNS).filter(([id]) => !s.overlay.runs[id] && id !== "rec-wf1-t2");
   return (
     <>
-      <PageHeader title="Agent activity" subtitle="Every run of the agents: what each one did, which tools it called and what it handed on." />
+      <PageHeader title="Agents" subtitle="Meet the agents, then follow every run: what each one did, which tools it called and what it handed on." />
       {runs.length === 0 && <div className="mb-6"><AgentGraph catalogue={catalogue} /></div>}
       {runs.length === 0 && <Empty>No runs yet in this browser. Watch a recorded run below or process a meeting from Sources.</Empty>}
       {runs.length > 0 && (
@@ -133,7 +133,7 @@ export function RunView({ id }: { id: string }) {
         </Empty>
       );
     }
-    return <Empty>This run is not in this browser. <Link className="underline" href="/activity">Back to agent activity</Link></Empty>;
+    return <Empty>This run is not in this browser. <Link className="underline" href="/activity">Back to Agents</Link></Empty>;
   }
   const newCandidates = run.status === "completed" && run.workflow === "extraction" ? s.eff.candidates.filter((c) => c.runId === run.id && c.status === "pending_review").length : 0;
   const download = () => {

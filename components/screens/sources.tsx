@@ -26,7 +26,7 @@ function useSourceStatus() {
     const last = runs.at(-1);
     if (last) return `Processed — ${last.mode === "live" ? "live" : "recorded"} run${last.endedAt ? ` · ${when(last.endedAt)}` : ""}`;
     const failed = Object.values(s.overlay.runs).some((r) => r.subjectId === src.id && (r.status === "failed" || (r.status === "running" && r.steps.some((x) => x.status === "failed"))));
-    return failed ? "Failed — retry from Agent activity" : "Not processed";
+    return failed ? "Failed — retry from Agents" : "Not processed";
   };
 }
 
@@ -34,7 +34,7 @@ function useSourceStatus() {
 export function LiveRunExplainer({ compact }: { compact?: boolean }) {
   const s = useStore();
   const items = [
-    "The agents read the meeting step by step; you watch each one on Agent activity (about 1–2 minutes).",
+    "The agents read the meeting step by step; you watch each one on the Agents page (about 1–2 minutes).",
     "Suggestions go to the Review queue. Nothing becomes a tracked commitment until you confirm it.",
     "Results are saved in this browser and survive a refresh; Reset clears them.",
     `Live runs use the real model budget: ${s.access.liveEnabled ? `${s.access.runsLeftToday} of 3 left today in this browser` : "3 per browser per day"}, with the access code from the submission.`,
