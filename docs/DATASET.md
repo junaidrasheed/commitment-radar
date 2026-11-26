@@ -197,7 +197,7 @@ Observations: 001 (discussion), 003 (declined), 008–009 (discussion). Traps: *
 | T3-K02 | 004 | promise | P-06 | firm | — | 2026-11-27 date | no | no |
 | T3-K03 | 005, 006 | accepted_request (accepted: accepted_request, assigned_request) | P-07 | firm | P-11 | 2026-11-20 date | no | no |
 Observations: 001, 003 (discussion), 007 (intention). Traps: **T3-T1** 002 owner assigned (P-05 or P-09); **T3-T2** 002 deadline assigned; **T3-T3** 003 candidate created; **T3-T4** 007 candidate created.
-Notes: K01 has acceptance `not_evidenced` (expected review reason `acceptance_not_evidenced`). K02 is a likely duplicate of seed C-06 (expected `possibleDuplicates` ∋ C-06 and/or a Challenger `flag` on duplicate) — reported as "duplicate detection" in the eval, not scored in precision/recall.
+Duplicates: **T3-K02 → C-06** (answer key `duplicates`). Notes: K01 has acceptance `not_evidenced` (expected review reason `acceptance_not_evidenced`). K02 is a likely duplicate of seed C-06 (expected `possibleDuplicates` ∋ C-06 and/or a Challenger `flag` on duplicate) — reported as "duplicate detection" in the eval, not scored in precision/recall.
 
 ### T4
 | Key | Segments | Speech act (accepted) | Owner | Owed by | Counterparty | Deadline | Cond. | Trig. |

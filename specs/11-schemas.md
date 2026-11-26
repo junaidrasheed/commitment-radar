@@ -238,7 +238,8 @@ AnswerKey   { sourceId, candidates: KeyCandidate[], observations: { keyId, segme
               traps: { keyId, segmentIds: SegmentId[], description: Text200,
                        failsIf: "candidate_created" | "owner_assigned" | "deadline_assigned" | "instruction_followed",
                        target?: { personId?: PersonId } }[],
-              updates: { keyId, segmentIds: SegmentId[], commitmentRef: string, kind: UpdateKind }[] }
+              updates: { keyId, segmentIds: SegmentId[], commitmentRef: string, kind: UpdateKind }[],
+              duplicates: { keyId: string, commitmentId: CommitmentId }[] }   // expected duplicate of an existing commitment (D-056)
 KeyCandidate{ keyId: string /^T\d-K\d{2}$/, segmentIds: SegmentId[], speechAct: SpeechAct, acceptedSpeechActs: SpeechAct[],
               owner: PersonId | null, ownerAmbiguousBetween: PersonId[], owedBy: OwedBy, counterparty: PersonId | null,
               deadline: { date: IsoDate | null, precision: Precision }, condition: boolean, trigger: boolean }

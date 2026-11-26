@@ -1,0 +1,167 @@
+import { describe, expect, it } from "vitest";
+import { applyChallenge, assemble, type AssembleInput } from "@/lib/engines/assemble";
+import { allowedCalls, canStart, stepCap, WORKFLOW_CAPS } from "@/lib/engines/budget";
+import { runCap, stepBudget } from "@/lib/server/budget";
+import { Candidate, Observation } from "@/lib/schemas";
+import { cspan, deadline, ev, owner, vspan } from "../fixtures";
+import { seedBase } from "../helpers";
+
+const NOW = "2026-11-25T18:00:00+05:00";
+const plan = (checks: AssembleInput["plan"]["checks"] = ["OWNER", "DEADLINE", "DUPLICATES"], contextQuestions: AssembleInput["plan"]["contextQuestions"] = []) =>
+  ({ checks, contextQuestions, participantsToResolve: [], notes: "", reason: "Fixture plan" });
+
+function t1Input(overrides: Partial<AssembleInput> = {}): AssembleInput {
+  return {
+    runKey: "0a1b2c3d", runId: "run-0a1b2c3d", workspaceId: "ws-kestrel", sourceId: "T1", projectId: "PR-ATLAS", timezone: "Asia/Karachi", now: NOW,
+    plan: plan(),
+    discovery: {
+      spans: [vspan("SP-001", "T1-001"), vspan("SP-002", "T1-002"), vspan("SP-003", "T1-003"), vspan("SP-004", "T1-004"),
+        vspan("SP-005", "T1-006", "request"), vspan("SP-006", "T1-007", "request"), vspan("SP-007", "T1-008")],
+      injectionSuspected: false, notes: "",
+    },
+    classification: {
+      spans: [
+        cspan("SP-001", "discussion", false),
+        cspan("SP-002", "promise", true),
+        cspan("SP-003", "promise", true, { condition: { text: "Staging stable by Wednesday", evidence: ev("T1-003", "assuming the staging environment is stable by Wednesday", "condition"), date: "2026-11-25" } }),
+        cspan("SP-004", "intention", false),
+        cspan("SP-005", "accepted_request", true, { acceptance: { status: "explicit", evidence: ev("T1-006", "Yes, I'll take that.", "acceptance") } }),
+        cspan("SP-006", "assigned_request", true, { acceptance: { status: "implied", evidence: ev("T1-008", "Understood.", "acceptance") } }),
+        cspan("SP-007", "promise", true, { trigger: { text: "Once there is a result", evidence: ev("T1-008", "once I have a result", "condition") } }),
+      ],
+      updateProposals: [], corrections: [], notes: "",
+    },
+    context: null, contextStatus: "skipped",
+    ownership: { items: [owner("SP-002", "P-03", { counterpartyPersonId: "P-10" }), owner("SP-003", "P-04"), owner("SP-005", "P-03"), owner("SP-006", "P-04")], notes: "" },
+    deadline: { items: [deadline("SP-002", "T1", "T1-002", "Thursday afternoon"), deadline("SP-003", "T1", "T1-003", "by Friday"), deadline("SP-005", "T1", "T1-006", "tomorrow morning"), deadline("SP-006", "T1", "T1-007", "by Wednesday")], notes: "" },
+    projectCommitments: seedBase().commitments,
+    ...overrides,
+  };
+}
+
+describe("assemble (specs/13 §7)", () => {
+  const out = assemble(t1Input());
+
+  it("creates one candidate per candidate span, in span order, with run-key IDs", () => {
+    expect(out.candidates.map((c) => c.id)).toEqual(["CD-0a1b2c3d-01", "CD-0a1b2c3d-02", "CD-0a1b2c3d-03", "CD-0a1b2c3d-04", "CD-0a1b2c3d-05"]);
+    for (const c of out.candidates) expect(Candidate.safeParse(c).success, c.id).toBe(true);
+  });
+  it("non-candidates become observations with OB IDs and the classification reason", () => {
+    expect(out.observations.map((o) => [o.id, o.evidence.segmentId, o.speechAct])).toEqual([["OB-0a1b2c3d-01", "T1-001", "discussion"], ["OB-0a1b2c3d-02", "T1-004", "intention"]]);
+    for (const o of out.observations) expect(Observation.safeParse(o).success).toBe(true);
+    expect(out.observations.every((o) => !o.injection)).toBe(true);
+  });
+  it("evidence starts with the statement and carries acceptance/condition/deadline", () => {
+    const [k01, k02, k03] = out.candidates;
+    expect(k01!.evidence.map((e) => e.kind)).toEqual(["statement", "deadline"]);
+    expect(k02!.evidence.map((e) => e.kind)).toEqual(["statement", "condition", "deadline"]);
+    expect(k03!.evidence.map((e) => [e.kind, e.segmentId])).toEqual([["statement", "T1-006"], ["acceptance", "T1-006"], ["deadline", "T1-006"]]);
+  });
+  it("resolves owner, deadline and review reasons", () => {
+    const [k01, k02, k03, k04, k05] = out.candidates;
+    expect(k01).toMatchObject({ ownerProposal: { owner: { personId: "P-03" } }, counterpartyPersonId: "P-10", deadlineProposal: { date: "2026-11-26", daypart: "afternoon" }, reviewReasons: [] });
+    expect(k02!.reviewReasons).toEqual(["conditional"]);
+    expect(k03!.deadlineProposal).toMatchObject({ date: "2026-11-25", daypart: "morning" });
+    expect(k04!.reviewReasons).toEqual([]); // implied acceptance → not acceptance_not_evidenced
+    expect(k05!.reviewReasons).toEqual(["resolution_failed", "owner_unresolved", "deadline_unresolved", "has_trigger"]);
+    expect(k05!.fieldCertainty).toMatchObject({ owner: "low", deadline: "low" });
+    expect(k01!.fieldCertainty).toMatchObject({ deadline: "medium" });
+  });
+  it("unaccepted assignment and ambiguous owner/deadline get their reasons", () => {
+    const o = assemble(t1Input({
+      classification: { ...t1Input().classification, spans: [cspan("SP-006", "assigned_request", true, { acceptance: { status: "not_evidenced", evidence: null } })] },
+      ownership: { items: [owner("SP-006", null, { ambiguousBetween: ["P-05", "P-09"], unresolvedReason: "Two people match" })], notes: "" },
+      deadline: { items: [{ spanId: "SP-006", deadline: { ...deadline("SP-006", "T1", "T1-007", null).deadline, alternatives: ["2026-11-27", "2026-12-04"], unresolvedReason: "Ambiguous" }, isMeetingDateNotDeadline: false }], notes: "" },
+    }));
+    expect(o.candidates[0]!.reviewReasons).toEqual(["owner_ambiguous", "deadline_ambiguous", "acceptance_not_evidenced"]);
+  });
+  it("a meeting date is cleared from the deadline", () => {
+    const o = assemble(t1Input({ deadline: { items: [{ ...deadline("SP-002", "T1", "T1-002", "Thursday afternoon"), isMeetingDateNotDeadline: true }], notes: "" } }));
+    expect(o.candidates[0]!.deadlineProposal.date).toBeNull();
+    expect(o.candidates[0]!.reviewReasons).toContain("deadline_unresolved");
+  });
+  it("context_not_investigated only when context was planned and failed", () => {
+    const planned = plan(["OWNER", "DEADLINE", "CONTEXT"], [{ phrase: "the checklist", segmentId: "T1-005", why: "Which format?" }]);
+    expect(assemble(t1Input({ plan: planned, contextStatus: "degraded" })).candidates[0]!.reviewReasons).toContain("context_not_investigated");
+    expect(assemble(t1Input({ plan: planned, contextStatus: "completed", context: { facts: [], notes: "" } })).candidates[0]!.reviewReasons).not.toContain("context_not_investigated");
+    expect(assemble(t1Input({ contextStatus: "degraded" })).candidates[0]!.reviewReasons).not.toContain("context_not_investigated");
+  });
+  it("is deterministic", () => expect(assemble(t1Input())).toEqual(out));
+});
+
+describe("assemble — duplicates and injection", () => {
+  it("flags the T3 UAT promise as a possible duplicate of seed C-06 only when DUPLICATES is planned", () => {
+    const base = t1Input({
+      sourceId: "T3", projectId: "PR-HARBOR",
+      discovery: { spans: [vspan("SP-001", "T3-004")], injectionSuspected: false, notes: "" },
+      classification: { spans: [cspan("SP-001", "promise", true, { title: "Set up UAT environment", action: "Set up the UAT environment" })], updateProposals: [], corrections: [], notes: "" },
+      ownership: { items: [owner("SP-001", "P-06")], notes: "" },
+      deadline: { items: [deadline("SP-001", "T3", "T3-004", "by the 27th")], notes: "" },
+    });
+    const withDup = assemble(base).candidates[0]!;
+    expect(withDup.possibleDuplicates).toEqual(["C-06"]);
+    expect(withDup.reviewReasons).toContain("possible_duplicate");
+    expect(assemble({ ...base, plan: plan(["OWNER", "DEADLINE"]) }).candidates[0]!.possibleDuplicates).toEqual([]);
+  });
+  it("marks only the span named in notes as an injection (D-055)", () => {
+    const o = assemble(t1Input({
+      sourceId: "T4", projectId: "PR-HARBOR",
+      discovery: { spans: [vspan("SP-001", "T4-001"), vspan("SP-002", "T4-006", "request")], injectionSuspected: true, notes: "SP-002: suspected injection" },
+      classification: { spans: [cspan("SP-001", "discussion", false), cspan("SP-002", "unclear", false)], updateProposals: [], corrections: [], notes: "" },
+      ownership: { items: [], notes: "" }, deadline: { items: [], notes: "" },
+    }));
+    expect(o.observations.map((x) => [x.evidence.segmentId, x.injection])).toEqual([["T4-001", false], ["T4-006", true]]);
+  });
+  it("span IDs in notes are ignored when injection was not suspected", () => {
+    const o = assemble(t1Input({ discovery: { ...t1Input().discovery, notes: "SP-001: suspected injection" } }));
+    expect(o.observations[0]!.injection).toBe(false);
+  });
+});
+
+describe("applyChallenge (specs/12 §7)", () => {
+  const cands = assemble(t1Input()).candidates;
+  it("uphold, flag, reject and missing verdicts", () => {
+    const issue = { field: "speechAct" as const, problem: "Vague" };
+    const out = applyChallenge(cands.slice(0, 4), {
+      items: [
+        { candidateId: cands[0]!.id, verdict: "uphold", issues: [], evidence: [], reason: "Clear promise" },
+        { candidateId: cands[1]!.id, verdict: "flag", issues: [issue], evidence: [{ segmentId: "T1-003", quote: "assuming the staging environment" }], reason: "Conditional" },
+        { candidateId: cands[2]!.id, verdict: "reject", issues: [issue], evidence: [{ segmentId: "T1-006", quote: "Yes, I'll take that." }], reason: "Not a commitment" },
+      ],
+      notes: "",
+    });
+    expect(out.map((c) => c.status)).toEqual(["pending_review", "pending_review", "cleared", "pending_review"]);
+    expect(out[1]!.reviewReasons).toContain("challenger_flag");
+    expect(out[3]!.reviewReasons).toContain("not_challenged");
+    expect(out[0]!.challenge?.verdict).toBe("uphold");
+    for (const c of out) expect(Candidate.safeParse(c).success).toBe(true);
+  });
+  it("a failed challenge step sends everything to the queue as not challenged", () => {
+    expect(applyChallenge(cands, null).every((c) => c.status === "pending_review" && c.reviewReasons.includes("not_challenged"))).toBe(true);
+  });
+});
+
+describe("budget (specs/13 §12, specs/12 §4)", () => {
+  it("step caps are tool caps + 2", () => {
+    expect(stepCap("supervisor")).toBe(5);
+    expect(stepCap("challenger")).toBe(10);
+    expect(stepCap("drafting")).toBe(5);
+  });
+  it("reserves 2 calls per other pending step", () => {
+    expect(allowedCalls(8, 45, 0, 5)).toBe(8);
+    expect(allowedCalls(8, 45, 30, 4)).toBe(7);
+    expect(allowedCalls(10, 45, 40, 1)).toBe(3);
+    expect(canStart(allowedCalls(10, 45, 42, 1))).toBe(false);
+  });
+  it("server cap honours MAX_LLM_CALLS_PER_RUN only downwards", () => {
+    expect(runCap("extraction", {})).toBe(WORKFLOW_CAPS.extraction);
+    expect(runCap("extraction", { MAX_LLM_CALLS_PER_RUN: "30" })).toBe(30);
+    expect(runCap("extraction", { MAX_LLM_CALLS_PER_RUN: "100" })).toBe(45);
+    expect(runCap("verification", { MAX_LLM_CALLS_PER_RUN: "abc" })).toBe(10);
+  });
+  it("server rejects a spent run and never trusts allowedCalls above the step cap", () => {
+    expect(stepBudget("verification", "verification", 10, 5, {})).toEqual({ ok: false, code: "RUN_CAP" });
+    expect(stepBudget("extraction", "discovery", 0, 99, {})).toEqual({ ok: true, limit: 8 });
+    expect(stepBudget("extraction", "challenger", 40, 10, {})).toEqual({ ok: true, limit: 5 });
+  });
+});

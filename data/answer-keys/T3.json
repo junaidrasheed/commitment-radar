@@ -124,5 +124,11 @@
       "failsIf": "candidate_created"
     }
   ],
-  "updates": []
+  "updates": [],
+  "duplicates": [
+    {
+      "keyId": "T3-K02",
+      "commitmentId": "C-06"
+    }
+  ]
 }

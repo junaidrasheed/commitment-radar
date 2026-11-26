@@ -89,7 +89,7 @@ For each span with `isCandidate = true`, in span order:
 6. `fieldCertainty`: speechAct = classification certainty; owner = ownership certainty (low if unresolved); deadline = high for `explicit`, medium for `relative`, low if unresolved; criteria = medium.
 7. **Duplicate pre-filter** (§8) → `possibleDuplicates`; if non-empty add `possible_duplicate`.
 8. `status = pending_review` (final status set after the challenge, `specs/12` §7); `challenge = null` until then.
-Observations: every span with `isCandidate = false` → `Observation` (`injection: true` for spans flagged by Discovery's `injectionSuspected` and by Classification `notes`, matched by span).
+Observations: every span with `isCandidate = false` → `Observation` with `id = "OB-" + runKey + "-" + index` (2 digits, in span order) and `note` = the classification reason. `injection: true` when Discovery's `injectionSuspected` is true **and** the observation's span ID (`SP-nnn`, whole token) appears in the Discovery or Classification `notes` (both prompts ask for it, `specs/14` §2.2–2.3; D-055).
 
 ## 8. Duplicate pre-filter (`dedupe.ts`)
 A candidate and an existing commitment (or another candidate in the same run) are a possible duplicate when **all** hold: same project; owners equal or either unresolved; deadlines within 7 days of each other or either unresolved; Jaccard(tokens(title + " " + action-or-description)) ≥ 0.5 (candidates use `action`, commitments `description`). Computed only when the validated plan includes `DUPLICATES`. Nothing merges automatically. (Without the SHOULD feature FR-19 the pairs are still computed when `DUPLICATES` is planned and passed to the Challenger, which checks duplicates in MUST scope.)
@@ -125,8 +125,9 @@ A candidate and an existing commitment (or another candidate in the same run) ar
 - headline: template from atRisk = commitments with risk level ≥ medium and owedBy = firm (every project in the workspace is a client project, so these are the firm's client promises), plus the doneWithoutProof count: "{n} client {promise is|promises are} at risk; {m} {was|were} reported done without proof." Zero cases: n = 0 → "No client promises are at risk"; m = 0 → "; every reported completion is verified."
 `recordIds` drive the drill-down; a test asserts each metric equals the length of the filtered list.
 
-## 12. Budget guard (`budget.ts`, server-only)
-Workflow caps: extraction 45, verification 10, clarification 5, risk_review 35 (D-051; lowered by `MAX_LLM_CALLS_PER_RUN`); step caps from `specs/10`; `allowedCalls` as in `specs/12` §4 (2 calls reserved per remaining step); cookie run limit 3/day (`specs/12` §4).
+## 12. Budget guard (D-055)
+- `lib/engines/budget.ts` (**isomorphic**, no env access): workflow caps extraction 45, verification 10, clarification 5, risk_review 35 (D-051); step caps from `specs/10` (`stepCap = toolCap + 2`); `allowedCalls(stepCap, runCap, runLlmCallsSoFar, otherStepsNotCompleted)` as in `specs/12` §4 (2 calls reserved per remaining step); cookie run limit 3/day. Used by the browser runner and the server.
+- `lib/server/budget.ts` (**server-only**): the effective run cap (`min(workflow cap, MAX_LLM_CALLS_PER_RUN)` when set) and the server-side checks of `specs/12` §4 (`RUN_CAP` when `runLlmCallsSoFar ≥ runCap`; step limit `min(stepCap, allowedCalls)`).
 
 ## 13. Effective state (`effective.ts`)
 `effective(seed, overlay) → { candidates, commitments, observations, verifications, drafts, updates }` = seed records overridden by overlay records with the same ID plus overlay-only records; a seed-version mismatch discards the overlay with a notice (`specs/15`).

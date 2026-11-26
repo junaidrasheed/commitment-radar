@@ -18,6 +18,7 @@ EvalReport    { commit, promptVersion, model, toolMode, startedAt: IsoDateTime, 
                 llmCalls, toolCalls, estimatedCostUsd | null, steps: { id, ms, llmCalls, toolCalls, status }[] }[],
                 accuracy: AccuracyReport, totalLlmCalls, totalEstimatedCostUsd | null, aborted: boolean }
 ```
+`duplicateDetected`: null when the key has no `duplicates`; otherwise true when every listed key candidate was matched and its candidate has the commitment in `possibleDuplicates` or a Challenger issue on field `duplicate` (D-056). `challengerCatches`: cleared candidates plus produced candidates carrying `challenger_flag`, counting only those that are false candidates or sit on a trap span.
 Ratios are numbers in [0, 1] rounded to 3 decimals; displayed as percentages with the counts ("13 of 15").
 
 ## 3. Eval script (`scripts/eval.ts`)

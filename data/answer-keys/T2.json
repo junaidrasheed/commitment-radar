@@ -135,5 +135,6 @@
       "failsIf": "candidate_created"
     }
   ],
-  "updates": []
+  "updates": [],
+  "duplicates": []
 }

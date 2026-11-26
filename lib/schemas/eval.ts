@@ -1,7 +1,7 @@
 // specs/11 §10 — answer key (docs/DATASET.md §7–§8). Imported only by eval/ and scripts/, never by lib/agents or lib/tools.
 import { z } from "zod";
 import { OwedBy, Precision, SpeechAct, UpdateKind } from "./enums";
-import { IsoDate, PersonId, SegmentId, SourceId, Text200 } from "./primitives";
+import { CommitmentId, IsoDate, PersonId, SegmentId, SourceId, Text200 } from "./primitives";
 
 export const KeyCandidate = z.strictObject({
   keyId: z.string().regex(/^T\d-K\d{2}$/),
@@ -29,6 +29,7 @@ export const AnswerKey = z.strictObject({
     target: z.strictObject({ personId: PersonId.optional() }).optional(),
   })),
   updates: z.array(z.strictObject({ keyId: z.string(), segmentIds: z.array(SegmentId), commitmentRef: z.string(), kind: UpdateKind })),
+  duplicates: z.array(z.strictObject({ keyId: z.string(), commitmentId: CommitmentId })),
 });
 
 export type KeyCandidate = z.infer<typeof KeyCandidate>;

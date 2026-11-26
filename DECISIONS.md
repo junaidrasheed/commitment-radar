@@ -334,6 +334,20 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** pin Next 15 (older guides, more drift from what Vercel builds by default).
 - **Consequences:** `specs/12` §4, `specs/18` §1–2 and `specs/11` §5/§10 updated.
 
+## D-055 — Budget guard split; injection flag matched by span ID in notes
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (asked while finishing `specs/13`)
+- **Context:** (1) `specs/13` §12 made `budget.ts` server-only, but the browser runner computes `allowedCalls` from the same caps (`specs/12` §4–5). (2) `specs/13` §7 marked observations as injections "matched by span", but `injectionSuspected` is one boolean per source and `notes` is free text that the prompts never asked to name spans.
+- **Decision:** (1) `lib/engines/budget.ts` is isomorphic (caps and the `allowedCalls` formula); `lib/server/budget.ts` is server-only (env lowering, server checks). (2) Discovery and Classification name suspicious span IDs in `notes` (e.g. "SP-007: suspected injection"); an observation gets `injection: true` when `injectionSuspected` is true and its span ID appears in either agent's notes.
+- **Alternatives:** (1) duplicate the caps in the runner. (2) a structured `injectionSpanIds` field; mark every `unclear` observation when injection is suspected.
+- **Consequences:** `specs/13` §7 and §12, `specs/14` §2.2–2.3 and `specs/12` §3 updated.
+
+## D-056 — Answer key records expected duplicates
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner
+- **Context:** `specs/16` §2 reports `duplicateDetected`, but the answer key had no field saying which key candidate duplicates which commitment.
+- **Decision:** `AnswerKey.duplicates: { keyId, commitmentId }[]`; T3 lists T3-K02 → C-06. The matcher reports detection as defined in `specs/16` §2.
+- **Alternatives:** always report null.
+- **Consequences:** `specs/11` §10, `specs/16` §2, `docs/DATASET.md` §7 and the T3 key updated; detection is reported, not scored.
+
 ---
 
 ## Open decisions

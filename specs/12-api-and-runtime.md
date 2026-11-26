@@ -67,7 +67,7 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 
 ## 3. Verified step outputs (server post-check results; added to `specs/11` §5a)
 - `PlanResult = { plan: ExtractionPlan (validated), defaulted: boolean, droppedEntries: string[] }`
-- `VerifiedSpan = DiscoveredSpan & { evidence: Evidence }` — `DiscoveryResult = { spans: VerifiedSpan[], injectionSuspected, notes }`
+- `VerifiedSpan = DiscoveredSpan & { evidence: Evidence }` (Discovery `notes` are kept: `assemble` reads span IDs from them for the injection flag, `specs/13` §7) — `DiscoveryResult = { spans: VerifiedSpan[], injectionSuspected, notes }`
 - `ClassifiedSpanResult = ClassifiedSpan with condition/trigger/acceptance carrying full `Evidence` (offsets computed), and `isCandidate` replaced by the deterministic rule's value` — `ClassificationResult = { spans: ClassifiedSpanResult[], updateProposals: UpdateProposal-shaped drafts with Evidence, corrections: { spanId, field, from, to }[], notes }`
 - `ContextResult = { facts: ContextFact[] (citations verified) , notes }`
 - `OwnershipResult = { items: (OwnerItem & { evidence: Evidence | null })[], notes }` — ambiguity enforced (`specs/13` §4)
