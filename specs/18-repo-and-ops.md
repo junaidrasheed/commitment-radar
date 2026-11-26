@@ -43,6 +43,7 @@ Server-only modules start with `import "server-only"`.
 | `test` | `vitest run` |
 | `e2e` | `playwright test` |
 | `data` | `tsx scripts/build-data.ts` — builds `data/datasets/kestrel` from the authored transcript/artifact sources, computes segments and checksums |
+| `prompts` | `tsx scripts/gen-prompts.ts` — regenerates `lib/agents/prompts/**` verbatim from `specs/14`; a unit test fails if they drift |
 | `seed` | `tsx scripts/seed.ts` — builds `data/seed/seed.json` from `seed-base.json` plus the T2 candidates/observations in `rec-wf1-t2` |
 | `eval` | `tsx --env-file=.env.local scripts/eval.ts` (spends budget) |
 | `record` | `tsx --env-file=.env.local scripts/record-run.ts` (spends budget) |

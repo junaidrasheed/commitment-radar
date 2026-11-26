@@ -14,7 +14,8 @@
     "check:secrets": "tsx scripts/check-secrets.ts",
     "check:prompts": "tsx scripts/check-prompts.ts",
     "check:data": "tsx scripts/build-data.ts --check",
-    "check": "npm run typecheck && npm run lint && npm run test && npm run check:secrets && npm run check:prompts && npm run check:data"
+    "check": "npm run typecheck && npm run lint && npm run test && npm run check:secrets && npm run check:prompts && npm run check:data",
+    "prompts": "tsx scripts/gen-prompts.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",

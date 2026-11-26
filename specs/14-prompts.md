@@ -1,6 +1,6 @@
 # SPEC-14 — Agent prompts
 
-Status: **Implementation spec v1 (2026-11-25).** Prompt text goes into `lib/agents/<agent>.ts` word for word; change it here first. Contracts (tools, caps, post-checks) are in `specs/10`; output shapes in `specs/11` §5; runtime in `specs/12` §8. Prompt version: `p1`; bump on any change (recorded in `run_header` and eval reports). Final wording may be tuned after the Friday model probe; tuning must not add dataset content (§0).
+Status: **Implementation spec v1 (2026-11-25).** Prompt text goes into `lib/agents/<agent>.ts` word for word; change it here first. Contracts (tools, caps, post-checks) are in `specs/10`; output shapes in `specs/11` §5; runtime in `specs/12` §8. Prompt version: `p2` (`p1` → `p2`: injection span IDs in notes, D-055); bump on any change (recorded in `run_header` and eval reports). Final wording may be tuned after the Friday model probe; tuning must not add dataset content (§0).
 
 ## 0. Rules for prompt authors
 - No names, IDs, client/project names, dates or verbatim lines from `docs/DATASET.md` (check:prompts fails on any person/client/project name, any ID pattern from `specs/11` §1 except the `SpanId` format `SP-001`, which prompts must show, and any 6-word sequence from a transcript). Short fragments of the transcripts, deadline phrases used there, and artifact wording are also avoided by review.
