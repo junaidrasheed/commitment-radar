@@ -16,6 +16,10 @@ shared += `/** §1.3 with the generated tool list. */
 export const jsonProtocol = (toolList: string) => JSON_PROTOCOL_TEMPLATE.replace("<generated list with argument schemas>", toolList);
 /** §1.5 with the validation issues (≤ 600 chars). */
 export const repairMessage = (issues: string) => REPAIR_TEMPLATE.replace("<issues>", issues.slice(0, 600));
+/** §1.6 with the agent's generated output JSON Schema. */
+export const outputSchemaLine = (schema: string) => OUTPUT_SCHEMA_TEMPLATE.replace("<generated output schema>", schema);
+/** §1.7 naming the earlier call. */
+export const repeatCallReply = (callId: string) => REPEAT_CALL_TEMPLATE.replace("<callId>", callId);
 `;
 writeFileSync(join(OUT, "shared.ts"), shared);
 

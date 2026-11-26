@@ -391,6 +391,27 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** all Sonnet (~$0.45 per extraction run, ~40 judge runs of headroom); all Haiku (cheapest, weaker judgement on the hard cases).
 - **Consequences:** amends D-037 (allocation now in `specs/10` §4) and resolves O-009; O-010 narrows to probing tool calling and the cost header on Friday. `AGENTS.md`, `PLAN.md`, `ARCHITECTURE.md`, `docs/RULES_SNAPSHOT.md` (Q-2, Q-5 updates), `specs/12` §8, `specs/18` §5 and `.env.example` updated.
 
+## D-063 — Send each agent its exact output schema
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (chose "Send generated schema")
+- **Context:** the first real-model run (local qwen2.5:7b, D-061) on T1 found 0/5: Planner and Scout called their tools correctly but returned guessed key names (`speaker` for `speakerLabel`), invented `cue` values and wrong segment-ID formats, failed the repair retry and stopped the run. The prompts describe fields in words and `specs/14` said output must match "the stated schema", but no schema was ever sent. With a one-off budget (D-062) we cannot discover this kind of failure on the key.
+- **Decision:** the runtime appends `specs/14` §1.6 with the agent's output schema as compact JSON Schema generated from its zod schema (key names, enums, ID formats, required fields) to every system prompt. Prompt version `p3`. The ID-pattern rule of `specs/14` §0 applies to authored prompt text; generated schemas describe structure, not dataset values.
+- **Alternatives:** provider structured output (`response_format`), support through LiteLLM for Claude 5.5 and in Ollama unconfirmed; naming every field in each prompt (enums and formats easy to miss).
+- **Consequences:** a few hundred extra input tokens per call (≈ $0.002 per Sonnet call); `specs/12` §8 and `specs/14` §0, §1.6 updated.
+
+## D-064 — A malformed item is dropped, not the whole step
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (chose "Drop the item, keep going")
+- **Context:** with the schema sent (D-063), the second local T1 run passed Planner and Scout, then the Classifier returned one span with an empty title (not a commitment) and one with an omitted nullable date. Any schema error failed the whole step after one repair, so a single bad item ended the run.
+- **Decision:** after a schema failure the runtime validates each element of the output's top-level arrays on its own; invalid elements are item errors (repair once, then dropped with a visible `dropped` event, the existing item fallback). Only a wrong overall shape fails the step. Omitted nullable fields default to `null`; `ClassifiedSpan.title`/`action` may be empty when the span is not a candidate.
+- **Alternatives:** only relaxing those fields; keeping strict whole-step failure and testing with a larger local model.
+- **Consequences:** a weak answer costs an item, not a run. Dropped items are visible in the run view and count against recall in the eval. `specs/10` §1.4, `specs/11` §5 and `specs/12` §8 updated.
+
+## D-065 — Identical repeat tool calls are not re-run; one last chance after the tool budget
+- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner (chose "Dedupe + one last chance")
+- **Context:** the third local T1 run (after D-064) reached the Classifier, which called the same tool with identical arguments four times, hit its tool cap, asked for another tool after the budget message and failed with `TOOL_CAP` on both attempts.
+- **Decision:** an identical repeat call in the same step is answered with the repeat-call reply naming the earlier call ID, without running it or counting it. After the budget message, the first further tool request gets the last-chance reply; only a second one fails with `TOOL_CAP`. Prompt text in `specs/14` §1.7–§1.8 (still `p3`). Everything stays within the step's call cap, so cost cannot grow.
+- **Alternatives:** dedupe only; keeping the strict behaviour.
+- **Consequences:** `specs/10` §1.3, `specs/12` §8, `specs/14` §1.7–§1.8 updated.
+
 ---
 
 ## Open decisions

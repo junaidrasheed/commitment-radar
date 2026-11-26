@@ -69,3 +69,18 @@ describe("temperature (specs/12 §8)", () => {
     expect(bodies[1]).toMatchObject({ model: "rejects-temperature", max_tokens: 10 });
   });
 });
+
+describe("output schema in the system prompt (specs/14 §1.6, D-063)", () => {
+  it("every agent's schema is generated, names its keys and stays compact", async () => {
+    const { AGENTS } = await import("@/lib/agents");
+    const { outputSchemaFor } = await import("@/lib/agents/runtime");
+    for (const a of AgentId.options) {
+      const t = outputSchemaFor(AGENTS[a]);
+      expect(t).toMatch(/^Your final output must be one JSON object/);
+      expect(t).not.toContain("<generated output schema>");
+      expect(t.length, a).toBeLessThan(9000);
+    }
+    expect(outputSchemaFor(AGENTS.discovery)).toContain('"speakerLabel"');
+    expect(outputSchemaFor(AGENTS.discovery)).toContain('"schedule_change"');
+  });
+});

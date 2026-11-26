@@ -8,6 +8,9 @@ export const SHARED_SECTIONS = {
   JSON_PROTOCOL_TEMPLATE: "1.3",
   BUDGET_MESSAGE: "1.4",
   REPAIR_TEMPLATE: "1.5",
+  OUTPUT_SCHEMA_TEMPLATE: "1.6",
+  REPEAT_CALL_TEMPLATE: "1.7",
+  LAST_CHANCE_MESSAGE: "1.8",
 } as const;
 
 export type PromptSpec = { version: string; shared: Record<keyof typeof SHARED_SECTIONS, string>; agents: Record<string, string> };

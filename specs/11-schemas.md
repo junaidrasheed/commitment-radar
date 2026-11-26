@@ -110,7 +110,7 @@ DemoClock       { base: IsoDateTime, offsetDays: int 0..30 }  // now = base + of
 ```
 
 ## 5. Agent outputs (`agents.ts`) — what each agent returns (before post-checks)
-Every `notes: Text600` field here also accepts `""` and defaults to `""` when omitted, so a missing note never costs a repair call.
+Every `notes: Text600` field here also accepts `""` and defaults to `""` when omitted, so a missing note never costs a repair call. Likewise every nullable field (`T | null`) here defaults to `null` when omitted (D-064). `ClassifiedSpan.title` and `.action` may be `""` when `isCandidate` is false and must be non-empty when it is true.
 ```
 ExtractionPlan     { checks: Check[], contextQuestions: { phrase: Text200, segmentId: SegmentId, why: Text200 }[] (≤ 5),
                      participantsToResolve: string[] (≤ 10), notes: Text600, reason: Text200 }

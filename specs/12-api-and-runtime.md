@@ -150,14 +150,19 @@ Runs that end `failed` or `cancelled` apply nothing except the run record (parti
 - **Tool mode:** `AGENT_TOOL_MODE` = `native` | `json`; default `auto` = try native on the first call; if the gateway returns 400 mentioning tools/functions, switch to `json` for the rest of the step and emit a `note`. The chosen mode is recorded in `run_header`/health.
 - **Loop:**
   ```
-  messages = [system(preamble + agentPrompt + (json ? jsonProtocol : "")), user(renderInput(input))]
+  messages = [system(preamble + agentPrompt + outputSchema + (json ? jsonProtocol : "")), user(renderInput(input))]
+  # outputSchema = specs/14 §1.6 with the agent's output schema as compact JSON Schema (z.toJSONSchema), D-063
   for call in 1..stepCap:
     res = llm(messages, tools if native)                 → emit llm_call (tokens, cost if the gateway reports it)
     if res requests a tool:
-      if toolCalls == toolCap: append budgetMessage; continue   (a further tool request ⇒ TOOL_CAP)
+      if toolCalls == toolCap: append budgetMessage; continue   (a further tool request ⇒ refused once with the
+                                       last-chance reply, specs/14 §1.8; a second one ⇒ TOOL_CAP; D-065)
+      if the same tool + args already ran in this step: reply with specs/14 §1.7 (earlier callId); not run, not counted
       run tool (≤ 12 KB result, truncated with a note) → emit tool_called / tool_result; append; toolCalls++
     else:
-      parse JSON (strip code fences) → schema.safeParse → postCheck(output, ctx, toolLedger) → { outputErrors, itemErrors }
+      parse JSON (strip code fences) → schema.safeParse; if it fails, validate each element of the top-level arrays on its own:
+        invalid elements become itemErrors and are removed; if the rest now passes, continue, else outputErrors (D-064)
+      → postCheck(output, ctx, toolLedger) → { outputErrors, itemErrors }
       no errors → emit output; return
       first time with errors → emit validation_failed; append repair message listing both kinds (≤ 600 chars); continue
       second time: outputErrors (schema failure, wrong overall shape) → step_failed OUTPUT_INVALID

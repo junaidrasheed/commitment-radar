@@ -5,8 +5,56 @@ import { appError, type AppError, type RunEvent, type ToolMode } from "@/lib/sch
 import { runTool, serialiseResult, toolList, toolSpecs, type LedgerEntry } from "@/lib/tools/registry";
 import type { ToolContext } from "@/lib/tools/types";
 import { LlmError, type ChatMessage, type LlmClient, type LlmResponse } from "./llm";
-import { AGENT_PROMPTS, BUDGET_MESSAGE, jsonProtocol, PREAMBLE, repairMessage, UNTRUSTED_DATA_LINE } from "./prompts";
-import type { AgentDef, ItemError } from "./types";
+import { AGENT_PROMPTS, BUDGET_MESSAGE, jsonProtocol, LAST_CHANCE_MESSAGE, outputSchemaLine, PREAMBLE, repairMessage, repeatCallReply, UNTRUSTED_DATA_LINE } from "./prompts";
+import type { AgentDef, AnyAgentDef, ItemError } from "./types";
+
+/** Strip optional/nullable/default/pipe wrappers to reach the underlying schema. */
+function unwrap(s: z.ZodType): z.ZodType {
+  let x: z.ZodType = s;
+  for (;;) {
+    if (x instanceof z.ZodDefault || x instanceof z.ZodOptional || x instanceof z.ZodNullable) x = x.unwrap() as z.ZodType;
+    else if (x instanceof z.ZodPipe) x = x.in as z.ZodType;
+    else return x;
+  }
+}
+
+/**
+ * D-064: validate each element of the output's top-level arrays on its own and remove the invalid ones.
+ * Returns null when the output isn't an object or nothing was removed.
+ */
+export function salvageItems(schema: z.ZodType, raw: unknown): { value: Record<string, unknown>; dropped: ItemError[] } | null {
+  const obj = unwrap(schema);
+  if (!(obj instanceof z.ZodObject) || !raw || typeof raw !== "object" || Array.isArray(raw)) return null;
+  const value: Record<string, unknown> = { ...(raw as Record<string, unknown>) };
+  const dropped: ItemError[] = [];
+  for (const [key, field] of Object.entries(obj.shape as Record<string, z.ZodType>)) {
+    const arr = unwrap(field);
+    const items = value[key];
+    if (!(arr instanceof z.ZodArray) || !Array.isArray(items)) continue;
+    value[key] = items.filter((item, i) => {
+      const r = (arr.element as z.ZodType).safeParse(item);
+      if (r.success) return true;
+      const id = item && typeof item === "object" ? ((item as Record<string, unknown>).spanId ?? (item as Record<string, unknown>).candidateId) : undefined;
+      const issue = r.error.issues[0];
+      dropped.push({ itemRef: typeof id === "string" ? id : `${key}[${i}]`, reason: issue ? `${issue.path.join(".") || "item"}: ${issue.message}` : "invalid item" });
+      return false;
+    });
+  }
+  return dropped.length ? { value, dropped } : null;
+}
+
+/** specs/14 §1.6 (D-063): the agent's exact output schema as compact JSON Schema, generated once per agent. */
+const schemaText = new Map<string, string>();
+export function outputSchemaFor(def: AnyAgentDef): string {
+  let t = schemaText.get(def.id);
+  if (t === undefined) {
+    const { $schema: _drop, ...schema } = z.toJSONSchema(def.output, { io: "input", unrepresentable: "any" }) as Record<string, unknown>;
+    void _drop;
+    t = outputSchemaLine(JSON.stringify(schema));
+    schemaText.set(def.id, t);
+  }
+  return t;
+}
 
 type Body<E> = E extends RunEvent ? Omit<E, "runId" | "stepId" | "t" | "seq"> : never;
 export type EmitBody = Body<RunEvent>;
@@ -51,6 +99,13 @@ function summariseResult(entry: LedgerEntry): string {
   return summary(String(r));
 }
 
+/** Stable JSON for comparing tool arguments regardless of key order. */
+function canonical(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+  if (v && typeof v === "object") return `{${Object.keys(v).sort().map((k) => `${JSON.stringify(k)}:${canonical((v as Record<string, unknown>)[k])}`).join(",")}}`;
+  return JSON.stringify(v);
+}
+
 const defaultSleep = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 
 export async function runAgent<I, O, R>(def: AgentDef<I, O, R>, o: RunAgentOptions<I>): Promise<RunAgentResult<R>> {
@@ -60,13 +115,16 @@ export async function runAgent<I, O, R>(def: AgentDef<I, O, R>, o: RunAgentOptio
   let llmCalls = 0;
   let toolCalls = 0;
   let budgetSent = false;
+  let lastChanceSent = false;
   let repaired = false;
+  /** D-065: tool + canonical args → the call ID that already ran in this step. */
+  const seen = new Map<string, string>();
   const ledger: LedgerEntry[] = [];
   const fail = (code: AppError["code"], message?: string): never => {
     throw new StepFailure(appError(code, message), llmCalls, toolCalls);
   };
 
-  const system = () => [PREAMBLE, AGENT_PROMPTS[def.id], mode === "json" ? jsonProtocol(toolList(def.tools)) : ""].filter(Boolean).join("\n\n");
+  const system = () => [PREAMBLE, AGENT_PROMPTS[def.id], outputSchemaFor(def), mode === "json" ? jsonProtocol(toolList(def.tools)) : ""].filter(Boolean).join("\n\n");
   const messages: ChatMessage[] = [
     { role: "system", content: system() },
     { role: "user", content: `${UNTRUSTED_DATA_LINE}\n\n${def.render({ input: o.input, ctx: o.ctx })}` },
@@ -121,15 +179,21 @@ export async function runAgent<I, O, R>(def: AgentDef<I, O, R>, o: RunAgentOptio
 
   /** Validate a final answer. Returns the result to emit, or null after asking for a repair. */
   function finish(raw: unknown): R | null {
-    const parsed = def.output.safeParse(raw);
+    let parsed = def.output.safeParse(raw);
     let outputErrors: string[] = [];
     let itemErrors: ItemError[] = [];
     let result: R | undefined;
+    // D-064: a malformed array item is an item error; only a wrong overall shape is an output error.
+    if (!parsed.success) {
+      const s = salvageItems(def.output, raw);
+      const again = s ? def.output.safeParse(s.value) : null;
+      if (s && again?.success) { parsed = again; itemErrors = s.dropped; }
+    }
     if (!parsed.success) outputErrors = [z.prettifyError(parsed.error)];
     else {
       const pc = def.postCheck(parsed.data, { input: o.input, ctx: o.ctx, ledger });
       outputErrors = pc.outputErrors;
-      itemErrors = pc.itemErrors;
+      itemErrors = [...itemErrors, ...pc.itemErrors];
       result = pc.result;
       for (const n of pc.notes ?? []) o.emit({ type: "note", message: summary(n) });
     }
@@ -175,14 +239,34 @@ export async function runAgent<I, O, R>(def: AgentDef<I, O, R>, o: RunAgentOptio
     }
 
     if (toolRequests.length) {
-      if (budgetSent) fail("TOOL_CAP");
+      const reply = (id: string, text: string) => {
+        if (mode === "native") messages.push({ role: "tool", tool_call_id: id, content: JSON.stringify({ note: text }) });
+        else messages.push({ role: "user", content: JSON.stringify({ tool_result: { note: text } }) });
+      };
+      if (budgetSent) {
+        // D-065: one last chance to answer; a second tool request after the budget message fails the step.
+        if (lastChanceSent) fail("TOOL_CAP");
+        lastChanceSent = true;
+        for (const t of toolRequests) reply(t.id, LAST_CHANCE_MESSAGE);
+        if (mode === "json") messages.push({ role: "user", content: LAST_CHANCE_MESSAGE });
+        o.emit({ type: "note", message: "Tool budget already used; asked the agent for its final answer" });
+        continue;
+      }
       for (const t of toolRequests) {
+        const key = `${t.name}:${canonical(t.args)}`;
+        const earlier = seen.get(key);
+        if (earlier) {
+          reply(t.id, repeatCallReply(earlier));
+          o.emit({ type: "note", message: summary(`Repeated ${t.name} call not re-run (same as ${earlier})`) });
+          continue;
+        }
         if (toolCalls >= def.toolCap) {
           const refused = JSON.stringify({ error: { code: "BAD_ARGS", message: "Tool budget reached" } });
           if (mode === "native") messages.push({ role: "tool", tool_call_id: t.id, content: refused });
           continue;
         }
         const r = execTool(t.name, t.args);
+        seen.set(key, r.callId);
         if (mode === "native") messages.push({ role: "tool", tool_call_id: t.id, content: r.content });
         else messages.push({ role: "user", content: JSON.stringify({ tool_result: JSON.parse(r.content) }) });
       }

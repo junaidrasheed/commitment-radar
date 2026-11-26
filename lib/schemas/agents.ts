@@ -37,21 +37,24 @@ export const DiscoveryOutput = z.strictObject({
 export const ClassifiedSpan = z.strictObject({
   spanId: SpanId,
   speechAct: SpeechAct,
-  condition: z.strictObject({ text: Text200, segmentId: SegmentId, quote: z.string().min(1), date: IsoDate.nullable() }).nullable(),
-  trigger: z.strictObject({ text: Text200, segmentId: SegmentId, quote: z.string().min(1) }).nullable(),
-  acceptance: z.strictObject({ status: AcceptanceStatus, segmentId: SegmentId.nullable(), quote: z.string().nullable() }),
+  condition: z.strictObject({ text: Text200, segmentId: SegmentId, quote: z.string().min(1), date: IsoDate.nullable().default(null) }).nullable().default(null),
+  trigger: z.strictObject({ text: Text200, segmentId: SegmentId, quote: z.string().min(1) }).nullable().default(null),
+  acceptance: z.strictObject({ status: AcceptanceStatus, segmentId: SegmentId.nullable().default(null), quote: z.string().nullable().default(null) }),
   isCandidate: z.boolean(),
-  title: Text80,
-  action: Text200,
+  // Empty is allowed for non-candidates (D-064); candidates need both.
+  title: z.union([Text80, z.literal("")]).default(""),
+  action: z.union([Text200, z.literal("")]).default(""),
   proposedCriteria: z.array(Text200).max(3),
   certainty: Certainty,
   reason: Text200,
-}).refine((s) => (s.isCandidate ? s.proposedCriteria.length >= 1 : s.proposedCriteria.length === 0), "proposedCriteria: 1–3 if isCandidate, else none");
+})
+  .refine((s) => (s.isCandidate ? s.proposedCriteria.length >= 1 : s.proposedCriteria.length === 0), "proposedCriteria: 1–3 if isCandidate, else none")
+  .refine((s) => !s.isCandidate || (s.title !== "" && s.action !== ""), "title and action are required when isCandidate is true");
 export const UpdateProposalDraft = z.strictObject({
   commitmentId: CommitmentId,
   kind: UpdateKind,
   proposedChange: Text200,
-  newDeadlinePhrase: z.string().nullable(),
+  newDeadlinePhrase: z.string().nullable().default(null),
   segmentId: SegmentId,
   quote: z.string().min(1),
 });
@@ -63,7 +66,7 @@ export const ClassificationOutput = z.strictObject({
 
 export const ContextFact = z.strictObject({
   question: Text200,
-  answer: Text200.nullable(),
+  answer: Text200.nullable().default(null),
   citations: z.array(z.union([
     z.strictObject({ sourceId: SourceId, segmentId: SegmentId, quote: z.string().min(1) }),
     z.strictObject({ commitmentId: CommitmentId }),
@@ -74,26 +77,26 @@ export const ContextOutput = z.strictObject({ facts: z.array(ContextFact), notes
 
 export const OwnerItem = z.strictObject({
   spanId: SpanId,
-  owner: z.strictObject({ personId: PersonId.nullable(), teamId: TeamId.nullable() }),
-  basis: OwnerBasis.nullable(),
-  segmentId: SegmentId.nullable(),
-  quote: z.string().nullable(),
+  owner: z.strictObject({ personId: PersonId.nullable().default(null), teamId: TeamId.nullable().default(null) }),
+  basis: OwnerBasis.nullable().default(null),
+  segmentId: SegmentId.nullable().default(null),
+  quote: z.string().nullable().default(null),
   certainty: Certainty,
   ambiguousBetween: z.array(PersonId),
-  counterpartyPersonId: PersonId.nullable(),
+  counterpartyPersonId: PersonId.nullable().default(null),
   owedBy: OwedBy,
-  unresolvedReason: Text200.nullable(),
+  unresolvedReason: Text200.nullable().default(null),
 });
 export const OwnershipOutput = z.strictObject({ items: z.array(OwnerItem), notes });
 
 export const DeadlineItem = z.strictObject({
   spanId: SpanId,
-  phrase: z.string().nullable(),
-  resolveCallId: z.string().nullable(),
-  segmentId: SegmentId.nullable(),
-  quote: z.string().nullable(),
+  phrase: z.string().nullable().default(null),
+  resolveCallId: z.string().nullable().default(null),
+  segmentId: SegmentId.nullable().default(null),
+  quote: z.string().nullable().default(null),
   isMeetingDateNotDeadline: z.boolean(),
-  unresolvedReason: Text200.nullable(),
+  unresolvedReason: Text200.nullable().default(null),
 });
 export const DeadlineOutput = z.strictObject({ items: z.array(DeadlineItem), notes });
 

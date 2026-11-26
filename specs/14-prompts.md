@@ -1,12 +1,12 @@
 # SPEC-14 — Agent prompts
 
-Status: **Implementation spec v1 (2026-11-25).** Prompt text goes into `lib/agents/<agent>.ts` word for word; change it here first. Contracts (tools, caps, post-checks) are in `specs/10`; output shapes in `specs/11` §5; runtime in `specs/12` §8. Prompt version: `p2` (`p1` → `p2`: injection span IDs in notes, D-055); bump on any change (recorded in `run_header` and eval reports). Final wording may be tuned after the Friday model probe; tuning must not add dataset content (§0).
+Status: **Implementation spec v1 (2026-11-25).** Prompt text goes into `lib/agents/<agent>.ts` word for word; change it here first. Contracts (tools, caps, post-checks) are in `specs/10`; output shapes in `specs/11` §5; runtime in `specs/12` §8. Prompt version: `p3` (`p1` → `p2`: injection span IDs in notes, D-055; `p2` → `p3`: generated output schema appended, §1.6, D-063; repeat-call and last-chance replies, §1.7–§1.8, D-065); bump on any change (recorded in `run_header` and eval reports). Final wording may be tuned after the Friday model probe; tuning must not add dataset content (§0).
 
 ## 0. Rules for prompt authors
 - No names, IDs, client/project names, dates or verbatim lines from `docs/DATASET.md` (check:prompts fails on any person/client/project name, any ID pattern from `specs/11` §1 except the `SpanId` format `SP-001`, which prompts must show, and any 6-word sequence from a transcript). Short fragments of the transcripts, deadline phrases used there, and artifact wording are also avoided by review.
 - Generic examples only (they must not resemble the planted lines).
 - Prompts describe behaviour; the code enforces it (post-checks), so prompts never rely on the model alone for safety.
-- Output is JSON matching the stated schema; prompts show the field list, not a filled example from the dataset.
+- Output is JSON matching the stated schema; prompts show the field list, not a filled example from the dataset. The exact schema is appended by the runtime (§1.6), generated from the agent's output schema; it may contain ID *format* patterns (structure, not dataset values), so the ID-pattern rule above applies to the authored text only (D-063).
 
 ## 1. Shared pieces
 
@@ -34,6 +34,15 @@ Inputs are rendered as `<data kind="segments" source="<id>">…one line per segm
 
 ### 1.5 Repair message
 > Your output failed validation: <issues>. Return the corrected JSON only.
+
+### 1.6 Output schema (appended to every system prompt)
+> Your final output must be one JSON object that matches this JSON Schema exactly: use these key names, only the allowed values, the ID formats shown, and include every required field. <generated output schema>
+
+### 1.7 Repeat-call reply (instead of re-running an identical tool call)
+> You already have this result from call <callId>. Use it, or return your final output.
+
+### 1.8 Last-chance reply (a tool request after the budget message)
+> No more tool calls are available. Return your final output now as JSON, marking anything you could not check as unresolved.
 
 ## 2. Agent prompts
 
