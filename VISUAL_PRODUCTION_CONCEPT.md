@@ -52,20 +52,25 @@ A dark theme can be considered later, but the primary competition experience sho
 
 ## Color palette
 
-| Purpose | Color direction | Suggested value |
+Updated 2026-11-27 (D-086, owner: "the design is looking pale and AI Slop"; chose the Operations direction). The earlier indigo/violet-on-cool-grey palette read as generic AI styling. Exact tokens: `specs/15` §5.
+
+| Purpose | Color direction | Value |
 |---|---|---|
-| Primary | Deep midnight navy | `#17243A` |
-| Primary accent | Indigo | `#5368E8` |
-| Secondary accent | Soft violet | `#8170E8` |
-| Main background | Cool off-white | `#F6F7FB` |
+| Primary | Near-black | `#0B0D12` |
+| Signal (the one accent) | Burnt orange | `#C2410C` |
+| Agent-made content | Violet, sparingly | `#6D5BD0` |
+| Sidebar | Near-black | `#0E1116` |
+| Main background | Neutral grey | `#F4F4F5` |
 | Surface | White | `#FFFFFF` |
-| Primary text | Deep slate | `#202A3B` |
-| Secondary text | Muted slate | `#788397` |
-| Borders | Subtle blue-grey | `#E6E9F0` |
-| Success | Emerald | `#168A68` |
-| Warning | Amber | `#D99726` |
-| Critical | Coral red | `#D95360` |
-| Informational | Blue | `#3983D6` |
+| Primary text | Zinc 900 | `#18181B` |
+| Secondary text | Zinc 600 | `#52525B` |
+| Borders | Zinc 200 | `#E4E4E7` |
+| Success | Green | `#16A34A` |
+| Warning | Amber | `#D97706` |
+| Critical | Red | `#DC2626` |
+| Informational | Blue | `#2563EB` |
+
+The signal colour is used only for the primary action on a view, links, selection and the review-queue count, so it always means "act here".
 
 Status colors must be consistent across charts, badges, timelines and commitment records.
 
@@ -73,12 +78,7 @@ Do not use colors as the only way of communicating status. Always combine them w
 
 ## Typography
 
-Use a modern sans-serif typeface.
-
-Recommended:
-- Inter
-- Geist Sans
-- Manrope
+Use Geist (with Geist Mono for IDs, ticket keys and tool calls), D-086.
 
 Suggested hierarchy:
 

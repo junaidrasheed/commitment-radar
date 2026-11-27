@@ -28,7 +28,7 @@ export function ActivityScreen({ catalogue }: { catalogue: AgentCatalogue }) {
       {runs.length === 0 && <div className="mb-6"><AgentGraph catalogue={catalogue} /></div>}
       {runs.length === 0 && <Empty>No runs yet in this browser. Watch a recorded run below or process a meeting from Sources.</Empty>}
       {runs.length > 0 && (
-        <div className="mb-6 overflow-x-auto rounded-[12px] border border-border bg-surface">
+        <div className="mb-6 overflow-x-auto rounded-[8px] border border-border bg-surface">
           <table className="w-full text-[13px]">
             <thead className="bg-bg text-left text-[12px] text-muted-text"><tr><th className="px-3 py-2 font-medium">Workflow</th><th className="px-3 py-2 font-medium">Subject</th><th className="px-3 py-2 font-medium">Mode</th><th className="px-3 py-2 font-medium">Status</th><th className="px-3 py-2 font-medium">Steps</th><th className="px-3 py-2 font-medium">Model calls</th></tr></thead>
             <tbody className="divide-y divide-border">

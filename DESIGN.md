@@ -96,9 +96,9 @@ A short overlay/panel: what the product does (2 sentences), a 5-step path (watch
 
 ## 5. Visual direction
 `VISUAL_PRODUCTION_CONCEPT.md` is the primary visual reference (AGENTS.md §0); exact tokens are in `specs/15` §5.
-- Professional enterprise SaaS; light-first; deep navy primary with an indigo accent and a soft violet secondary accent used sparingly.
-- Inter (or Geist Sans) type; compact hierarchy (page 26–30 px, section 16–19 px, body 13–14 px, tables 13 px, metadata 11–12 px); tabular numerals for dates and counts.
-- 8 px spacing system; 8–12 px corner radius; subtle borders and restrained shadows.
+- Operations style (D-086): crisp, high-contrast enterprise software; light work area with a near-black sidebar; neutral greys; one burnt-orange signal colour reserved for the primary action, links, selection and the review count; violet only for agent-made content.
+- Geist type with Geist Mono for IDs; compact hierarchy (page 26–30 px, section 16–19 px, body 13–14 px, tables 13 px, metadata 11–12 px); tabular numerals for dates and counts.
+- 8 px spacing system; 6–8 px corner radius; 1 px borders; no shadows on cards.
 - Commitment detail opens in a right-side drawer on desktop; the review queue is a two-column list + detail layout.
 - Status chips always text + icon + colour (never colour alone).
 - Evidence quotes visually distinct (quote styling with highlighted span).

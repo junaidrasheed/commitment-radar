@@ -98,7 +98,7 @@ export function CandidateCard({ c }: { c: Candidate }) {
   const by = (a: AgentId) => agents.includes(a) && <span className="ml-1.5 normal-case tracking-normal text-muted-text">· by <AgentName agent={a} className="text-text" /></span>;
 
   return (
-    <article data-testid={`cand-${c.id}`} className="space-y-4 rounded-[12px] border border-border bg-surface p-4">
+    <article data-testid={`cand-${c.id}`} className="space-y-4 rounded-[8px] border border-border bg-surface p-4">
       <header className="flex flex-wrap items-start justify-between gap-2">
         <div>
           <h2 className="text-[17px] font-semibold">{c.title}</h2>

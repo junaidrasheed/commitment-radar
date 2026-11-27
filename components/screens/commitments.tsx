@@ -56,14 +56,14 @@ export function CommitmentsScreen({ openId }: { openId?: string }) {
         <select aria-label="Risk" className={sel} value={f.risk} onChange={(e) => setFilter("risk", e.target.value)}><option value="">Any risk</option><option value="high">High risk</option><option value="medium">At risk</option><option value="low">Watch</option></select>
       </div>
       {metric && METRIC_LABEL[metric] && (
-        <div data-testid="metric-banner" className="mb-3 flex items-center justify-between rounded-[8px] border border-accent/30 bg-accent-soft px-3 py-2 text-[13px]">
+        <div data-testid="metric-banner" className="mb-3 flex items-center justify-between rounded-[8px] border border-border bg-surface px-3 py-2 text-[13px]">
           <span>Showing: <strong>{METRIC_LABEL[metric]}</strong> ({rows.length})</span>
           <Button variant="ghost" onClick={() => setFilter("metric", "")}>Show all</Button>
         </div>
       )}
       {rows.length === 0 ? <Empty>No commitments match these filters.</Empty> : (
         <>
-          <table data-testid="commit-table" className="hidden w-full overflow-hidden rounded-[12px] border border-border bg-surface text-[13px] lg:table">
+          <table data-testid="commit-table" className="hidden w-full overflow-hidden rounded-[8px] border border-border bg-surface text-[13px] lg:table">
             <thead className="bg-bg text-left text-[12px] text-muted-text">
               <tr><th className="px-3 py-2 font-medium">Commitment</th><th className="px-3 py-2 font-medium">Owner</th><th className="px-3 py-2 font-medium">Project / client</th><th className="px-3 py-2 font-medium">Due</th><th className="px-3 py-2 font-medium">State</th><th className="px-3 py-2 font-medium">Risk</th><th className="px-3 py-2 font-medium">Source</th></tr>
             </thead>
@@ -224,7 +224,7 @@ function CommitmentDetail({ c }: { c: Commitment }) {
       </Card>
 
       {runs.length > 0 && (
-        <details className="rounded-[12px] border border-border bg-surface p-4"><summary className="cursor-pointer text-[15px] font-semibold">Agent runs</summary>
+        <details className="rounded-[8px] border border-border bg-surface p-4"><summary className="cursor-pointer text-[15px] font-semibold">Agent runs</summary>
           <ul className="mt-2 text-[13px]">{runs.map((x) => <li key={x.id}><Link className="text-accent-text underline" href={`/activity/${x.id}`}>{x.mode === "recorded" ? "Recorded" : "Live"} verification · {x.status}</Link></li>)}</ul>
         </details>
       )}

@@ -68,7 +68,7 @@ function MeetingRow({ src, onLeave }: { src: Source; onLeave: () => void }) {
     workflow: "extraction", sourceId: src.id, projectId: src.projectId, workspaceId: "ws-kestrel", timezone: src.timezone,
     projectCommitments: s.eff.commitments.filter((c) => c.projectId === src.projectId),
   }));
-  const linkCls = "inline-flex min-h-8 items-center rounded-[8px] border px-3 py-1.5 text-[13px] font-medium";
+  const linkCls = "inline-flex min-h-8 items-center rounded-[6px] border px-3 py-1.5 text-[13px] font-medium";
   return (
     <li className="flex flex-wrap items-center justify-between gap-2 py-2.5">
       <div className="min-w-0">
@@ -78,7 +78,7 @@ function MeetingRow({ src, onLeave }: { src: Source; onLeave: () => void }) {
       <div className="flex flex-wrap gap-2">
         {ownRun ? (
           <>
-            <Link href={`/activity/${ownRun.id}?replay=1`} onClick={onLeave} className={`${linkCls} border-primary bg-primary text-white hover:bg-primary/90`}>Watch your run</Link>
+            <Link href={`/activity/${ownRun.id}?replay=1`} onClick={onLeave} className={`${linkCls} border-signal bg-signal text-white hover:bg-signal-hover`}>Watch your run</Link>
             <Link href={`/sources/${src.id}`} onClick={onLeave} className={`${linkCls} border-border bg-surface hover:bg-bg`}>Run live again</Link>
           </>
         ) : (

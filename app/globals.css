@@ -2,32 +2,43 @@
 
 /* specs/15 §5 — tokens (light mode only). Base shades for fills/icons/borders; -text shades for text (≥ 4.5:1). */
 :root {
-  --primary: #17243a;
-  --accent: #5368e8;
-  --accent-text: #4357d6;
-  --accent-soft: rgb(83 104 232 / 0.1);
-  --violet: #8170e8;
-  --violet-text: #6553d6;
-  --bg: #f6f7fb;
+  /* D-086 Operations: near-black, zinc greys, one burnt-orange signal colour. */
+  --primary: #0b0d12;
+  --signal: #c2410c;
+  --signal-hover: #9a3412;
+  --accent: #c2410c;
+  --accent-text: #c2410c;
+  --accent-soft: rgb(194 65 12 / 0.08);
+  --violet: #6d5bd0;
+  --violet-text: #5b4bc4;
+  --bg: #f4f4f5;
   --surface: #ffffff;
-  --text: #202a3b;
-  --muted: #788397;
-  --muted-text: #5e687a;
-  --border: #e6e9f0;
-  --success: #168a68;
-  --success-text: #12755a;
-  --warning: #d99726;
-  --warning-text: #8a5a08;
-  --critical: #d95360;
-  --critical-text: #b83a47;
-  --info: #3983d6;
-  --info-text: #2a68b3;
-  --evidence: #fff4c2;
-  --quote-bg: #faf8f2;
+  --text: #18181b;
+  --muted: #71717a;
+  --muted-text: #52525b;
+  --border: #e4e4e7;
+  --sidebar: #0e1116;
+  --sidebar-text: #a1a1aa;
+  --sidebar-active: #1f232b;
+  --success: #16a34a;
+  --success-text: #15803d;
+  --warning: #d97706;
+  --warning-text: #92400e;
+  --critical: #dc2626;
+  --critical-text: #b91c1c;
+  --info: #2563eb;
+  --info-text: #1d4ed8;
+  --evidence: #fef3c7;
+  --quote-bg: #fafafa;
 }
 
 @theme inline {
   --color-primary: var(--primary);
+  --color-signal: var(--signal);
+  --color-signal-hover: var(--signal-hover);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-text: var(--sidebar-text);
+  --color-sidebar-active: var(--sidebar-active);
   --color-accent: var(--accent);
   --color-accent-text: var(--accent-text);
   --color-accent-soft: var(--accent-soft);
@@ -49,10 +60,10 @@
   --color-info-text: var(--info-text);
   --color-evidence: var(--evidence);
   --color-quote: var(--quote-bg);
-  --font-sans: var(--font-inter);
+  --font-sans: var(--font-geist);
   --font-mono: var(--font-mono-face);
-  --radius-control: 8px;
-  --radius-card: 12px;
+  --radius-control: 6px;
+  --radius-card: 8px;
 }
 
 html {
@@ -61,7 +72,7 @@ html {
 body {
   background: var(--bg);
   color: var(--text);
-  font-family: var(--font-inter), system-ui, sans-serif;
+  font-family: var(--font-geist), system-ui, sans-serif;
   font-size: 14px;
   line-height: 1.5;
   font-variant-numeric: tabular-nums;

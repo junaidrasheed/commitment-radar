@@ -47,7 +47,7 @@ export function OverviewScreen() {
     <>
       <PageHeader title="Operations overview" subtitle={<>Here&apos;s the current state of client commitments · {fmtClock(s.now)}</>} />
       {banner && (
-        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[12px] border border-accent/30 bg-accent-soft px-4 py-3">
+        <div className="mb-5 flex flex-wrap items-center gap-3 rounded-[8px] border border-border bg-surface px-4 py-3">
           <PlayCircle className="size-5 text-accent-text" aria-hidden />
           <p className="flex-1 text-[14px]">New here? Watch the agents process a client meeting.</p>
           <ReasonButton data-testid="cta-watch" variant="primary" reason={s.recordingBlocker("rec-wf1-t1")} onClick={() => void watch()}>Watch the recorded run</ReasonButton>
@@ -58,7 +58,7 @@ export function OverviewScreen() {
       <p data-testid="headline" className="mb-5 text-[19px] font-semibold">{s.metrics.headline}</p>
       <div className="mb-6 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
         {CARDS.map((m) => (
-          <Link key={m.key} href={m.href} data-testid={`metric-${m.key}`} className="group rounded-[12px] border border-border bg-surface p-3 hover:border-accent/40">
+          <Link key={m.key} href={m.href} data-testid={`metric-${m.key}`} className="group rounded-[8px] border border-border bg-surface p-3 hover:border-accent/40">
             <div className="flex items-center justify-between text-[12.5px] text-muted-text">
               {m.label}
               <span onClick={(e) => e.preventDefault()}><InfoTip label={`About ${m.label}`} content={<>{m.def}<br />{fmtClock(s.now)}</>} /></span>

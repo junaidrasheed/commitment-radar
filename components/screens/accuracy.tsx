@@ -38,7 +38,7 @@ function Report({ b }: { b: Extract<AccuracyBundle, { status: "recorded" }> }) {
     <>
       <p className="mb-3 text-[12.5px] text-muted-text">From eval report {b.report} · commit {b.commit} · model {b.model} · {b.date}</p>
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 xl:grid-cols-7">
-        {cards.map(([k, label, v]) => <div key={k} data-testid={`acc-${k}`} className="rounded-[12px] border border-border bg-surface p-3"><div className="text-[12.5px] text-muted-text">{label}</div><div className="text-[22px] font-semibold">{v}</div></div>)}
+        {cards.map(([k, label, v]) => <div key={k} data-testid={`acc-${k}`} className="rounded-[8px] border border-border bg-surface p-3"><div className="text-[12.5px] text-muted-text">{label}</div><div className="text-[22px] font-semibold">{v}</div></div>)}
       </div>
       <div className="space-y-4">
         {b.accuracy.sources.map((s) => (

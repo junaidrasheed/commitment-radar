@@ -100,7 +100,7 @@ function MeetingRows({ list }: { list: Source[] }) {
   const sources = list;
   return (
     <>
-      <div className="overflow-x-auto rounded-[12px] border border-border bg-surface">
+      <div className="overflow-x-auto rounded-[8px] border border-border bg-surface">
         <table className="w-full table-fixed text-[13px]">
           <colgroup><col className="w-[26%]" /><col className="w-[13%]" /><col className="w-[12%]" /><col className="w-[19%]" /><col className="w-[18%]" /><col className="w-[12%]" /></colgroup>
           <thead className="bg-bg text-left text-[12px] text-muted-text">
@@ -290,7 +290,7 @@ export function SourceDetail({ id }: { id: string }) {
       <PageHeader back={{ href: "/sources", label: "Sources" }} title={src.title} subtitle={<>{projectById(src.projectId)?.name} · {fmtDateTime(src.startedAt)} · {src.participants.map((p) => p.label).join(", ")} · <strong>{status(src)}</strong></>}
         actions={src.contextOnly ? <Chip>Baseline — tracked before the demo; searchable by agents, not processed again</Chip> : (
           <div data-testid="act-process" className="flex flex-wrap gap-2">
-            {ownRun && <Link data-testid="act-watch-own" href={`/activity/${ownRun.id}?replay=1`} className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-primary bg-primary px-3 py-1.5 text-[13px] font-medium text-white hover:bg-primary/90">Watch your run</Link>}
+            {ownRun && <Link data-testid="act-watch-own" href={`/activity/${ownRun.id}?replay=1`} className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-signal bg-signal px-3 py-1.5 text-[13px] font-medium text-white hover:bg-signal-hover">Watch your run</Link>}
             {rec && <ReasonButton variant={ownRun ? "secondary" : "primary"} reason={s.recordingBlocker(rec)} onClick={() => void watch()}>Watch recorded run</ReasonButton>}
             <ReasonButton variant={rec || ownRun ? "secondary" : "primary"} reason={s.liveBlocker()} onClick={() => (processed ? setConfirm(true) : void runLive())}>{ownRun ? "Run live again" : "Run live"}</ReasonButton>
           </div>

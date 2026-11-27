@@ -69,7 +69,7 @@ export function RiskChip({ level, count }: { level: Severity | null; count?: num
 type Variant = "primary" | "secondary" | "ghost" | "danger";
 export function Button({ variant = "secondary", className, ...p }: ButtonHTMLAttributes<HTMLButtonElement> & { variant?: Variant }) {
   const v: Record<Variant, string> = {
-    primary: "bg-primary text-white hover:bg-primary/90 border-primary",
+    primary: "bg-signal text-white hover:bg-signal-hover border-signal",
     secondary: "bg-surface text-text border-border hover:bg-bg",
     ghost: "bg-transparent border-transparent text-text hover:bg-bg",
     danger: "bg-surface text-critical-text border-critical/40 hover:bg-critical/5",
@@ -78,7 +78,7 @@ export function Button({ variant = "secondary", className, ...p }: ButtonHTMLAtt
     <button
       type="button"
       {...p}
-      className={cx("inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[8px] border px-3 py-1.5 text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50", v[variant], className)}
+      className={cx("inline-flex min-h-8 items-center justify-center gap-1.5 rounded-[6px] border px-3 py-1.5 text-[13px] font-medium transition-colors disabled:cursor-not-allowed disabled:opacity-50", v[variant], className)}
     />
   );
 }
@@ -102,7 +102,7 @@ export function ReasonButton({ reason, children, className, ...p }: ButtonHTMLAt
 
 export function Card({ title, action, children, className, testId }: { title?: ReactNode; action?: ReactNode; children: ReactNode; className?: string; testId?: string }) {
   return (
-    <section data-testid={testId} className={cx("rounded-[12px] border border-border bg-surface", className)}>
+    <section data-testid={testId} className={cx("rounded-[8px] border border-border bg-surface", className)}>
       {(title || action) && (
         <header className="flex items-center justify-between gap-2 border-b border-border px-4 py-3">
           {title && <h2 className="text-[15px] font-semibold">{title}</h2>}
@@ -149,7 +149,7 @@ export function Modal({ open, onOpenChange, title, description, children, testId
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
         <Dialog.Overlay className="fixed inset-0 z-40 bg-primary/30" />
-        <Dialog.Content data-testid={testId} className={cx("fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[12px] border border-border bg-surface p-5 shadow-xl", wide ? "max-w-2xl" : "max-w-md")}>
+        <Dialog.Content data-testid={testId} className={cx("fixed left-1/2 top-1/2 z-50 max-h-[90vh] w-[calc(100vw-32px)] -translate-x-1/2 -translate-y-1/2 overflow-y-auto rounded-[8px] border border-border bg-surface p-5 shadow-xl", wide ? "max-w-2xl" : "max-w-md")}>
           <div className="mb-3 flex items-start justify-between gap-4">
             <Dialog.Title className="text-[17px] font-semibold">{title}</Dialog.Title>
             <Dialog.Close aria-label="Close" className="inline-flex size-8 items-center justify-center rounded-[8px] text-muted hover:bg-bg"><X className="size-4" aria-hidden /></Dialog.Close>
@@ -183,7 +183,7 @@ export function PageHeader({ title, subtitle, actions, back }: { title: string; 
             <ChevronLeft className="size-4" aria-hidden />{back.label}
           </Link>
         )}
-        <h1 className="text-[28px] font-semibold leading-tight tracking-tight">{title}</h1>
+        <h1 className="text-[26px] font-semibold leading-tight tracking-[-0.02em]">{title}</h1>
         {subtitle && <p className="mt-1 text-[14px] text-muted-text">{subtitle}</p>}
       </div>
       {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

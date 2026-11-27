@@ -553,6 +553,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** keeping the switch only as a status indicator.
 - **Consequences:** there is no way to pause live runs in a browser any more; a stored pause from D-081 is ignored. Server access checks and budget caps are unchanged.
 
+## D-086 — Operations visual direction
+- **Date:** 2026-11-27 · **Status:** Accepted · **By:** owner ("the design is looking pale and AI Slop"; picked "B · Operations" from three mocked directions: Ledger, Operations, Petrol)
+- **Context:** the concept palette (indigo and violet on cool off-white, Inter, soft 12 px cards) read as generic AI-generated styling and made the screens look pale.
+- **Decision:** a crisp, high-contrast look: near-black sidebar, neutral zinc greys, white surfaces, Geist and Geist Mono, 6–8 px corners, 1 px borders, no card shadows, and one burnt-orange signal colour (`#C2410C`; the brighter `#F25C05` from the mock fails 4.5:1 with white text) for the primary action, links, selection and the review count. Violet stays only for agent-made content. Status colours move to the matching Tailwind-style red/amber/green/blue with `-text` shades at ≥ 4.5:1. `VISUAL_PRODUCTION_CONCEPT.md` (palette, type), `DESIGN.md` §5 and `specs/15` §5 updated.
+- **Alternatives:** Ledger (editorial serif, warm paper, deep green); Petrol (petrol sidebar, sand background, colour-edged cards).
+- **Consequences:** presentation only; layouts, behaviour and agent colours unchanged.
+
 ---
 
 ## Open decisions

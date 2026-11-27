@@ -72,7 +72,7 @@ function Sidebar({ collapsed, onToggle, overlay, onClose, onGuide }: { collapsed
     <nav
       data-testid="sidebar"
       aria-label="Main"
-      className={cx("sticky top-0 z-30 flex h-screen shrink-0 flex-col border-r border-border bg-surface transition-[width]", collapsed ? "w-[68px]" : "w-[240px]", overlay && "fixed left-0 shadow-xl")}
+      className={cx("sticky top-0 z-30 flex h-screen shrink-0 flex-col border-r border-sidebar-active bg-sidebar text-sidebar-text transition-[width]", collapsed ? "w-[68px]" : "w-[240px]", overlay && "fixed left-0 shadow-xl")}
     >
       {!overlay && (
         <Tip content={collapsed ? "Expand sidebar" : "Collapse sidebar"}>
@@ -83,11 +83,11 @@ function Sidebar({ collapsed, onToggle, overlay, onClose, onGuide }: { collapsed
         </Tip>
       )}
       <div className={cx("flex items-center gap-2 px-4 py-4", collapsed && "justify-center px-0")}>
-        <span className="inline-flex size-9 items-center justify-center rounded-[10px] bg-primary text-white"><Radar className="size-5" aria-hidden /></span>
+        <span className="inline-flex size-9 items-center justify-center rounded-[8px] bg-white text-primary"><Radar className="size-5" aria-hidden /></span>
         {!collapsed && (
           <div className="min-w-0">
-            <div className="text-[15px] font-semibold leading-tight">Commitment Radar</div>
-            <div className="text-[11.5px] leading-snug text-muted-text">{workspace.name}</div>
+            <div className="text-[15px] font-semibold leading-tight tracking-[-0.01em] text-white">Commitment Radar</div>
+            <div className="text-[11.5px] leading-snug text-sidebar-text">{workspace.name}</div>
           </div>
         )}
       </div>
@@ -100,12 +100,12 @@ function Sidebar({ collapsed, onToggle, overlay, onClose, onGuide }: { collapsed
               href={n.href}
               onClick={onClose}
               aria-current={active ? "page" : undefined}
-              className={cx("relative flex min-h-10 items-center gap-3 rounded-[8px] px-3 text-[14px]", active ? "bg-accent-soft font-semibold text-text" : "text-muted-text hover:bg-bg hover:text-text", collapsed && "justify-center px-0")}
+              className={cx("relative flex min-h-10 items-center gap-3 rounded-[6px] px-3 text-[14px]", active ? "bg-sidebar-active font-medium text-white" : "text-sidebar-text hover:bg-sidebar-active/60 hover:text-white", collapsed && "justify-center px-0")}
             >
               {active && <span className="absolute left-0 top-2 bottom-2 w-[3px] rounded-r bg-accent" aria-hidden />}
               <n.icon className="size-[18px] shrink-0" aria-hidden />
               {!collapsed && <span className="flex-1">{n.label}</span>}
-              {!collapsed && badge > 0 && <span className="rounded-full bg-violet/15 px-2 text-[12px] font-semibold text-violet-text" aria-label={`${badge} awaiting review`}>{badge}</span>}
+              {!collapsed && badge > 0 && <span className="rounded-full bg-signal px-2 text-[12px] font-semibold text-white" aria-label={`${badge} awaiting review`}>{badge}</span>}
               {collapsed && <span className="sr-only">{n.label}</span>}
             </Link>
           );
@@ -132,19 +132,19 @@ const DEMO_NOTE = "All people, companies, meetings and documents are fictional."
 function SidebarFoot({ collapsed, onGuide }: { collapsed: boolean; onGuide: () => void }) {
   const guide = (
     <button data-testid="judge-guide-open" type="button" onClick={onGuide} aria-label="How to judge in 60 seconds"
-      className={cx("flex min-h-10 w-full items-center gap-3 rounded-[8px] px-3 text-left text-[13.5px] font-medium text-accent-text hover:bg-accent-soft", collapsed && "justify-center px-0")}>
+      className={cx("flex min-h-10 w-full items-center gap-3 rounded-[6px] px-3 text-left text-[13.5px] font-medium text-white hover:bg-sidebar-active", collapsed && "justify-center px-0")}>
       <HelpCircle className="size-[18px] shrink-0" aria-hidden />{!collapsed && <span className="truncate whitespace-nowrap">Judge in 60 seconds</span>}
     </button>
   );
   const demo = (
     <span data-testid="hdr-workspace" title={collapsed ? undefined : DEMO_NOTE} tabIndex={collapsed ? 0 : undefined}
-      className={cx("inline-flex items-center gap-1.5 rounded-full border border-warning/50 bg-warning/15 text-[12px] font-semibold text-warning-text",
+      className={cx("inline-flex items-center gap-1.5 rounded-full border border-[#fbbf24]/40 bg-[#fbbf24]/10 text-[12px] font-semibold text-[#fbbf24]",
         collapsed ? "size-8 justify-center" : "py-1 pl-2 pr-2.5")}>
       <FlaskConical className="size-3.5 shrink-0" aria-hidden />{collapsed ? <span className="sr-only">Demo Mode</span> : "Demo Mode"}
     </span>
   );
   return (
-    <div className={cx("space-y-2 border-t border-border px-2 py-3", collapsed && "flex flex-col items-center")}>
+    <div className={cx("space-y-2 border-t border-sidebar-active px-2 py-3", collapsed && "flex flex-col items-center")}>
       {collapsed ? <Tip content="How to judge in 60 seconds">{guide}</Tip> : guide}
       <div className={cx(!collapsed && "px-3")}>{collapsed ? <Tip content={`Demo Mode — ${DEMO_NOTE}`}>{demo}</Tip> : demo}</div>
     </div>
@@ -255,7 +255,7 @@ export function JudgeGuide({ open, onOpenChange }: { open: boolean; onOpenChange
       <p className="mb-4 text-[14px]">Commitment Radar finds the promises made in client meetings, makes sure each has an owner and a deadline backed by evidence, and checks whether &ldquo;done&rdquo; really is done. The manager confirms every change.</p>
       <ol className="mb-4 grid gap-3 sm:grid-cols-2">
         {steps.map((st, i) => (
-          <li key={st.title} className={cx("flex flex-col rounded-[12px] border bg-surface p-4", st.blocked ? "border-dashed border-border bg-bg" : "border-border hover:border-accent/50 hover:shadow-sm", i === 4 && "sm:col-span-2")}>
+          <li key={st.title} className={cx("flex flex-col rounded-[8px] border bg-surface p-4", st.blocked ? "border-dashed border-border bg-bg" : "border-border hover:border-accent/50 hover:shadow-sm", i === 4 && "sm:col-span-2")}>
             <div className="mb-2 flex items-center gap-2">
               <span className={cx("inline-flex size-8 items-center justify-center rounded-full text-[13px] font-semibold", st.blocked ? "bg-border text-muted-text" : "bg-accent-soft text-accent-text")}>{i + 1}</span>
               <st.icon className={cx("size-4", st.blocked ? "text-muted" : "text-violet")} aria-hidden />

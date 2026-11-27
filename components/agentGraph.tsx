@@ -99,7 +99,7 @@ const TIER = { strong: "Strong model tier", fast: "Fast model tier" } as const;
 function AgentDetails({ agent, catalogue }: { agent: AgentKey; catalogue: AgentCatalogue }) {
   const a = agent === "assemble" ? null : catalogue.agents[agent as AgentId];
   return (
-    <section data-testid="agent-details" aria-live="polite" className="min-w-0 rounded-[12px] border border-border bg-bg p-3 lg:sticky lg:top-4 lg:self-start">
+    <section data-testid="agent-details" aria-live="polite" className="min-w-0 rounded-[8px] border border-border bg-bg p-3 lg:sticky lg:top-4 lg:self-start">
       <header className="flex items-start gap-3">
         <AgentAvatar agent={agent} size="md" />
         <div className="min-w-0">
