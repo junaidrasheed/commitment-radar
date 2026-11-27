@@ -560,6 +560,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** Ledger (editorial serif, warm paper, deep green); Petrol (petrol sidebar, sand background, colour-edged cards).
 - **Consequences:** presentation only; layouts, behaviour and agent colours unchanged.
 
+## D-087 — Accuracy may reuse the demo recordings
+- **Date:** 2026-11-27 · **Status:** Accepted · **By:** owner ("Accuracy page is still empty, lets fill that first. Use recorded runs first before running more Transcripts")
+- **Context:** the T1 and T2 demo recordings (D-071, `specs/16` §4) are real runs of the agents on the organizer gateway at `fde1dae`. Running the eval over T1–T5 would repeat those two runs and spend budget twice (≈ $0.35).
+- **Decision:** the accuracy bundle scores T1 and T2 from their recordings and T3–T5 from a fresh eval report, but only when the agent code, model and prompt version are identical between the recording and the report (`specs/16` §5). Each transcript card on the Accuracy page says where its numbers came from.
+- **Alternatives:** the full T1–T5 eval (simplest provenance, ≈ $0.35 more); showing recordings and eval as separate tables.
+- **Consequences:** recordings are run against production through HTTP and the eval runs in process; both use the same runner, agents and gateway. A change to agent code after the recordings means re-recording or a full eval.
+
 ---
 
 ## Open decisions
