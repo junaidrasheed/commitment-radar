@@ -519,7 +519,7 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Consequences:** presentation only.
 
 ## D-081 — Live runs as an on/off switch
-- **Date:** 2026-11-26 · **Status:** Accepted · **By:** owner ("This button is not descriptive enough, requires user to click on it to trigger the live run modal, switch it to a toggle instead")
+- **Date:** 2026-11-26 · **Status:** Superseded by D-085 · **By:** owner ("This button is not descriptive enough, requires user to click on it to trigger the live run modal, switch it to a toggle instead")
 - **Context:** the header showed a button reading "Recorded only" / "Live on (n left today)"; it did not say it was a control, opened a dialog to do anything, and once the code was entered there was no way to turn live runs off.
 - **Decision:** a "Live runs" switch with its state beside it (`specs/15` §2). The access code is still required once per browser (D-016): switching on without it opens the code dialog. Switching off is a per-browser pause kept in `localStorage`; every live entry point goes through the same check and says live runs are switched off. The server's access check is unchanged.
 - **Alternatives:** keeping the button with a clearer label; asking for the code inline in the header (cramped at 768 px).
@@ -545,6 +545,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Decision:** a back link above the title on `/sources/[id]` and `/activity/[runId]`; a primary "Run live" button in the header opening a dialog that first resolves live access (code, switch, or the reason it can't run), then lists T1–T5 with Run live (to the run page), Watch your run and Watch recorded (`specs/15` §2).
 - **Alternatives:** a CTA on the Overview only (not reachable from other pages); starting a run straight from the header without choosing a meeting.
 - **Consequences:** presentation only; live runs still go through the same access, budget and daily-limit checks.
+
+## D-085 — Drop the Live runs switch
+- **Date:** 2026-11-27 · **Status:** Accepted · **By:** owner ("lets drop the live runs button in header now, seems redundant")
+- **Context:** since D-084 the Run live dialog resolves live access itself (access code, or the reason live runs can't start), so the header switch repeated it.
+- **Decision:** remove the switch and its per-browser pause (`specs/15` §2). The access code is entered in the Run live dialog; the header keeps the title, Run live, the demo date and Reset.
+- **Alternatives:** keeping the switch only as a status indicator.
+- **Consequences:** there is no way to pause live runs in a browser any more; a stored pause from D-081 is ignored. Server access checks and budget caps are unchanged.
 
 ---
 

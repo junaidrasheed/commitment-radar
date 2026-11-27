@@ -3,7 +3,7 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, ChevronLeft, ChevronRight, Radar, RotateCcw, Zap,
+  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, ChevronLeft, ChevronRight, Radar, RotateCcw,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -12,7 +12,7 @@ import { fmtClock } from "@/lib/client/format";
 import { StoreProvider, useStore } from "@/lib/client/store";
 import { workspace } from "@/lib/client/data";
 import { Button, cx, Modal, ReasonButton, Tip } from "./ui";
-import { AccessCodeForm, RunLiveButton } from "./runLive";
+import { RunLiveButton } from "./runLive";
 
 const NAV = [
   { href: "/", label: "Overview", icon: Gauge },
@@ -156,7 +156,6 @@ const TITLES: [RegExp, string][] = [[/^\/$/, "Overview"], [/^\/review/, "Review 
 function Header({ onMenu }: { onMenu: () => void }) {
   const path = usePathname();
   const { now, overlay, setClockOffset } = useStore();
-  const [accessOpen, setAccessOpen] = useState(false);
   const [resetOpen, setResetOpen] = useState(false);
   const title = TITLES.find(([re]) => re.test(path))?.[1] ?? "Commitment Radar";
   return (
@@ -182,36 +181,10 @@ function Header({ onMenu }: { onMenu: () => void }) {
         </Menu.Portal>
       </Menu.Root>
       <RunLiveButton />
-      <LiveSwitch onNeedCode={() => setAccessOpen(true)} />
       <Button data-testid="reset-demo" variant="ghost" onClick={() => setResetOpen(true)}><RotateCcw className="size-4" aria-hidden /> Reset</Button>
-      <AccessDialog open={accessOpen} onOpenChange={setAccessOpen} />
       <ResetDialog open={resetOpen} onOpenChange={setResetOpen} />
     </header>
   );
-}
-
-/** specs/15 §2 (D-081): "Live runs" on/off switch with its state beside it. */
-function LiveSwitch({ onNeedCode }: { onNeedCode: () => void }) {
-  const { access, livePaused, setLivePaused, liveBlocker } = useStore();
-  const unavailable = access.loaded && !access.liveEnabled;
-  const on = access.loaded && access.liveEnabled && access.active && !livePaused;
-  const state = !access.loaded ? "Checking…" : unavailable ? "Unavailable" : on ? `${access.runsLeftToday} left today` : "Off · recorded only";
-  const toggle = () => {
-    if (on) return setLivePaused(true);
-    setLivePaused(false);
-    if (!access.active) onNeedCode();
-  };
-  const sw = (
-    <button type="button" role="switch" aria-checked={on} data-testid="live-button" disabled={!access.loaded || unavailable} onClick={toggle}
-      className="group inline-flex min-h-8 items-center gap-2 rounded-[8px] border border-border bg-surface px-2.5 py-1.5 text-[13px] hover:bg-bg disabled:cursor-not-allowed disabled:opacity-60">
-      <span aria-hidden className={cx("relative inline-flex h-[18px] w-8 shrink-0 rounded-full transition-colors", on ? "bg-success" : "bg-muted/40")}>
-        <span className={cx("absolute top-[2px] size-[14px] rounded-full bg-white shadow transition-[left]", on ? "left-[16px]" : "left-[2px]")} />
-      </span>
-      <span className="inline-flex items-center gap-1 font-medium"><Zap className={cx("size-3.5", on ? "text-success" : "text-muted")} aria-hidden />Live runs</span>
-      <span className={cx("text-[12px]", on && access.runsLeftToday > 0 ? "text-success-text" : "text-muted-text")}>{state}</span>
-    </button>
-  );
-  return unavailable ? <Tip content={liveBlocker()}><span tabIndex={0} className="inline-flex rounded-[8px]">{sw}</span></Tip> : sw;
 }
 
 function Notice() {
@@ -222,16 +195,6 @@ function Notice() {
       {notice}
       <Button variant="ghost" onClick={dismissNotice}>Dismiss</Button>
     </div>
-  );
-}
-
-function AccessDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const { access } = useStore();
-  return (
-    <Modal open={open} onOpenChange={onOpenChange} title="Live runs" testId="access-dialog"
-      description="Recorded runs work for everyone. Live runs call the model and spend a small, capped budget, so they need the access code from the submission summary. Each browser gets 3 live runs per day.">
-      {access.active ? <p className="text-[13px]">Live runs are on. You have {access.runsLeftToday} left today.</p> : <AccessCodeForm onDone={() => onOpenChange(false)} />}
-    </Modal>
   );
 }
 

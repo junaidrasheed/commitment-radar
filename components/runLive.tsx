@@ -13,7 +13,7 @@ import { Button, Field, inputCls, Modal, ReasonButton } from "./ui";
 
 /** Access-code entry, shared by the access dialog and the Run live dialog. */
 export function AccessCodeForm({ onDone }: { onDone?: () => void }) {
-  const { enterCode, setLivePaused } = useStore();
+  const { enterCode } = useStore();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -22,7 +22,7 @@ export function AccessCodeForm({ onDone }: { onDone?: () => void }) {
     const err = await enterCode(code);
     setBusy(false);
     if (err) setError(errorMessage(err.code, "access"));
-    else { setError(null); setCode(""); setLivePaused(false); onDone?.(); }
+    else { setError(null); setCode(""); onDone?.(); }
   };
   return (
     <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="space-y-3">
@@ -35,10 +35,10 @@ export function AccessCodeForm({ onDone }: { onDone?: () => void }) {
 
 /** Top of the dialog: what stops live runs right now, and the fix where there is one. */
 function LiveAccess() {
-  const { access, livePaused, setLivePaused, liveBlocker } = useStore();
+  const { access, liveBlocker } = useStore();
   if (!access.loaded) return <p className="text-[13px] text-muted-text">Checking whether live runs are available…</p>;
   const box = "rounded-[10px] border px-3 py-2.5 text-[13px]";
-  if (!access.liveEnabled || (access.active && !livePaused && access.runsLeftToday <= 0)) {
+  if (!access.liveEnabled || (access.active && access.runsLeftToday <= 0)) {
     return <p data-testid="run-live-blocked" className={`${box} border-warning/40 bg-warning/10 text-warning-text`}>{liveBlocker()}</p>;
   }
   if (!access.active) {
@@ -47,14 +47,6 @@ function LiveAccess() {
         <p className="mb-2 font-medium">Step 1 · Enter the access code</p>
         <p className="mb-3 text-muted-text">Live runs call the model and spend a small, capped budget, so they need the access code from the submission summary. Each browser gets 3 per day.</p>
         <AccessCodeForm />
-      </div>
-    );
-  }
-  if (livePaused) {
-    return (
-      <div className={`${box} flex flex-wrap items-center justify-between gap-2 border-border bg-bg`}>
-        <span>Live runs are switched off in this browser.</span>
-        <Button variant="primary" onClick={() => setLivePaused(false)}>Switch on live runs</Button>
       </div>
     );
   }
