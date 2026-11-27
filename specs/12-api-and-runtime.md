@@ -132,7 +132,7 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 | `TOOL_CAP` | tool budget exceeded after the budget message | yes | retryable |
 | `INTERRUPTED` / `CANCELLED` | reload / user cancel | yes | retryable |
 | `INTERNAL` | bug; generic message | yes | retryable |
-Tool-level errors (`BAD_ARGS`, `NOT_FOUND`, `OUT_OF_SCOPE`) are returned to the model as tool results and never fail a step. `LLM_AUTH`/`LLM_BUDGET` switch the UI to "Live runs are unavailable right now. Recorded runs still work."
+Tool-level errors (`BAD_ARGS`, `NOT_FOUND`, `OUT_OF_SCOPE`) are returned to the model as tool results and never fail a step. `LIVE_DISABLED`, `LLM_AUTH` and `LLM_BUDGET` each show their own message (`specs/15` §8), so the cause is visible on screen.
 
 ## 7. Applying results to the overlay (run reducer, isomorphic)
 | Workflow | On `run_completed` |

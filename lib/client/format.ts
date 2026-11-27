@@ -66,7 +66,10 @@ export function errorMessage(code: ErrorCode | string, where: "step" | "access" 
   switch (code) {
     case "NO_ACCESS": return "Live runs need the access code from the submission summary.";
     case "RUN_LIMIT": return "You've used today's live runs. Recorded runs still work.";
-    case "LIVE_DISABLED": case "LLM_AUTH": case "LLM_BUDGET": return "Live runs are unavailable right now. Recorded runs still work.";
+    // specs/15 §8: each cause says what it is, so a failed live run can be diagnosed from the screen.
+    case "LIVE_DISABLED": return "Live runs aren't set up on this server yet (model or access code missing). Recorded runs still work.";
+    case "LLM_AUTH": return "The model gateway rejected the key. Live runs are unavailable; recorded runs still work.";
+    case "LLM_BUDGET": return "The model budget for this key is used up. Live runs are unavailable; recorded runs still work.";
     case "RATE_LIMITED": return where === "access" ? "Too many attempts. Try again in 10 minutes." : "The model is busy. Try again in a minute.";
     case "LLM_RATE_LIMIT": return "The model is busy. Try again in a minute.";
     case "LLM_UNAVAILABLE": case "STEP_TIMEOUT": case "INTERNAL": return "This step didn't finish. Retry it — completed steps are kept.";
