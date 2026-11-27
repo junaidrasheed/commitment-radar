@@ -118,7 +118,8 @@ Open http://localhost:3000. Without model settings the app runs on bundled data:
 | `npm run seed` | Builds the seed state (adds the recorded T2 run's suggestions once it exists) |
 | `npm run eval` | **Spends model budget.** Runs extraction over the five labelled meetings and scores it |
 | `npm run record` | **Spends model budget.** Records a demo run from the deployed app |
-| `npm run accuracy` | Copies the latest clean eval into the Accuracy page's data file |
+| `npm run accuracy` | Builds the Accuracy page's data file from the latest clean eval (`-- --recorded T1:rec-wf1-t1,T2:rec-wf1-t2` reuses the demo recordings) |
+| `npm run budget` | Free: the gateway's spend, cap and remaining budget for the key in `.env.local` (no model call), compared with `eval/SPEND.md` |
 
 ## Project layout
 

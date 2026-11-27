@@ -19,7 +19,8 @@
     "eval": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/eval.ts",
     "record": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/record-run.ts",
     "agent": "tsx --conditions=react-server --env-file-if-exists=.env.local scripts/agent-probe.ts",
-    "accuracy": "tsx scripts/accuracy.ts"
+    "accuracy": "tsx scripts/accuracy.ts",
+    "budget": "tsx --env-file-if-exists=.env.local scripts/budget.ts"
   },
   "dependencies": {
     "@radix-ui/react-dialog": "^1.3.1",
