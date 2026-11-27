@@ -3,8 +3,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  AlertTriangle, Check, CheckCircle2, Circle, CircleDot, CircleHelp, Copy, Info, PauseCircle, ShieldCheck, Slash, Strikethrough, X,
+  AlertTriangle, Check, CheckCircle2, ChevronLeft, Circle, CircleDot, CircleHelp, Copy, Info, PauseCircle, ShieldCheck, Slash, Strikethrough, X,
 } from "lucide-react";
+import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
 import type { CandidateStatus, CommitmentState, Severity } from "@/lib/schemas";
 import { CANDIDATE_STATUS, RISK, STATE } from "@/lib/client/format";
@@ -172,10 +173,16 @@ export function Field({ label, children, hint }: { label: string; children: Reac
 }
 export const inputCls = "w-full rounded-[8px] border border-muted/60 bg-surface px-3 py-2 text-[13px] focus:border-accent";
 
-export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: ReactNode; actions?: ReactNode }) {
+/** specs/15 §2 (D-084): `back` adds "← <label>" above the title on pages below a nav item. */
+export function PageHeader({ title, subtitle, actions, back }: { title: string; subtitle?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {
   return (
     <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
       <div>
+        {back && (
+          <Link data-testid="back-link" href={back.href} className="mb-2 inline-flex items-center gap-1 rounded-[6px] text-[13px] font-medium text-muted-text hover:text-text">
+            <ChevronLeft className="size-4" aria-hidden />{back.label}
+          </Link>
+        )}
         <h1 className="text-[28px] font-semibold leading-tight tracking-tight">{title}</h1>
         {subtitle && <p className="mt-1 text-[14px] text-muted-text">{subtitle}</p>}
       </div>

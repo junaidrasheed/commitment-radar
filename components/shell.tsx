@@ -8,10 +8,11 @@ import {
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState, type ReactNode } from "react";
-import { errorMessage, fmtClock } from "@/lib/client/format";
+import { fmtClock } from "@/lib/client/format";
 import { StoreProvider, useStore } from "@/lib/client/store";
 import { workspace } from "@/lib/client/data";
-import { Button, cx, Field, inputCls, Modal, ReasonButton, Tip } from "./ui";
+import { Button, cx, Modal, ReasonButton, Tip } from "./ui";
+import { AccessCodeForm, RunLiveButton } from "./runLive";
 
 const NAV = [
   { href: "/", label: "Overview", icon: Gauge },
@@ -180,6 +181,7 @@ function Header({ onMenu }: { onMenu: () => void }) {
           </Menu.Content>
         </Menu.Portal>
       </Menu.Root>
+      <RunLiveButton />
       <LiveSwitch onNeedCode={() => setAccessOpen(true)} />
       <Button data-testid="reset-demo" variant="ghost" onClick={() => setResetOpen(true)}><RotateCcw className="size-4" aria-hidden /> Reset</Button>
       <AccessDialog open={accessOpen} onOpenChange={setAccessOpen} />
@@ -224,29 +226,11 @@ function Notice() {
 }
 
 function AccessDialog({ open, onOpenChange }: { open: boolean; onOpenChange: (o: boolean) => void }) {
-  const { enterCode, access } = useStore();
-  const [code, setCode] = useState("");
-  const [error, setError] = useState<string | null>(null);
-  const [busy, setBusy] = useState(false);
-  const submit = async () => {
-    setBusy(true);
-    const err = await enterCode(code);
-    setBusy(false);
-    if (err) setError(errorMessage(err.code, "access"));
-    else { setError(null); setCode(""); onOpenChange(false); }
-  };
+  const { access } = useStore();
   return (
     <Modal open={open} onOpenChange={onOpenChange} title="Live runs" testId="access-dialog"
       description="Recorded runs work for everyone. Live runs call the model and spend a small, capped budget, so they need the access code from the submission summary. Each browser gets 3 live runs per day.">
-      {access.active ? (
-        <p className="text-[13px]">Live runs are on. You have {access.runsLeftToday} left today.</p>
-      ) : (
-        <form onSubmit={(e) => { e.preventDefault(); void submit(); }} className="space-y-3">
-          <Field label="Access code"><input data-testid="access-code" className={inputCls} value={code} onChange={(e) => setCode(e.target.value)} autoComplete="off" required maxLength={64} /></Field>
-          {error && <p role="alert" className="text-[13px] text-critical-text">{error}</p>}
-          <Button data-testid="access-submit" type="submit" variant="primary" disabled={busy || !code}>Enable live runs</Button>
-        </form>
-      )}
+      {access.active ? <p className="text-[13px]">Live runs are on. You have {access.runsLeftToday} left today.</p> : <AccessCodeForm onDone={() => onOpenChange(false)} />}
     </Modal>
   );
 }

@@ -146,7 +146,7 @@ export function RunView({ id }: { id: string }) {
 
   return (
     <>
-      <PageHeader title={`${WORKFLOW[run.workflow]} · ${subjectLabel(run)}`} subtitle={<span className="inline-flex flex-wrap items-center gap-2"><ModeBadge r={run} /> <span aria-live="polite">{runStatus(run)}</span> · {run.llmCalls} model calls · {run.toolCalls} tool calls</span>}
+      <PageHeader back={{ href: "/activity", label: "Agents" }} title={`${WORKFLOW[run.workflow]} · ${subjectLabel(run)}`} subtitle={<span className="inline-flex flex-wrap items-center gap-2"><ModeBadge r={run} /> <span aria-live="polite">{runStatus(run)}</span> · {run.llmCalls} model calls · {run.toolCalls} tool calls</span>}
         actions={<>
           {run.mode === "recorded" && pb && <>
             <Button data-testid="replay-toggle" onClick={() => s.controlPlayback(id, pb.playing ? "pause" : "play")}>{pb.playing ? <><Pause className="size-4" aria-hidden /> Pause</> : <><Play className="size-4" aria-hidden /> Play</>}</Button>

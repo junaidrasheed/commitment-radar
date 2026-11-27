@@ -539,6 +539,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** keeping one "unavailable" message; listing the gateway's models at startup (an extra call per cold start).
 - **Consequences:** `lib/agents/llm.ts` changes, so it lands before the recordings (`specs/16` §4 re-record rule).
 
+## D-084 — Back links on subpages; a Run live dialog in the header
+- **Date:** 2026-11-27 · **Status:** Accepted · **By:** owner ("Pages that have subpages, have no back button"; "running a live run is hard to find… add a direct CTA that opens up the modal with the sample meetings… Make sure if Live Runs are not enabled user enables that before")
+- **Context:** a meeting page and a run page had no way back except the sidebar. Running live meant finding Sources, opening a meeting and pressing Run live, so judges could miss the main way to check the agents are real.
+- **Decision:** a back link above the title on `/sources/[id]` and `/activity/[runId]`; a primary "Run live" button in the header opening a dialog that first resolves live access (code, switch, or the reason it can't run), then lists T1–T5 with Run live (to the run page), Watch your run and Watch recorded (`specs/15` §2).
+- **Alternatives:** a CTA on the Overview only (not reachable from other pages); starting a run straight from the header without choosing a meeting.
+- **Consequences:** presentation only; live runs still go through the same access, budget and daily-limit checks.
+
 ---
 
 ## Open decisions

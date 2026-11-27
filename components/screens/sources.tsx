@@ -15,7 +15,7 @@ import { TicketStateChip } from "../tracker";
 const when = (ms: number | null | undefined) => (ms ? new Date(ms).toLocaleString(undefined, { weekday: "short", hour: "2-digit", minute: "2-digit" }) : "");
 
 /** specs/15 §3.5 (D-070): status for this visitor, with when it was processed. */
-function useSourceStatus() {
+export function useSourceStatus() {
   const s = useStore();
   return (src: Source) => {
     if (src.contextOnly) {
@@ -287,7 +287,7 @@ export function SourceDetail({ id }: { id: string }) {
 
   return (
     <>
-      <PageHeader title={src.title} subtitle={<>{projectById(src.projectId)?.name} · {fmtDateTime(src.startedAt)} · {src.participants.map((p) => p.label).join(", ")} · <strong>{status(src)}</strong></>}
+      <PageHeader back={{ href: "/sources", label: "Sources" }} title={src.title} subtitle={<>{projectById(src.projectId)?.name} · {fmtDateTime(src.startedAt)} · {src.participants.map((p) => p.label).join(", ")} · <strong>{status(src)}</strong></>}
         actions={src.contextOnly ? <Chip>Baseline — tracked before the demo; searchable by agents, not processed again</Chip> : (
           <div data-testid="act-process" className="flex flex-wrap gap-2">
             {ownRun && <Link data-testid="act-watch-own" href={`/activity/${ownRun.id}?replay=1`} className="inline-flex min-h-8 items-center gap-1.5 rounded-[8px] border border-primary bg-primary px-3 py-1.5 text-[13px] font-medium text-white hover:bg-primary/90">Watch your run</Link>}
