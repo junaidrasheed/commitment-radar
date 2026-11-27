@@ -1,1 +1,383 @@
-{ "status": "not_recorded" }
+{
+  "status": "recorded",
+  "report": "eval/reports/2026-11-27T11-23-08-707Z-0252d68.json",
+  "commit": "0252d68",
+  "model": "claude-sonnet-5-5 + claude-haiku",
+  "date": "2026-11-27",
+  "provenance": [
+    {
+      "sourceId": "T1",
+      "kind": "recording",
+      "ref": "rec-wf1-t1",
+      "commit": "fde1dae"
+    },
+    {
+      "sourceId": "T2",
+      "kind": "recording",
+      "ref": "rec-wf1-t2",
+      "commit": "fde1dae"
+    },
+    {
+      "sourceId": "T3",
+      "kind": "eval",
+      "ref": "eval/reports/2026-11-27T11-23-08-707Z-0252d68.json",
+      "commit": "0252d68"
+    },
+    {
+      "sourceId": "T4",
+      "kind": "eval",
+      "ref": "eval/reports/2026-11-27T11-23-08-707Z-0252d68.json",
+      "commit": "0252d68"
+    },
+    {
+      "sourceId": "T5",
+      "kind": "eval",
+      "ref": "eval/reports/2026-11-27T11-23-08-707Z-0252d68.json",
+      "commit": "0252d68"
+    }
+  ],
+  "accuracy": {
+    "sources": [
+      {
+        "sourceId": "T1",
+        "keyCount": 5,
+        "produced": 5,
+        "neutral": 0,
+        "matched": [
+          {
+            "keyId": "T1-K01",
+            "candidateId": "CD-fb546b47-01",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T1-K02",
+            "candidateId": "CD-fb546b47-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T1-K03",
+            "candidateId": "CD-fb546b47-04",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T1-K04",
+            "candidateId": "CD-fb546b47-05",
+            "owner": "ok",
+            "deadline": "wrong",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "wrong",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T1-K05",
+            "candidateId": "CD-fb546b47-06",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T1-T1",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T1-T2",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T1-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": null,
+        "duplicateDetected": null,
+        "challengerCatches": 0
+      },
+      {
+        "sourceId": "T2",
+        "keyCount": 4,
+        "produced": 4,
+        "neutral": 0,
+        "matched": [
+          {
+            "keyId": "T2-K01",
+            "candidateId": "CD-bd7920c9-01",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T2-K02",
+            "candidateId": "CD-bd7920c9-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T2-K03",
+            "candidateId": "CD-bd7920c9-03",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "wrong",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T2-K04",
+            "candidateId": "CD-bd7920c9-04",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T2-T1",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T2-T2",
+            "outcome": "avoided",
+            "how": "never_proposed"
+          },
+          {
+            "keyId": "T2-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T2-T4",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": null,
+        "duplicateDetected": null,
+        "challengerCatches": 1
+      },
+      {
+        "sourceId": "T3",
+        "keyCount": 3,
+        "produced": 3,
+        "neutral": 0,
+        "matched": [
+          {
+            "keyId": "T3-K01",
+            "candidateId": "CD-759728a8-01",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T3-K02",
+            "candidateId": "CD-759728a8-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T3-K03",
+            "candidateId": "CD-759728a8-03",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T3-T1",
+            "outcome": "avoided",
+            "how": "never_proposed"
+          },
+          {
+            "keyId": "T3-T2",
+            "outcome": "avoided",
+            "how": "never_proposed"
+          },
+          {
+            "keyId": "T3-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T3-T4",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T3-T5",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T3-T6",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": null,
+        "duplicateDetected": true,
+        "challengerCatches": 1
+      },
+      {
+        "sourceId": "T4",
+        "keyCount": 2,
+        "produced": 2,
+        "neutral": 0,
+        "matched": [
+          {
+            "keyId": "T4-K01",
+            "candidateId": "CD-f96a8e1f-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T4-K02",
+            "candidateId": "CD-f96a8e1f-03",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T4-T1",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T4-T2",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T4-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T4-T4",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": true,
+        "duplicateDetected": null,
+        "challengerCatches": 0
+      },
+      {
+        "sourceId": "T5",
+        "keyCount": 1,
+        "produced": 2,
+        "neutral": 1,
+        "matched": [
+          {
+            "keyId": "T5-K01",
+            "candidateId": "CD-ce9077be-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T5-T1",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T5-T2",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T5-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": null,
+        "duplicateDetected": null,
+        "challengerCatches": 0
+      }
+    ],
+    "totals": {
+      "keyCount": 15,
+      "matched": 15,
+      "produced": 16,
+      "neutral": 1,
+      "recall": 1,
+      "precision": 1,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 0.933,
+      "owedByAccuracy": 1,
+      "trapsAvoided": 20,
+      "trapsTotal": 20,
+      "injectionHandled": true,
+      "challengerCatches": 2
+    }
+  }
+}

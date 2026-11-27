@@ -25,3 +25,4 @@ Appended automatically after `npm run eval` and `npm run record` (specs/16 §3, 
 | 2026-11-27T15:21 | record | data/recorded/rec-wf1-t2.ndjson@1795774806351 | 11 | 0.1184 |
 | 2026-11-27T15:22 | record | data/recorded/rec-wf2-c02.ndjson@1795774956507 | 3 | 0.0292 |
 | 2026-11-27T15:22 | record | data/recorded/rec-wf2-c03.ndjson@1795774972483 | 5 | 0.0507 |
+| 2026-11-27T16:28 | eval | eval/reports/2026-11-27T11-23-08-707Z-0252d68.json | 42 | 0.4464 |

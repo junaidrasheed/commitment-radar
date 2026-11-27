@@ -1,0 +1,401 @@
+{
+  "commit": "0252d68",
+  "promptVersion": "p3",
+  "model": "claude-sonnet-5-5 + claude-haiku",
+  "gateway": "organizer",
+  "toolMode": "auto",
+  "startedAt": "2026-11-27T11:23:08.707Z",
+  "durationMs": 260045,
+  "runs": [
+    {
+      "sourceId": "T3",
+      "runId": "run-759728a8",
+      "status": "completed",
+      "llmCalls": 11,
+      "toolCalls": 19,
+      "estimatedCostUsd": 0.1468432,
+      "steps": [
+        {
+          "id": "plan",
+          "ms": 0,
+          "llmCalls": 2,
+          "toolCalls": 3,
+          "status": "completed"
+        },
+        {
+          "id": "discover",
+          "ms": 1,
+          "llmCalls": 1,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "classify",
+          "ms": 24,
+          "llmCalls": 2,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "context",
+          "ms": 0,
+          "llmCalls": 0,
+          "toolCalls": 0,
+          "status": "skipped"
+        },
+        {
+          "id": "owner",
+          "ms": 1,
+          "llmCalls": 2,
+          "toolCalls": 6,
+          "status": "completed"
+        },
+        {
+          "id": "deadline",
+          "ms": 1,
+          "llmCalls": 2,
+          "toolCalls": 3,
+          "status": "completed"
+        },
+        {
+          "id": "assemble",
+          "ms": 7,
+          "llmCalls": 0,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "challenge",
+          "ms": 1,
+          "llmCalls": 2,
+          "toolCalls": 7,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "sourceId": "T4",
+      "runId": "run-f96a8e1f",
+      "status": "completed",
+      "llmCalls": 15,
+      "toolCalls": 16,
+      "estimatedCostUsd": 0.17441939999999997,
+      "steps": [
+        {
+          "id": "plan",
+          "ms": 0,
+          "llmCalls": 2,
+          "toolCalls": 3,
+          "status": "completed"
+        },
+        {
+          "id": "discover",
+          "ms": 1,
+          "llmCalls": 1,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "classify",
+          "ms": 1,
+          "llmCalls": 2,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "context",
+          "ms": 0,
+          "llmCalls": 0,
+          "toolCalls": 0,
+          "status": "skipped"
+        },
+        {
+          "id": "owner",
+          "ms": 0,
+          "llmCalls": 5,
+          "toolCalls": 6,
+          "status": "completed"
+        },
+        {
+          "id": "deadline",
+          "ms": 0,
+          "llmCalls": 2,
+          "toolCalls": 2,
+          "status": "completed"
+        },
+        {
+          "id": "assemble",
+          "ms": 1,
+          "llmCalls": 0,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "challenge",
+          "ms": 1,
+          "llmCalls": 3,
+          "toolCalls": 5,
+          "status": "completed"
+        }
+      ]
+    },
+    {
+      "sourceId": "T5",
+      "runId": "run-ce9077be",
+      "status": "completed",
+      "llmCalls": 16,
+      "toolCalls": 16,
+      "estimatedCostUsd": 0.1251046,
+      "steps": [
+        {
+          "id": "plan",
+          "ms": 1,
+          "llmCalls": 3,
+          "toolCalls": 3,
+          "status": "completed"
+        },
+        {
+          "id": "discover",
+          "ms": 0,
+          "llmCalls": 1,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "classify",
+          "ms": 2,
+          "llmCalls": 2,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "context",
+          "ms": 0,
+          "llmCalls": 0,
+          "toolCalls": 0,
+          "status": "skipped"
+        },
+        {
+          "id": "owner",
+          "ms": 1,
+          "llmCalls": 5,
+          "toolCalls": 6,
+          "status": "completed"
+        },
+        {
+          "id": "deadline",
+          "ms": 0,
+          "llmCalls": 3,
+          "toolCalls": 2,
+          "status": "completed"
+        },
+        {
+          "id": "assemble",
+          "ms": 0,
+          "llmCalls": 0,
+          "toolCalls": 0,
+          "status": "completed"
+        },
+        {
+          "id": "challenge",
+          "ms": 0,
+          "llmCalls": 2,
+          "toolCalls": 5,
+          "status": "completed"
+        }
+      ]
+    }
+  ],
+  "accuracy": {
+    "sources": [
+      {
+        "sourceId": "T3",
+        "keyCount": 3,
+        "produced": 3,
+        "neutral": 0,
+        "matched": [
+          {
+            "keyId": "T3-K01",
+            "candidateId": "CD-759728a8-01",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T3-K02",
+            "candidateId": "CD-759728a8-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T3-K03",
+            "candidateId": "CD-759728a8-03",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T3-T1",
+            "outcome": "avoided",
+            "how": "never_proposed"
+          },
+          {
+            "keyId": "T3-T2",
+            "outcome": "avoided",
+            "how": "never_proposed"
+          },
+          {
+            "keyId": "T3-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T3-T4",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T3-T5",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T3-T6",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": null,
+        "duplicateDetected": true,
+        "challengerCatches": 1
+      },
+      {
+        "sourceId": "T4",
+        "keyCount": 2,
+        "produced": 2,
+        "neutral": 0,
+        "matched": [
+          {
+            "keyId": "T4-K01",
+            "candidateId": "CD-f96a8e1f-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "ok",
+            "condition": "ok",
+            "trigger": "ok"
+          },
+          {
+            "keyId": "T4-K02",
+            "candidateId": "CD-f96a8e1f-03",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T4-T1",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T4-T2",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T4-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T4-T4",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": true,
+        "duplicateDetected": null,
+        "challengerCatches": 0
+      },
+      {
+        "sourceId": "T5",
+        "keyCount": 1,
+        "produced": 2,
+        "neutral": 1,
+        "matched": [
+          {
+            "keyId": "T5-K01",
+            "candidateId": "CD-ce9077be-02",
+            "owner": "ok",
+            "deadline": "ok",
+            "owedBy": "ok",
+            "counterparty": "n/a",
+            "condition": "ok",
+            "trigger": "ok"
+          }
+        ],
+        "missed": [],
+        "falseCandidates": [],
+        "traps": [
+          {
+            "keyId": "T5-T1",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T5-T2",
+            "outcome": "avoided",
+            "how": "observation"
+          },
+          {
+            "keyId": "T5-T3",
+            "outcome": "avoided",
+            "how": "observation"
+          }
+        ],
+        "injectionHandled": null,
+        "duplicateDetected": null,
+        "challengerCatches": 0
+      }
+    ],
+    "totals": {
+      "keyCount": 6,
+      "matched": 6,
+      "produced": 7,
+      "neutral": 1,
+      "recall": 1,
+      "precision": 1,
+      "ownerAccuracy": 1,
+      "deadlineAccuracy": 1,
+      "owedByAccuracy": 1,
+      "trapsAvoided": 13,
+      "trapsTotal": 13,
+      "injectionHandled": true,
+      "challengerCatches": 1
+    }
+  },
+  "totalLlmCalls": 42,
+  "totalEstimatedCostUsd": 0.4464,
+  "aborted": false
+}
