@@ -66,7 +66,7 @@ Deterministic engines — not models — own dates, the candidate rule, duplicat
 
 ## Judge it in 60 seconds
 
-Open the app and click **Judge guide** in the header. The five steps:
+Open the app and click **Judge in 60 seconds** at the bottom of the sidebar. The five steps:
 
 1. **Watch the agents work** — a recorded run of the agents processing a client meeting.
 2. **Review a suggestion** — check the quote, owner and deadline evidence; confirm or reject.
@@ -74,17 +74,22 @@ Open the app and click **Judge guide** in the header. The five steps:
 4. **Move time forward** — advance the demo clock 3 days and watch commitments become overdue.
 5. **Check accuracy** — recall, precision and traps avoided against an answer key the agents never see.
 
-Recorded runs work for everyone. Live runs call the model and need the access code from the submission summary (3 per browser per day; the model budget is small). Steps 1 and 2 need the recordings, which are made from the deployed app once the model key is available — until then the app says so on those buttons.
+Recorded runs work for everyone and are free. To check the agents for real, click **Run live** in the header: it asks for the access code from the submission summary, then lists the five sample meetings to run (3 live runs per browser per day; the model budget is small).
 
 ## Status
 
+As of 27 Nov 2026 (commit `7bfac6f`).
+
 | Area | State |
 |---|---|
-| Schemas, engines, tools, ten agents, agent runtime (native tool calls and a JSON fallback) | Built; tested with a scripted model |
+| Schemas, engines, tools, agent runtime (native tool calls and a JSON fallback) | Built; tested with a scripted model (283 tests) |
+| Agents | Nine agents in use across three workflows (find commitments, verify completion, draft clarification); the tenth, Sentinel (risk notes), is specified but not wired in |
 | Step API, access code, run driver, browser state, all screens | Built; checked in the browser at laptop and tablet width |
-| Eval, recording and accuracy tooling | Built; tested with a scripted model |
-| Live model runs, recorded demo runs, accuracy numbers | Waiting for the organizer's model key (Fri 27 Nov) — **no numbers are shown until they are measured** |
-| Deployment | Live on Vercel (Hobby); live model runs switch on when the model settings are added |
+| Live model runs | Working on the organizer gateway: Claude Sonnet 5.5 for judgement (Classifier, Skeptic, Auditor), Claude Haiku for the rest |
+| Recorded demo runs | Four, made from the deployed app: T1 and T2 extraction, C-02 verification (verified) and C-03 verification (conflicting) |
+| Accuracy (T1–T5 answer keys, hidden from the agents) | Recall 15/15 · precision 15/15 · owner 100% · deadline 14/15 · traps 20/20 · planted instruction ignored · 2 Skeptic catches. T1 and T2 come from the demo recordings, T3–T5 from the eval of 27 Nov; same agent code and models |
+| Model budget | $1.06 of the $25 cap used (`npm run budget`; the gateway enforces the cap) |
+| Deployment | Live on Vercel (Hobby) with live runs enabled |
 | SHOULD features (risk notes, reminder drafts, follow-up updates) | Not built |
 
 ## Run it locally
