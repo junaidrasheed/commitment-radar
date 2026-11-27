@@ -234,7 +234,8 @@ StepRequest  { runId: RunId (run- only), workflow: Workflow, stepId: string, att
                inputs: StepInputs[stepId] }        // size ≤ 512 KB; StepInputs in specs/12 §2
 AccessRequest { code: string (1..64) }
 AppError     { code: ErrorCode, message: Text200, retryable: boolean, category: "retryable" | "terminal" | "needs_human" }
-Health       { ok: true, version: string, liveEnabled: boolean, toolMode: ToolMode | "auto", model: string | null, llm?: "ok" | ErrorCode }
+Health       { ok: true, version: string, promptVersion: string, liveEnabled: boolean, toolMode: ToolMode | "auto", model: string | null, llm?: "ok" | ErrorCode }
+             // promptVersion: the deployed prompts' version (`specs/14` header); live runs and recordings stamp it in their run header.
 ```
 
 ## 10. Answer key and eval (`eval.ts`) — see `docs/DATASET.md` §7–§8 and `specs/16`

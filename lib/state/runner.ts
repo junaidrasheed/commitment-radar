@@ -111,7 +111,7 @@ export class WorkflowRun {
 
   // ---------------- public API ----------------
   async start(): Promise<RunState> {
-    this.push({ type: "run_header", stepId: "run", workflow: this.run.workflow, mode: "live", subjectId: this.run.subjectId, model: this.o.meta?.model ?? null, toolMode: null, commit: this.o.meta?.commit ?? "dev", promptVersion: this.o.meta?.promptVersion ?? "p2" });
+    this.push({ type: "run_header", stepId: "run", workflow: this.run.workflow, mode: "live", subjectId: this.run.subjectId, model: this.o.meta?.model ?? null, toolMode: null, commit: this.o.meta?.commit ?? "dev", promptVersion: this.o.meta?.promptVersion ?? "unknown" });
     if (this.o.subject.workflow === "verification" && !["done_reported", "disputed"].includes(this.o.subject.commitment.state)) {
       return this.finishFailed(appError("BAD_REQUEST", "Only done-reported or disputed commitments can be verified"));
     }

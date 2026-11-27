@@ -22,6 +22,7 @@ export const AccessRequest = z.strictObject({ code: z.string().min(1).max(64) })
 export const Health = z.strictObject({
   ok: z.literal(true),
   version: z.string(),
+  promptVersion: z.string(),
   liveEnabled: z.boolean(),
   toolMode: z.union([ToolMode, z.literal("auto")]),
   model: z.string().nullable(),

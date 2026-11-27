@@ -19,7 +19,7 @@ import { randomId } from "./format";
 const LIVE_PAUSED_KEY = "cr-live-paused";
 const KEY = "cr-overlay-v1";
 
-export type Access = { liveEnabled: boolean; active: boolean; runsLeftToday: number; version: string; model: string | null; loaded: boolean };
+export type Access = { liveEnabled: boolean; active: boolean; runsLeftToday: number; version: string; promptVersion: string; model: string | null; loaded: boolean };
 export type Playback = { runId: string; index: number; total: number; playing: boolean; speed: 1 | 4 };
 
 type Store = {
@@ -92,7 +92,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const [overlay, setOverlay] = useState<Overlay>(() => emptyOverlay(workspace.id, workspace.seedVersion, workspace.demoDate));
   const [storageOk, setStorageOk] = useState(true);
   const [notice, setNotice] = useState<string | null>(null);
-  const [access, setAccess] = useState<Access>({ liveEnabled: false, active: false, runsLeftToday: 0, version: "dev", model: null, loaded: false });
+  const [access, setAccess] = useState<Access>({ liveEnabled: false, active: false, runsLeftToday: 0, version: "dev", promptVersion: "unknown", model: null, loaded: false });
   const [livePaused, setLivePausedState] = useState(false);
   const [playback, setPlayback] = useState<Record<string, Playback>>({});
   const [toasts, setToasts] = useState<{ id: string; text: string }[]>([]);
@@ -155,7 +155,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const refreshAccess = useCallback(async () => {
     try {
       const [h, a] = await Promise.all([fetch("/api/health").then((r) => r.json()), fetch("/api/access").then((r) => r.json())]);
-      setAccess({ liveEnabled: !!h.liveEnabled, active: !!a.active, runsLeftToday: a.runsLeftToday ?? 0, version: h.version ?? "dev", model: h.model ?? null, loaded: true });
+      setAccess({ liveEnabled: !!h.liveEnabled, active: !!a.active, runsLeftToday: a.runsLeftToday ?? 0, version: h.version ?? "dev", promptVersion: h.promptVersion ?? "unknown", model: h.model ?? null, loaded: true });
     } catch {
       setAccess((x) => ({ ...x, loaded: true }));
     }
@@ -278,8 +278,8 @@ export function StoreProvider({ children }: { children: ReactNode }) {
 
   const runnerFor = useCallback((subject: Subject, resume?: RunState) => new WorkflowRun({
     subject, transport: fetchTransport, clockNow: now, resume, onUpdate: saveRun,
-    meta: { commit: access.version, promptVersion: "p2", model: access.model },
-  }), [now, saveRun, access.version, access.model]);
+    meta: { commit: access.version, promptVersion: access.promptVersion, model: access.model },
+  }), [now, saveRun, access.version, access.promptVersion, access.model]);
 
   const startLive = useCallback(async (subject: Subject) => {
     const r = runnerFor(subject);

@@ -1,6 +1,7 @@
 // GET /api/health — specs/12 §4. Never echoes secrets; ?deep=1 with a valid cookie makes one minimal model call.
 import { connection } from "next/server";
 import { createLiveClient, liveEnv, LlmError, modelMix } from "@/lib/agents/llm";
+import { PROMPT_VERSION } from "@/lib/agents/prompts";
 import type { Health } from "@/lib/schemas";
 import { COOKIE_NAME, liveConfigured, verifyCookie } from "@/lib/server/access";
 
@@ -13,6 +14,7 @@ export async function GET(request: Request): Promise<Response> {
   const health: Health = {
     ok: true,
     version: env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? env.NEXT_PUBLIC_COMMIT_SHA?.slice(0, 7) ?? "dev",
+    promptVersion: PROMPT_VERSION,
     liveEnabled: enabled,
     toolMode,
     model: live ? modelMix(live) : null,

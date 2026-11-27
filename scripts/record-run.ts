@@ -3,6 +3,7 @@
 import { execFileSync } from "node:child_process";
 import { readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
+import { PROMPT_VERSION } from "@/lib/agents/prompts";
 import { RunEvent, type Commitment, type Source } from "@/lib/schemas";
 import { httpTransport, WorkflowRun, type Subject } from "@/lib/state/runner";
 
@@ -59,7 +60,7 @@ async function main() {
     subject = { workflow: "verification", commitment: c };
   } else throw new Error("--workflow must be extraction or verification");
 
-  const runner = new WorkflowRun({ subject, transport: httpTransport(base, { cookie }), clockNow: ws.demoDate, meta: { commit: head, promptVersion: "p2", model: health.model } });
+  const runner = new WorkflowRun({ subject, transport: httpTransport(base, { cookie }), clockNow: ws.demoDate, meta: { commit: head, promptVersion: PROMPT_VERSION, model: health.model } });
   const run = await runner.start();
   if (run.status !== "completed" || run.steps.some((s) => s.status === "failed" || s.status === "degraded")) {
     throw new Error(`Refusing: the run did not complete cleanly (${run.status}; ${run.steps.map((s) => `${s.id}:${s.status}`).join(", ")})`);
