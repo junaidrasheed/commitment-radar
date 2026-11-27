@@ -1,0 +1,22 @@
+{"type":"run_header","stepId":"run","workflow":"verification","mode":"recorded","subjectId":"C-03","model":"claude-sonnet-5-5 + claude-haiku","toolMode":null,"commit":"fde1dae","promptVersion":"p3","runId":"rec-wf2-c03","t":2,"seq":0,"liveRunId":"run-a1aa9878","recordedAt":1795774972483}
+{"type":"step_started","runId":"rec-wf2-c03","stepId":"verify","t":3,"seq":1,"agent":"verification","attempt":1}
+{"type":"llm_call","runId":"rec-wf2-c03","stepId":"verify","t":927,"seq":2,"callIndex":1,"inputTokens":2620,"outputTokens":106,"costUsd":0.00693,"ms":924}
+{"type":"tool_called","runId":"rec-wf2-c03","stepId":"verify","t":927,"seq":3,"callId":"c1","tool":"get_commitment","argsSummary":"{\"commitmentId\":\"C-03\"}"}
+{"type":"tool_result","runId":"rec-wf2-c03","stepId":"verify","t":927,"seq":4,"callId":"c1","ok":true,"resultSummary":"id, workspaceId, candidateId, projectId, title, description"}
+{"type":"tool_called","runId":"rec-wf2-c03","stepId":"verify","t":927,"seq":5,"callId":"c2","tool":"get_ticket","argsSummary":"{\"artifactId\":\"A-15\"}"}
+{"type":"tool_result","runId":"rec-wf2-c03","stepId":"verify","t":927,"seq":6,"callId":"c2","ok":true,"resultSummary":"artifactId, key, title, description, state, assigneePersonId"}
+{"type":"llm_call","runId":"rec-wf2-c03","stepId":"verify","t":1830,"seq":7,"callIndex":2,"inputTokens":3721,"outputTokens":107,"costUsd":0.0093632,"ms":903}
+{"type":"tool_called","runId":"rec-wf2-c03","stepId":"verify","t":1830,"seq":8,"callId":"c3","tool":"get_artifact","argsSummary":"{\"artifactId\":\"A-03\"}"}
+{"type":"tool_result","runId":"rec-wf2-c03","stepId":"verify","t":1830,"seq":9,"callId":"c3","ok":true,"resultSummary":"artifactId, title, kind, latestVersion, latestStatus, authorPersonId"}
+{"type":"tool_called","runId":"rec-wf2-c03","stepId":"verify","t":1830,"seq":10,"callId":"c4","tool":"get_artifact_history","argsSummary":"{\"artifactId\":\"A-03\"}"}
+{"type":"tool_result","runId":"rec-wf2-c03","stepId":"verify","t":1830,"seq":11,"callId":"c4","ok":true,"resultSummary":"artifactId, versions, shares"}
+{"type":"llm_call","runId":"rec-wf2-c03","stepId":"verify","t":2947,"seq":12,"callIndex":3,"inputTokens":4220,"outputTokens":128,"costUsd":0.010692,"ms":1117}
+{"type":"tool_called","runId":"rec-wf2-c03","stepId":"verify","t":2947,"seq":13,"callId":"c5","tool":"search_artifacts","argsSummary":"{\"projectId\":\"PR-ATLAS\",\"query\":\"data migration runbook\"}"}
+{"type":"tool_result","runId":"rec-wf2-c03","stepId":"verify","t":2949,"seq":14,"callId":"c5","ok":true,"resultSummary":"2 results"}
+{"type":"llm_call","runId":"rec-wf2-c03","stepId":"verify","t":3706,"seq":15,"callIndex":4,"inputTokens":4458,"outputTokens":54,"costUsd":0.0104016,"ms":757}
+{"type":"note","runId":"rec-wf2-c03","stepId":"verify","t":3706,"seq":16,"message":"Repeated get_artifact call not re-run (same as c3)"}
+{"type":"llm_call","runId":"rec-wf2-c03","stepId":"verify","t":5769,"seq":17,"callIndex":5,"inputTokens":4543,"outputTokens":300,"costUsd":0.0132946,"ms":2063}
+{"type":"handoff","runId":"rec-wf2-c03","stepId":"verify","t":5770,"seq":18,"from":"verification","to":"manager","count":1,"summary":"Verdict: conflicting"}
+{"type":"output","runId":"rec-wf2-c03","stepId":"verify","t":5770,"seq":19,"output":{"commitmentId":"C-03","perCriterion":[{"criterion":"Final data migration runbook shared with Daniel","status":"conflicting","evidence":[{"artifactId":"A-15","version":null,"shareAt":null,"ticketState":"done"},{"artifactId":"A-03","version":"0.9","shareAt":"2026-11-23T17:50:00+05:00","ticketState":null}],"note":"Ticket ATL-105 is Done, but A-03 is only draft v0.9 marked not for client distribution. Its one share went to P-03, not Daniel (P-10)."}],"verdict":"conflicting","rationale":"ATL-105 is Done and the done report says delivered. The linked runbook A-03 is still draft v0.9 with sections 4-6 unfinished. It was shared only with P-03, never with Daniel (P-10). No final version exists."}}
+{"type":"step_completed","runId":"rec-wf2-c03","stepId":"verify","t":5770,"seq":20,"llmCalls":5,"toolCalls":5,"ms":5767}
+{"type":"run_completed","stepId":"run","llmCalls":5,"toolCalls":5,"estimatedCostUsd":0.0506814,"runId":"rec-wf2-c03","t":6551,"seq":21}

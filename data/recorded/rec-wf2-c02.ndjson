@@ -1,0 +1,17 @@
+{"type":"run_header","stepId":"run","workflow":"verification","mode":"recorded","subjectId":"C-02","model":"claude-sonnet-5-5 + claude-haiku","toolMode":null,"commit":"fde1dae","promptVersion":"p3","runId":"rec-wf2-c02","t":1,"seq":0,"liveRunId":"run-0b0d722a","recordedAt":1795774956507}
+{"type":"step_started","runId":"rec-wf2-c02","stepId":"verify","t":1,"seq":1,"agent":"verification","attempt":1}
+{"type":"llm_call","runId":"rec-wf2-c02","stepId":"verify","t":953,"seq":2,"callIndex":1,"inputTokens":2640,"outputTokens":106,"costUsd":0.006974000000000001,"ms":951}
+{"type":"tool_called","runId":"rec-wf2-c02","stepId":"verify","t":953,"seq":3,"callId":"c1","tool":"get_ticket","argsSummary":"{\"artifactId\":\"A-14\"}"}
+{"type":"tool_result","runId":"rec-wf2-c02","stepId":"verify","t":954,"seq":4,"callId":"c1","ok":true,"resultSummary":"artifactId, key, title, description, state, assigneePersonId"}
+{"type":"tool_called","runId":"rec-wf2-c02","stepId":"verify","t":954,"seq":5,"callId":"c2","tool":"get_commitment","argsSummary":"{\"commitmentId\":\"C-02\"}"}
+{"type":"tool_result","runId":"rec-wf2-c02","stepId":"verify","t":954,"seq":6,"callId":"c2","ok":true,"resultSummary":"id, workspaceId, candidateId, projectId, title, description"}
+{"type":"llm_call","runId":"rec-wf2-c02","stepId":"verify","t":1898,"seq":7,"callIndex":2,"inputTokens":3726,"outputTokens":107,"costUsd":0.0093742,"ms":944}
+{"type":"tool_called","runId":"rec-wf2-c02","stepId":"verify","t":1899,"seq":8,"callId":"c3","tool":"get_artifact_history","argsSummary":"{\"artifactId\":\"A-02\"}"}
+{"type":"tool_result","runId":"rec-wf2-c02","stepId":"verify","t":1899,"seq":9,"callId":"c3","ok":true,"resultSummary":"artifactId, versions, shares"}
+{"type":"tool_called","runId":"rec-wf2-c02","stepId":"verify","t":1899,"seq":10,"callId":"c4","tool":"get_artifact","argsSummary":"{\"artifactId\":\"A-02\"}"}
+{"type":"tool_result","runId":"rec-wf2-c02","stepId":"verify","t":1899,"seq":11,"callId":"c4","ok":true,"resultSummary":"artifactId, title, kind, latestVersion, latestStatus, authorPersonId"}
+{"type":"llm_call","runId":"rec-wf2-c02","stepId":"verify","t":4261,"seq":12,"callIndex":3,"inputTokens":4186,"outputTokens":328,"costUsd":0.0128172,"ms":2361}
+{"type":"handoff","runId":"rec-wf2-c02","stepId":"verify","t":4264,"seq":13,"from":"verification","to":"manager","count":1,"summary":"Verdict: verified"}
+{"type":"output","runId":"rec-wf2-c02","stepId":"verify","t":4264,"seq":14,"output":{"commitmentId":"C-02","perCriterion":[{"criterion":"Weekly status report (final) shared with Daniel","status":"met","evidence":[{"artifactId":"A-02","version":"1.0","shareAt":"2026-11-20T17:30:00+05:00","ticketState":null},{"artifactId":"A-14","version":null,"shareAt":null,"ticketState":"done"}],"note":"A-02 v1.0 is final and was shared with P-10, the commitment's counterparty (Daniel), on 2026-11-20 at 17:30+05:00. That is before the check time."}],"verdict":"verified","rationale":"Ticket ATL-104 (A-14) is done and links to A-02. A-02 v1.0 has status final and was shared only with P-10 (Daniel) at 17:30 on 20 Nov. That is before the done report and the check time, so the one criterion is met."}}
+{"type":"step_completed","runId":"rec-wf2-c02","stepId":"verify","t":4265,"seq":15,"llmCalls":3,"toolCalls":4,"ms":4263}
+{"type":"run_completed","stepId":"run","llmCalls":3,"toolCalls":4,"estimatedCostUsd":0.0291654,"runId":"rec-wf2-c02","t":5017,"seq":16}

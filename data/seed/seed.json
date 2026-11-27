@@ -866,10 +866,784 @@
         "state": "in_progress"
       },
       "reason": null
+    },
+    {
+      "id": "AU-seedt001",
+      "atDemo": "2026-11-25T18:00:00+05:00",
+      "atReal": 1795611600000,
+      "actor": "system",
+      "action": "candidate_created",
+      "subjectType": "candidate",
+      "subjectId": "CD-bd7920c9-01",
+      "before": null,
+      "after": {
+        "status": "pending_review",
+        "title": "Send the product catalogue export"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seedt002",
+      "atDemo": "2026-11-25T18:00:00+05:00",
+      "atReal": 1795611600000,
+      "actor": "system",
+      "action": "candidate_created",
+      "subjectType": "candidate",
+      "subjectId": "CD-bd7920c9-02",
+      "before": null,
+      "after": {
+        "status": "pending_review",
+        "title": "Run QA smoke tests before each release"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seedt003",
+      "atDemo": "2026-11-25T18:00:00+05:00",
+      "atReal": 1795611600000,
+      "actor": "system",
+      "action": "candidate_created",
+      "subjectType": "candidate",
+      "subjectId": "CD-bd7920c9-03",
+      "before": null,
+      "after": {
+        "status": "pending_review",
+        "title": "Share the mobile navigation prototype"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seedt004",
+      "atDemo": "2026-11-25T18:00:00+05:00",
+      "atReal": 1795611600000,
+      "actor": "system",
+      "action": "candidate_created",
+      "subjectType": "candidate",
+      "subjectId": "CD-bd7920c9-04",
+      "before": null,
+      "after": {
+        "status": "pending_review",
+        "title": "Draft the analytics event spec"
+      },
+      "reason": null
+    },
+    {
+      "id": "AU-seedt005",
+      "atDemo": "2026-11-25T18:00:00+05:00",
+      "atReal": 1795611600000,
+      "actor": "system",
+      "action": "run_completed",
+      "subjectType": "run",
+      "subjectId": "rec-wf1-t2",
+      "before": null,
+      "after": {
+        "workflow": "extraction",
+        "llmCalls": 11
+      },
+      "reason": null
     }
   ],
-  "candidates": [],
-  "observations": [],
-  "processedSources": {},
-  "fromRecording": null
+  "candidates": [
+    {
+      "id": "CD-bd7920c9-01",
+      "workspaceId": "ws-kestrel",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "title": "Send the product catalogue export",
+      "action": "Send the product catalogue export to the agency team by Monday.",
+      "speechAct": "promise",
+      "condition": null,
+      "trigger": null,
+      "acceptance": {
+        "status": "not_applicable",
+        "evidence": null
+      },
+      "ownerProposal": {
+        "owner": {
+          "personId": "P-11",
+          "teamId": null
+        },
+        "basis": "speaker",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-006",
+          "quote": "We'll send you the product catalogue export by Monday.",
+          "startOffset": 344,
+          "endOffset": 398,
+          "kind": "owner"
+        },
+        "certainty": "high",
+        "ambiguousBetween": [],
+        "unresolvedReason": "The Monday deadline was not checked with the date tool, so it is not recorded as a deadline. The agency team is not a named person, so no counterparty is set."
+      },
+      "counterpartyPersonId": null,
+      "owedBy": "client",
+      "deadlineProposal": {
+        "phrase": "by Monday",
+        "date": "2026-11-30",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-006",
+          "quote": "We'll send you the product catalogue export by Monday.",
+          "startOffset": 344,
+          "endOffset": 398,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "proposedCriteria": [
+        "Product catalogue export file delivered to the agency team",
+        "Export is a CSV with variant attributes in separate columns"
+      ],
+      "evidence": [
+        {
+          "sourceId": "T2",
+          "segmentId": "T2-006",
+          "quote": "We'll send you the product catalogue export by Monday.",
+          "startOffset": 344,
+          "endOffset": 398,
+          "kind": "statement"
+        }
+      ],
+      "fieldCertainty": {
+        "speechAct": "high",
+        "owner": "high",
+        "deadline": "medium",
+        "criteria": "medium"
+      },
+      "contextFacts": [],
+      "challenge": {
+        "verdict": "uphold",
+        "issues": [],
+        "evidence": [],
+        "reason": "Elena clearly promises the export, and the Monday date resolved to 2026-11-30. C-08 is a different deliverable (the brand asset pack), so this isn't a duplicate."
+      },
+      "possibleDuplicates": [],
+      "duplicateOf": null,
+      "reviewReasons": [],
+      "status": "pending_review",
+      "clarification": null,
+      "rejectionReason": null,
+      "createdAt": "2026-11-25T18:00:00+05:00"
+    },
+    {
+      "id": "CD-bd7920c9-02",
+      "workspaceId": "ws-kestrel",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "title": "Run QA smoke tests before each release",
+      "action": "QA runs smoke tests before every release goes live.",
+      "speechAct": "promise",
+      "condition": null,
+      "trigger": null,
+      "acceptance": {
+        "status": "not_applicable",
+        "evidence": null
+      },
+      "ownerProposal": {
+        "owner": {
+          "personId": null,
+          "teamId": null
+        },
+        "basis": null,
+        "evidence": null,
+        "certainty": "low",
+        "ambiguousBetween": [],
+        "unresolvedReason": "The work is assigned to 'QA', which is not a person or a team in the directory, and Bilal did not commit himself to it."
+      },
+      "counterpartyPersonId": null,
+      "owedBy": "firm",
+      "deadlineProposal": {
+        "phrase": null,
+        "date": null,
+        "time": null,
+        "precision": "none",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": null,
+        "evidence": null,
+        "certainty": "low",
+        "alternatives": [],
+        "unresolvedReason": "The statement describes a recurring practice tied to each release, with no specific due date or deadline phrase."
+      },
+      "proposedCriteria": [
+        "Smoke test results recorded for each release before go-live"
+      ],
+      "evidence": [
+        {
+          "sourceId": "T2",
+          "segmentId": "T2-013",
+          "quote": "QA will handle the smoke tests before each release.",
+          "startOffset": 813,
+          "endOffset": 864,
+          "kind": "statement"
+        }
+      ],
+      "fieldCertainty": {
+        "speechAct": "medium",
+        "owner": "low",
+        "deadline": "low",
+        "criteria": "medium"
+      },
+      "contextFacts": [],
+      "challenge": {
+        "verdict": "flag",
+        "issues": [
+          {
+            "field": "owner",
+            "problem": "Bilal says only 'QA' will do this. No person or team was named, and the directory returned no match, so the owner can't be assigned."
+          },
+          {
+            "field": "speechAct",
+            "problem": "This reads as a general statement of the testing process, not a dated deliverable. A person should decide whether it is a trackable commitment."
+          }
+        ],
+        "evidence": [
+          {
+            "segmentId": "T2-013",
+            "quote": "QA will handle the smoke tests before each release."
+          }
+        ],
+        "reason": "The owner is unresolved and the statement describes a recurring process, so a person should review it."
+      },
+      "possibleDuplicates": [],
+      "duplicateOf": null,
+      "reviewReasons": [
+        "owner_unresolved",
+        "deadline_unresolved",
+        "challenger_flag"
+      ],
+      "status": "pending_review",
+      "clarification": null,
+      "rejectionReason": null,
+      "createdAt": "2026-11-25T18:00:00+05:00"
+    },
+    {
+      "id": "CD-bd7920c9-03",
+      "workspaceId": "ws-kestrel",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "title": "Share the mobile navigation prototype",
+      "action": "Share the mobile navigation prototype with Elena's team by Thursday.",
+      "speechAct": "offer",
+      "condition": {
+        "text": "Offer made on the basis that it would be helpful to the client",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-016",
+          "quote": "if that helps",
+          "startOffset": 1093,
+          "endOffset": 1106,
+          "kind": "condition"
+        },
+        "date": null
+      },
+      "trigger": null,
+      "acceptance": {
+        "status": "explicit",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-017",
+          "quote": "Yes please.",
+          "startOffset": 1116,
+          "endOffset": 1127,
+          "kind": "acceptance"
+        }
+      },
+      "ownerProposal": {
+        "owner": {
+          "personId": "P-08",
+          "teamId": null
+        },
+        "basis": "accepted_assignment",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-016",
+          "quote": "I can share the mobile navigation prototype by Thursday if that helps.",
+          "startOffset": 1037,
+          "endOffset": 1107,
+          "kind": "owner"
+        },
+        "certainty": "high",
+        "ambiguousBetween": [],
+        "unresolvedReason": "The Thursday deadline was not checked with the date tool, so it is not recorded as a deadline."
+      },
+      "counterpartyPersonId": "P-11",
+      "owedBy": "firm",
+      "deadlineProposal": {
+        "phrase": "by Thursday",
+        "date": "2026-11-26",
+        "time": null,
+        "precision": "date",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": "relative",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-016",
+          "quote": "I can share the mobile navigation prototype by Thursday if that helps.",
+          "startOffset": 1037,
+          "endOffset": 1107,
+          "kind": "deadline"
+        },
+        "certainty": "medium",
+        "alternatives": [],
+        "unresolvedReason": null
+      },
+      "proposedCriteria": [
+        "Mobile navigation prototype shared with the client",
+        "Prototype covers category menu and search (checkout not yet included)"
+      ],
+      "evidence": [
+        {
+          "sourceId": "T2",
+          "segmentId": "T2-016",
+          "quote": "I can share the mobile navigation prototype by Thursday if that helps.",
+          "startOffset": 1037,
+          "endOffset": 1107,
+          "kind": "statement"
+        },
+        {
+          "sourceId": "T2",
+          "segmentId": "T2-017",
+          "quote": "Yes please.",
+          "startOffset": 1116,
+          "endOffset": 1127,
+          "kind": "acceptance"
+        },
+        {
+          "sourceId": "T2",
+          "segmentId": "T2-016",
+          "quote": "if that helps",
+          "startOffset": 1093,
+          "endOffset": 1106,
+          "kind": "condition"
+        }
+      ],
+      "fieldCertainty": {
+        "speechAct": "high",
+        "owner": "high",
+        "deadline": "medium",
+        "criteria": "medium"
+      },
+      "contextFacts": [],
+      "challenge": {
+        "verdict": "uphold",
+        "issues": [],
+        "evidence": [],
+        "reason": "Zoya's offer was accepted outright ('Yes please'), which satisfies the 'if that helps' condition. Thursday resolved to 2026-11-26. C-05 is a different deliverable (checkout wireframes)."
+      },
+      "possibleDuplicates": [],
+      "duplicateOf": null,
+      "reviewReasons": [
+        "conditional"
+      ],
+      "status": "pending_review",
+      "clarification": null,
+      "rejectionReason": null,
+      "createdAt": "2026-11-25T18:00:00+05:00"
+    },
+    {
+      "id": "CD-bd7920c9-04",
+      "workspaceId": "ws-kestrel",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "title": "Draft the analytics event spec",
+      "action": "Draft the analytics event specification listing which events will be tracked.",
+      "speechAct": "promise",
+      "condition": null,
+      "trigger": null,
+      "acceptance": {
+        "status": "not_applicable",
+        "evidence": null
+      },
+      "ownerProposal": {
+        "owner": {
+          "personId": "P-09",
+          "teamId": null
+        },
+        "basis": "speaker",
+        "evidence": {
+          "sourceId": "T2",
+          "segmentId": "T2-020",
+          "quote": "I'll draft the analytics event spec.",
+          "startOffset": 1281,
+          "endOffset": 1317,
+          "kind": "owner"
+        },
+        "certainty": "high",
+        "ambiguousBetween": [],
+        "unresolvedReason": "The marketing team that will review the spec is not a named person, so no counterparty is set."
+      },
+      "counterpartyPersonId": null,
+      "owedBy": "firm",
+      "deadlineProposal": {
+        "phrase": null,
+        "date": null,
+        "time": null,
+        "precision": "none",
+        "daypart": null,
+        "timezone": "Asia/Karachi",
+        "basis": null,
+        "evidence": null,
+        "certainty": "low",
+        "alternatives": [],
+        "unresolvedReason": "No due date is stated for the analytics event specification."
+      },
+      "proposedCriteria": [
+        "Analytics event spec document listing tracked events shared with the client"
+      ],
+      "evidence": [
+        {
+          "sourceId": "T2",
+          "segmentId": "T2-020",
+          "quote": "I'll draft the analytics event spec.",
+          "startOffset": 1281,
+          "endOffset": 1317,
+          "kind": "statement"
+        }
+      ],
+      "fieldCertainty": {
+        "speechAct": "high",
+        "owner": "high",
+        "deadline": "low",
+        "criteria": "medium"
+      },
+      "contextFacts": [],
+      "challenge": {
+        "verdict": "uphold",
+        "issues": [],
+        "evidence": [],
+        "reason": "Ali H. made a clear first-person promise and the directory maps him to P-09. No deadline was stated, which is accurately recorded as none."
+      },
+      "possibleDuplicates": [],
+      "duplicateOf": null,
+      "reviewReasons": [
+        "deadline_unresolved"
+      ],
+      "status": "pending_review",
+      "clarification": null,
+      "rejectionReason": null,
+      "createdAt": "2026-11-25T18:00:00+05:00"
+    }
+  ],
+  "observations": [
+    {
+      "id": "OB-bd7920c9-01",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-003",
+        "quote": "Let's agree next steps for the catalogue migration.",
+        "startOffset": 119,
+        "endOffset": 170,
+        "kind": "statement"
+      },
+      "note": "Meeting framing with no specific obligation.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-02",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-004",
+        "quote": "The product data review last week went well. Most of the category mappings were approved.",
+        "startOffset": 178,
+        "endOffset": 267,
+        "kind": "statement"
+      },
+      "note": "Status report on a past review, no obligation.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-03",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-005",
+        "quote": "The remaining issue on our side is the export format.",
+        "startOffset": 282,
+        "endOffset": 335,
+        "kind": "statement"
+      },
+      "note": "Describes an open issue without committing to anything.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-04",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-007",
+        "quote": "CSV is fine for us, as long as the variant attributes are in separate columns.",
+        "startOffset": 408,
+        "endOffset": 486,
+        "kind": "statement"
+      },
+      "note": "States an acceptable format requirement for the export in SP-004, not a new commitment.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-05",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-008",
+        "quote": "That's how our system exports it by default.",
+        "startOffset": 495,
+        "endOffset": 539,
+        "kind": "statement"
+      },
+      "note": "Confirms default export behaviour, no new obligation.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-06",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-009",
+        "quote": "And the launch date. Where are we on November?",
+        "startOffset": 548,
+        "endOffset": 594,
+        "kind": "statement"
+      },
+      "note": "Question about launch status.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-07",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "declined",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-010",
+        "quote": "We can't commit to the November launch date; realistically it's mid-December.",
+        "startOffset": 603,
+        "endOffset": 680,
+        "kind": "statement"
+      },
+      "note": "Bilal explicitly refuses to commit to November and only says mid-December is realistic.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-08",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-011",
+        "quote": "That's disappointing, but I'd rather have a stable launch.",
+        "startOffset": 689,
+        "endOffset": 747,
+        "kind": "statement"
+      },
+      "note": "Client reaction, no obligation.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-09",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-012",
+        "quote": "How will releases be tested before they go live?",
+        "startOffset": 756,
+        "endOffset": 804,
+        "kind": "statement"
+      },
+      "note": "Question; the answer is captured in SP-011.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-10",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-014",
+        "quote": "The test data is ready. It mirrors the structure of the production catalogue.",
+        "startOffset": 874,
+        "endOffset": 951,
+        "kind": "statement"
+      },
+      "note": "Status statement that test data is ready.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-11",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-015",
+        "quote": "The mobile navigation was the main complaint from our store managers.",
+        "startOffset": 960,
+        "endOffset": 1029,
+        "kind": "statement"
+      },
+      "note": "Background feedback, no obligation.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-12",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-017",
+        "quote": "Yes please.",
+        "startOffset": 1116,
+        "endOffset": 1127,
+        "kind": "statement"
+      },
+      "note": "Acceptance of SP-014, which is captured there; not a separate commitment.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-13",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-018",
+        "quote": "The prototype covers the category menu and search, not checkout yet.",
+        "startOffset": 1135,
+        "endOffset": 1203,
+        "kind": "statement"
+      },
+      "note": "Clarifies the scope of the prototype in SP-014.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-14",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-019",
+        "quote": "On analytics, we need to know which events will be tracked.",
+        "startOffset": 1212,
+        "endOffset": 1271,
+        "kind": "statement"
+      },
+      "note": "States a need without addressing a person; the resulting commitment is captured in SP-018.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-15",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-021",
+        "quote": "Thank you. Our marketing team will want to see it.",
+        "startOffset": 1326,
+        "endOffset": 1376,
+        "kind": "statement"
+      },
+      "note": "Thanks and context about the audience for the spec.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-16",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "offer",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-022",
+        "quote": "We could also run a short usability session with your store managers, if that's ever useful.",
+        "startOffset": 1384,
+        "endOffset": 1476,
+        "kind": "statement"
+      },
+      "note": "Tentative, conditional offer that Elena did not accept.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-17",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-023",
+        "quote": "Let me think about it.",
+        "startOffset": 1485,
+        "endOffset": 1507,
+        "kind": "statement"
+      },
+      "note": "Elena defers the decision on SP-020 rather than accepting.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-18",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "intention",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-024",
+        "quote": "It would be great to get a weekly status email.",
+        "startOffset": 1516,
+        "endOffset": 1563,
+        "kind": "statement"
+      },
+      "note": "Expressed wish for a weekly status email that nobody accepted.",
+      "injection": false
+    },
+    {
+      "id": "OB-bd7920c9-19",
+      "sourceId": "T2",
+      "runId": "rec-wf1-t2",
+      "speechAct": "discussion",
+      "evidence": {
+        "sourceId": "T2",
+        "segmentId": "T2-025",
+        "quote": "Let's discuss cadence next week.",
+        "startOffset": 1572,
+        "endOffset": 1604,
+        "kind": "statement"
+      },
+      "note": "Defers the status email cadence to a later discussion without committing to anything.",
+      "injection": false
+    }
+  ],
+  "processedSources": {
+    "T2": [
+      "rec-wf1-t2"
+    ]
+  },
+  "fromRecording": "rec-wf1-t2"
 }

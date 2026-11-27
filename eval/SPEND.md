@@ -20,3 +20,8 @@ Appended automatically after `npm run eval` and `npm run record` (specs/16 §3, 
 | 2026-11-26T19:06 | agent test (classification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T14-06-42-864Z-classification.json | 2 | 0.0000 |
 | 2026-11-26T19:08 | agent test (classification) (local model, not the organizer key) | eval/reports/local/agent-2026-11-26T14-08-51-726Z-classification.json | 1 | 0.0000 |
 | 2026-11-26T19:12 | eval (local model, not the organizer key) | eval/reports/local/2026-11-26T14-09-18-983Z-61a21b0.json | 25 | 0.0000 |
+| 2026-11-26T20:25 | eval (local model, not the organizer key) | eval/reports/local/2026-11-26T15-21-59-465Z-076c151.json | 30 | 0.0000 |
+| 2026-11-27T15:19 | record | data/recorded/rec-wf1-t1.ndjson@1795774599128 | 24 | 0.2316 |
+| 2026-11-27T15:21 | record | data/recorded/rec-wf1-t2.ndjson@1795774806351 | 11 | 0.1184 |
+| 2026-11-27T15:22 | record | data/recorded/rec-wf2-c02.ndjson@1795774956507 | 3 | 0.0292 |
+| 2026-11-27T15:22 | record | data/recorded/rec-wf2-c03.ndjson@1795774972483 | 5 | 0.0507 |
