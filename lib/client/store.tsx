@@ -1,5 +1,6 @@
 "use client";
 // Visitor state (D-013/D-014): bundled seed + a localStorage overlay. All business rules go through the engines.
+import { AppLoading } from "@/components/loading";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { DateTime } from "luxon";
 import { effective, type EffectiveState } from "@/lib/engines/effective";
@@ -416,7 +417,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   };
   // Everything depends on browser state and the demo clock, so the server-rendered shell is a static frame
   // (Luxon reads the clock while parsing, which Cache Components forbids during prerender).
-  if (!ready) return <div className="flex min-h-screen items-center justify-center text-[14px] text-muted-text" role="status">Loading the demo workspace…</div>;
+  if (!ready) return <AppLoading />;
   return <Ctx.Provider value={value}>{children}</Ctx.Provider>;
 }
 

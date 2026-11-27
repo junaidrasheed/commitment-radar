@@ -567,6 +567,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** the full T1–T5 eval (simplest provenance, ≈ $0.35 more); showing recordings and eval as separate tables.
 - **Consequences:** recordings are run against production through HTTP and the eval runs in process; both use the same runner, agents and gateway. A change to agent code after the recordings means re-recording or a full eval.
 
+## D-088 — Skeleton loader instead of loading text
+- **Date:** 2026-11-27 · **Status:** Accepted · **By:** owner ("during reloads I am seeing a 'Loading the demo workspace' lets replace it with an actual loader instead")
+- **Context:** until the browser's saved state is read, the app showed a centred line of text, which flashed on every reload.
+- **Decision:** a skeleton of the app shell and the page layout in the D-086 style, with the text kept for screen readers only (`specs/15` §7).
+- **Alternatives:** a spinner (still a blank page); reading storage during server render (not possible: the state lives in the browser).
+- **Consequences:** presentation only.
+
 ---
 
 ## Open decisions
