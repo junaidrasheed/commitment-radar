@@ -36,7 +36,7 @@ export const ReviewReason = z.enum([
   "conditional", "has_trigger", "context_not_investigated", "challenger_flag", "not_challenged", "possible_duplicate", "resolution_failed",
 ]);
 export const ErrorCode = z.enum([
-  "BAD_REQUEST", "NOT_FOUND", "NO_ACCESS", "LIVE_DISABLED", "RUN_LIMIT", "RATE_LIMITED", "RUN_CAP", "LLM_AUTH", "LLM_BUDGET",
+  "BAD_REQUEST", "NOT_FOUND", "NO_ACCESS", "LIVE_DISABLED", "RUN_LIMIT", "RATE_LIMITED", "RUN_CAP", "LLM_AUTH", "LLM_BUDGET", "LLM_MODEL",
   "LLM_RATE_LIMIT", "LLM_UNAVAILABLE", "STEP_TIMEOUT", "OUTPUT_INVALID", "TOOL_CAP", "INTERRUPTED", "CANCELLED", "INTERNAL",
 ]);
 

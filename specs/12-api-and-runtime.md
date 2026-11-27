@@ -125,14 +125,15 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 | `RUN_CAP` | run reached its model-call cap | no | terminal |
 | `LLM_AUTH` | key rejected | no | terminal |
 | `LLM_BUDGET` | key spend cap reached | no | terminal |
+| `LLM_MODEL` | the gateway does not offer the configured model (404, 400 naming the model, or 401/403 saying the key cannot use that model, D-083) | no | terminal |
 | `LLM_RATE_LIMIT` | gateway 429 after in-step retries | yes | retryable |
-| `LLM_UNAVAILABLE` | gateway error, timeout, model not enabled | yes | retryable |
+| `LLM_UNAVAILABLE` | gateway error, timeout | yes | retryable |
 | `STEP_TIMEOUT` | 240 s internal limit | yes | retryable |
 | `OUTPUT_INVALID` | output failed schema/post-checks after one repair | yes | retryable |
 | `TOOL_CAP` | tool budget exceeded after the budget message | yes | retryable |
 | `INTERRUPTED` / `CANCELLED` | reload / user cancel | yes | retryable |
 | `INTERNAL` | bug; generic message | yes | retryable |
-Tool-level errors (`BAD_ARGS`, `NOT_FOUND`, `OUT_OF_SCOPE`) are returned to the model as tool results and never fail a step. `LIVE_DISABLED`, `LLM_AUTH` and `LLM_BUDGET` each show their own message (`specs/15` §8), so the cause is visible on screen.
+Tool-level errors (`BAD_ARGS`, `NOT_FOUND`, `OUT_OF_SCOPE`) are returned to the model as tool results and never fail a step. `LIVE_DISABLED`, `LLM_AUTH`, `LLM_BUDGET` and `LLM_MODEL` each show their own message (`specs/15` §8), so the cause is visible on screen.
 
 ## 7. Applying results to the overlay (run reducer, isomorphic)
 | Workflow | On `run_completed` |

@@ -532,6 +532,13 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 - **Alternatives:** keeping the judge guide in the header for visibility (it is the judges' entry point; the sidebar is always on screen, so it stays one click away).
 - **Consequences:** presentation only.
 
+## D-083 — A wrong model name is its own terminal error
+- **Date:** 2026-11-27 · **Status:** Accepted · **By:** owner ("fix the model error message first, then record")
+- **Context:** the first live run failed at the Planner with "Live runs are unavailable". The deep health check said `LLM_AUTH`, but the key was fine: the gateway names the fast model `claude-haiku`, not `claude-haiku-5-5`, and LiteLLM answers a model the key cannot use with 401. Model-not-found errors were also mapped to the retryable `LLM_UNAVAILABLE`, so retrying would never help.
+- **Decision:** new terminal code `LLM_MODEL` (`specs/12` §6): 404, a 400 naming the model, or a 401/403 whose message says the key cannot use the model or the model is unknown. It shows "The model gateway doesn't offer the model this server is set to use" (`specs/15` §8). A plain 401/403 stays `LLM_AUTH`.
+- **Alternatives:** keeping one "unavailable" message; listing the gateway's models at startup (an extra call per cold start).
+- **Consequences:** `lib/agents/llm.ts` changes, so it lands before the recordings (`specs/16` §4 re-record rule).
+
 ---
 
 ## Open decisions

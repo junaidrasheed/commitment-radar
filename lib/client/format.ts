@@ -70,6 +70,7 @@ export function errorMessage(code: ErrorCode | string, where: "step" | "access" 
     case "LIVE_DISABLED": return "Live runs aren't set up on this server yet (model or access code missing). Recorded runs still work.";
     case "LLM_AUTH": return "The model gateway rejected the key. Live runs are unavailable; recorded runs still work.";
     case "LLM_BUDGET": return "The model budget for this key is used up. Live runs are unavailable; recorded runs still work.";
+    case "LLM_MODEL": return "The model gateway doesn't offer the model this server is set to use. Live runs are unavailable; recorded runs still work.";
     case "RATE_LIMITED": return where === "access" ? "Too many attempts. Try again in 10 minutes." : "The model is busy. Try again in a minute.";
     case "LLM_RATE_LIMIT": return "The model is busy. Try again in a minute.";
     case "LLM_UNAVAILABLE": case "STEP_TIMEOUT": case "INTERNAL": return "This step didn't finish. Retry it — completed steps are kept.";

@@ -19,6 +19,7 @@ export const ERROR_META: Record<Code, { retryable: boolean; category: ErrorCateg
   RUN_CAP: { retryable: false, category: "terminal", message: "This run reached its model-call cap." },
   LLM_AUTH: { retryable: false, category: "terminal", message: "The model gateway rejected the key." },
   LLM_BUDGET: { retryable: false, category: "terminal", message: "The model budget for this key is used up." },
+  LLM_MODEL: { retryable: false, category: "terminal", message: "The model gateway does not offer the configured model." },
   LLM_RATE_LIMIT: { retryable: true, category: "retryable", message: "The model gateway is busy. Retry this step." },
   LLM_UNAVAILABLE: { retryable: true, category: "retryable", message: "The model gateway did not respond. Retry this step." },
   STEP_TIMEOUT: { retryable: true, category: "retryable", message: "The step took too long. Retry this step." },

@@ -41,6 +41,6 @@ export function stepDef(workflow: Workflow, stepId: string): StepDef | undefined
 }
 
 /** Terminal codes stop scheduling and fail the run (specs/12 §1a). */
-export const TERMINAL_CODES = new Set(["LLM_AUTH", "LLM_BUDGET", "NO_ACCESS", "RUN_LIMIT", "LIVE_DISABLED", "BAD_REQUEST", "NOT_FOUND", "RUN_CAP"]);
+export const TERMINAL_CODES = new Set(["LLM_AUTH", "LLM_BUDGET", "LLM_MODEL", "NO_ACCESS", "RUN_LIMIT", "LIVE_DISABLED", "BAD_REQUEST", "NOT_FOUND", "RUN_CAP"]);
 /** Codes the runner retries automatically once after 3 s (specs/12 §5). */
 export const AUTO_RETRY_CODES = new Set(["LLM_RATE_LIMIT", "LLM_UNAVAILABLE", "STEP_TIMEOUT", "RATE_LIMITED", "OUTPUT_INVALID", "TOOL_CAP", "INTERNAL"]);

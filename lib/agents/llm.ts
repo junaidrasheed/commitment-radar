@@ -67,6 +67,9 @@ export function liveClients(env: LiveEnv): LlmFor {
 /** Models that rejected `temperature` in this server instance; it is not sent to them again (specs/12 §8). */
 const noTemperature = new Set<string>();
 
+/** 401/403 messages that mean "this key cannot use that model" or "no such model" (LiteLLM wording varies by version). */
+const MODEL_REFUSED = /not allowed to access model|can only access models|invalid model|model[^.]*not (found|exist|supported|available)|model_not_found|unknown model|no (deployment|model) (found|available)/;
+
 export function mapGatewayError(e: unknown): LlmError {
   if (e instanceof LlmError) return e;
   if (e instanceof OpenAI.APIUserAbortError) return new LlmError("STEP_TIMEOUT", "The step was aborted");
@@ -74,11 +77,13 @@ export function mapGatewayError(e: unknown): LlmError {
   if (e instanceof OpenAI.APIError) {
     const msg = String(e.message ?? "").toLowerCase();
     if (/budget|spend|exceeded your current quota|insufficient_quota|credit/.test(msg)) return new LlmError("LLM_BUDGET", "Model budget reached");
+    // D-083: LiteLLM answers a model the key cannot use with 401; that is a wrong model name, not a bad key.
+    if ((e.status === 401 || e.status === 403) && MODEL_REFUSED.test(msg)) return new LlmError("LLM_MODEL", "The gateway does not offer the configured model");
     if (e.status === 401 || e.status === 403) return new LlmError("LLM_AUTH", "The model key was rejected");
     if (e.status === 429) return new LlmError("LLM_RATE_LIMIT", "The model gateway is rate limiting", { transient: true });
     if (e.status === 400 && /\btools?\b|function|tool_choice/.test(msg)) return new LlmError("LLM_UNAVAILABLE", "Tool calling not supported", { toolsUnsupported: true });
     if (e.status === 400 && /temperature/.test(msg)) return new LlmError("LLM_UNAVAILABLE", "Temperature not supported", { temperatureRejected: true });
-    if (e.status === 404 || (e.status === 400 && /model/.test(msg))) return new LlmError("LLM_UNAVAILABLE", "The model is not enabled on the gateway");
+    if (e.status === 404 || (e.status === 400 && /model/.test(msg))) return new LlmError("LLM_MODEL", "The gateway does not offer the configured model");
     if ((e.status ?? 0) >= 500) return new LlmError("LLM_UNAVAILABLE", "The model gateway returned an error", { transient: true });
     return new LlmError("LLM_UNAVAILABLE", "The model gateway rejected the request");
   }
