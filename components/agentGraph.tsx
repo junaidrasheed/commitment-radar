@@ -1,12 +1,15 @@
 "use client";
 // specs/15 §3.6 (D-078, D-079): the agents as a connected graph per workflow; clicking an agent shows its prompt, tools and limits.
+import { Lock } from "lucide-react";
 import Link from "next/link";
 import { useState } from "react";
 import type { AgentId, Workflow } from "@/lib/schemas";
 import type { AgentCatalogue } from "@/lib/server/agentCatalogue";
 import { GRAPHS } from "@/lib/state/graphs";
 import { AGENT, AGENT_ROLE, WORKFLOW } from "@/lib/client/format";
+import { useStore } from "@/lib/client/store";
 import { AgentAvatar, type AgentKey } from "./agents";
+import { AccessCodeForm } from "./runLive";
 import { Card, Chip, cx } from "./ui";
 
 /** The workflows a visitor can start (risk review has no entry point in this build). */
@@ -98,6 +101,8 @@ const TIER = { strong: "Strong model tier", fast: "Fast model tier" } as const;
 
 function AgentDetails({ agent, catalogue }: { agent: AgentKey; catalogue: AgentCatalogue }) {
   const a = agent === "assemble" ? null : catalogue.agents[agent as AgentId];
+  const { access } = useStore();
+  const locked = !access.active;
   return (
     <section data-testid="agent-details" aria-live="polite" className="min-w-0 rounded-[8px] border border-border bg-bg p-3 lg:sticky lg:top-4 lg:self-start">
       <header className="flex items-start gap-3">
@@ -116,6 +121,7 @@ function AgentDetails({ agent, catalogue }: { agent: AgentKey; catalogue: AgentC
             <Chip>{a.toolCap === 0 ? "No tool calls" : `Up to ${a.toolCap} tool calls`}</Chip>
             <Chip>Output up to {a.maxTokens.toLocaleString("en")} tokens</Chip>
           </div>
+          {locked ? <LockedDetails /> : (<>
           <div data-testid="agent-tools">
             <h4 className="mb-1 text-[13px] font-semibold">Tools</h4>
             {a.tools.length === 0 ? <p className="text-muted-text">None: it works only from the input it is given.</p> : (
@@ -146,9 +152,42 @@ function AgentDetails({ agent, catalogue }: { agent: AgentKey; catalogue: AgentC
               ))}
             </dl>
           </div>
+          </>)}
         </div>
       )}
     </section>
+  );
+}
+
+/**
+ * specs/15 §3.6 (D-089): tools, prompt and output stay greyed out until this browser has entered the access code.
+ * Presentation only — the repository is public and the page still carries the data.
+ */
+function LockedDetails() {
+  const { access, liveBlocker } = useStore();
+  const bar = (w: string) => <div className={cx("h-2.5 rounded bg-border", w)} />;
+  return (
+    <div data-testid="agent-locked" className="relative min-h-[340px] overflow-hidden rounded-[8px] border border-border bg-surface">
+      <div aria-hidden className="space-y-4 p-3 opacity-60 blur-[1.5px] grayscale">
+        {["Tools", "Prompt", "Output"].map((h, i) => (
+          <div key={h} className="space-y-2">
+            <div className="text-[13px] font-semibold text-muted-text">{h}</div>
+            {bar("w-11/12")}{bar("w-3/4")}{i === 1 && <>{bar("w-full")}{bar("w-5/6")}{bar("w-2/3")}{bar("w-4/5")}</>}
+          </div>
+        ))}
+      </div>
+      <div className="absolute inset-0 flex items-center justify-center bg-surface/70 p-4">
+        <div className="w-full max-w-[340px] rounded-[10px] border border-border bg-surface p-4 text-center shadow-sm">
+          <span className="mx-auto mb-2 inline-flex size-9 items-center justify-center rounded-full bg-bg text-muted-text"><Lock className="size-4" aria-hidden /></span>
+          <p className="text-[13.5px] font-medium">Enter the access code to see this agent&apos;s prompt, tools and output</p>
+          <div className="mt-3 text-left">
+            {!access.loaded ? <p className="text-center text-[12.5px] text-muted-text">Checking access…</p>
+              : access.liveEnabled ? <AccessCodeForm />
+              : <p className="text-center text-[12.5px] text-muted-text">{liveBlocker()}</p>}
+          </div>
+        </div>
+      </div>
+    </div>
   );
 }
 

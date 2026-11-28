@@ -576,6 +576,15 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 
 ---
 
+## D-089 — Budget in the sidebar, agent details behind the access code, custom dropdowns, readable review card
+- **Date:** 2026-11-28 · **Status:** Accepted · **By:** owner ("Spend tracker in the nav bar bottom…", "hide the details behind a grayed-out lock that enables when live runs are enabled", "use custom ones", "content is not easily readable"; chose a visual-only lock and a tracker everyone sees)
+- **Context:** judges couldn't see how much of the one-off $25 budget is left; the agent prompts were open to every visitor; the Commitments filters were native browser selects that clashed with D-086; the review card mixed answers and reasoning in one small paragraph.
+- **Decision:** `GET /api/budget` returns spent and cap from the gateway (cached 60 s), shown at the bottom of the sidebar to everyone (`specs/12` §4, `specs/15` §2). The agent details panel shows tools, prompt and output greyed out behind a lock until the browser has a valid access code; presentation only, because the repo is public. One custom `Select` (Radix dropdown menu, already a dependency) replaces every native select. The review card puts each answer first with the reasoning below it, in panels (`specs/15` §3.2, §3.3, §3.6).
+- **Alternatives:** a server-side lock on the prompts (pointless while the repository is public; rejected by the owner); budget only with the access code (rejected by the owner); a new select library (not needed: Radix dropdown menu is allowed under D-049).
+- **Consequences:** one more server route that reads the gateway key (server-only, never echoed); visitors without the code see less of the agent design on the page; no agent, tool, engine or prompt change, so recordings and the accuracy bundle stay valid.
+
+---
+
 ## Open decisions
 
 | ID | Question | Status (2026-11-25) |

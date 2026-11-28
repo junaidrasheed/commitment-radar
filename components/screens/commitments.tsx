@@ -14,7 +14,7 @@ import { artifacts, clientById, people, projectById, projects, recordedFor, sour
 import { fmtDateTime, fmtDeadline, isClientPerson, ownerName, personName, STATE } from "@/lib/client/format";
 import { EvidenceQuote } from "../evidence";
 import { TicketKeyChip, TrackerPanel } from "../tracker";
-import { Button, Card, Chip, Empty, Field, inputCls, Modal, PageHeader, ReasonButton, RiskChip, StateChip } from "../ui";
+import { Button, Card, Chip, Empty, Field, inputCls, Modal, PageHeader, ReasonButton, RiskChip, Select, StateChip } from "../ui";
 import { AgentAvatar, CommitmentAgents, agentsForCommitment } from "../agents";
 import { commitmentContributions } from "@/lib/client/contributions";
 import { AGENT } from "@/lib/client/format";
@@ -43,17 +43,16 @@ export function CommitmentsScreen({ openId }: { openId?: string }) {
     .sort((a, b) => (b.r.level ? SEVERITY_ORDER[b.r.level] : 0) - (a.r.level ? SEVERITY_ORDER[a.r.level] : 0)
       || (deadlineEnd(a.c.deadline) ?? "9").localeCompare(deadlineEnd(b.c.deadline) ?? "9") || a.c.title.localeCompare(b.c.title));
   const open = openId ? s.eff.commitments.find((c) => c.id === openId) : undefined;
-  const sel = "rounded-[8px] border border-muted/60 bg-surface px-2 py-1.5 text-[13px]";
 
   return (
     <>
       <PageHeader title="Commitments" subtitle="Confirmed commitments with owners, deadlines, state and risk." />
       <div data-testid="filters" className="mb-3 flex flex-wrap gap-2" role="group" aria-label="Filters">
-        <select aria-label="State" className={sel} value={f.state} onChange={(e) => setFilter("state", e.target.value)}><option value="">All states</option>{Object.entries(STATE).map(([k, v]) => <option key={k} value={k}>{v}</option>)}</select>
-        <select aria-label="Owner" className={sel} value={f.owner} onChange={(e) => setFilter("owner", e.target.value)}><option value="">All owners</option>{people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-        <select aria-label="Project" className={sel} value={f.project} onChange={(e) => setFilter("project", e.target.value)}><option value="">All projects</option>{projects.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select>
-        <select aria-label="Owed by" className={sel} value={f.owedBy} onChange={(e) => setFilter("owedBy", e.target.value)}><option value="">Owed by anyone</option><option value="firm">Owed by the firm</option><option value="client">Owed by clients</option></select>
-        <select aria-label="Risk" className={sel} value={f.risk} onChange={(e) => setFilter("risk", e.target.value)}><option value="">Any risk</option><option value="high">High risk</option><option value="medium">At risk</option><option value="low">Watch</option></select>
+        <Select filter label="State" testId="filter-state" value={f.state} onChange={(v) => setFilter("state", v)} options={[{ value: "", label: "All states" }, ...Object.entries(STATE).map(([k, v]) => ({ value: k, label: v }))]} />
+        <Select filter label="Owner" testId="filter-owner" value={f.owner} onChange={(v) => setFilter("owner", v)} options={[{ value: "", label: "All owners" }, ...people.map((p) => ({ value: p.id, label: p.name, hint: p.organisation !== "internal" ? "Client" : undefined }))]} />
+        <Select filter label="Project" testId="filter-project" value={f.project} onChange={(v) => setFilter("project", v)} options={[{ value: "", label: "All projects" }, ...projects.map((p) => ({ value: p.id, label: p.name }))]} />
+        <Select filter label="Owed by" testId="filter-owed-by" value={f.owedBy} onChange={(v) => setFilter("owedBy", v)} options={[{ value: "", label: "Owed by anyone" }, { value: "firm", label: "Owed by the firm" }, { value: "client", label: "Owed by clients" }]} />
+        <Select filter label="Risk" testId="filter-risk" value={f.risk} onChange={(v) => setFilter("risk", v)} options={[{ value: "", label: "Any risk" }, { value: "high", label: "High risk" }, { value: "medium", label: "At risk" }, { value: "low", label: "Watch" }]} />
       </div>
       {metric && METRIC_LABEL[metric] && (
         <div data-testid="metric-banner" className="mb-3 flex items-center justify-between rounded-[8px] border border-border bg-surface px-3 py-2 text-[13px]">
@@ -263,7 +262,7 @@ function OverrideForm({ onSubmit }: { onSubmit: (v: VerdictValue, reason: string
   const [reason, setReason] = useState("");
   return (
     <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (reason.trim()) onSubmit(v, reason.trim()); }}>
-      <Field label="Your verdict"><select className={inputCls} value={v} onChange={(e) => setV(e.target.value as VerdictValue)}><option value="verified">Verified</option><option value="not_verified">Not verified</option><option value="conflicting">Conflicting</option></select></Field>
+      <Field label="Your verdict"><Select label="Your verdict" value={v} onChange={(x) => setV(x as VerdictValue)} options={[{ value: "verified", label: "Verified" }, { value: "not_verified", label: "Not verified" }, { value: "conflicting", label: "Conflicting" }]} /></Field>
       <Field label="Reason (required)"><textarea className={inputCls} rows={2} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} required /></Field>
       <div className="flex justify-end"><Button type="submit" variant="primary" disabled={!reason.trim()}>Override</Button></div>
     </form>
@@ -280,7 +279,7 @@ function TransitionForm({ c, to, onClose, onDone }: { c: Commitment; to: Commitm
     <Modal open onOpenChange={(o) => !o && onClose()} title={title}>
       {to === "done_reported" ? (
         <div className="space-y-3">
-          <Field label="Who reported it done"><select className={inputCls} value={reportedBy} onChange={(e) => setReportedBy(e.target.value)}>{internal.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
+          <Field label="Who reported it done"><Select label="Who reported it done" value={reportedBy} onChange={setReportedBy} options={internal.map((p) => ({ value: p.id, label: p.name }))} /></Field>
           <NoteForm label="Their note (required)" cta="Record done report" max={200} onSubmit={(note) => onDone(s.commitmentTransition(c.id, to, { doneReport: { reportedBy, note, at: s.now } }))} />
         </div>
       ) : <NoteForm label="Reason (required)" cta={title} max={200} onSubmit={(reason) => onDone(s.commitmentTransition(c.id, to, { reason }))} />}
@@ -301,7 +300,7 @@ function EditForm({ c, open, onClose, onDone }: { c: Commitment; open: boolean; 
   return (
     <Modal open={open} onOpenChange={(o) => !o && onClose()} title="Edit owner and deadline">
       <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); if (reason.trim()) save(); }}>
-        <Field label="Owner"><select className={inputCls} value={owner} onChange={(e) => setOwner(e.target.value)}><option value="">Unresolved</option>{people.map((p) => <option key={p.id} value={p.id}>{p.name}</option>)}</select></Field>
+        <Field label="Owner"><Select label="Owner" value={owner} onChange={setOwner} options={[{ value: "", label: "Unresolved" }, ...people.map((p) => ({ value: p.id, label: p.name, hint: p.organisation !== "internal" ? "Client" : undefined }))]} /></Field>
         <Field label="Deadline"><input type="date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} /></Field>
         <Field label="Reason (required)"><input className={inputCls} value={reason} onChange={(e) => setReason(e.target.value)} maxLength={200} required /></Field>
         <div className="flex justify-end gap-2"><Button onClick={onClose}>Cancel</Button><Button type="submit" variant="primary" disabled={!reason.trim()}>Save</Button></div>

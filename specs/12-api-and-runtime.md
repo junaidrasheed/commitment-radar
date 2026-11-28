@@ -98,6 +98,10 @@ Tools that read commitments (`list_commitments`, `get_commitment`) resolve again
 - `DELETE` clears the cookie (204).
 - `GET /api/access` → `{ active: boolean, runsLeftToday: int }` (no secrets).
 
+### `GET /api/budget` (D-089)
+- → `{ available: false }` when live env vars are missing, the gateway URL is local, or the gateway gives no figure; otherwise `{ available: true, spent: number, cap: number | null }` in USD from the gateway's key info (`/key/info`, tried at the base URL with and without `/v1`). Never calls a model, never echoes env values or the URL.
+- Cached in server memory for 60 s and sent with `Cache-Control: public, max-age=60`; a gateway failure returns `{ available: false }` (never an error page).
+
 ### `GET /api/health`
 `Health` (`specs/11` §9). Never calls the model and never echoes env values. With `?deep=1` and a valid cookie: one minimal model call → `llm: "ok" | ErrorCode` (does not count as a run).
 

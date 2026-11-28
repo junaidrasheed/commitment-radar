@@ -1,17 +1,17 @@
 "use client";
 // specs/15 §3.2 — Review queue and candidate card.
 import * as Tabs from "@radix-ui/react-tabs";
-import { ArrowLeft, Copy, Sparkles } from "lucide-react";
+import { ArrowLeft, CheckSquare, CircleHelp, Copy, ShieldAlert, ShieldCheck, ShieldX, Sparkles } from "lucide-react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { DateTime } from "luxon";
-import type { AgentId, Candidate, Deadline, Draft } from "@/lib/schemas";
+import type { AgentId, Candidate, Certainty, Deadline, Draft } from "@/lib/schemas";
 import { useStore } from "@/lib/client/store";
 import { people, personById, projectById, sourceById } from "@/lib/client/data";
 import { fmtDay, fmtDeadline, isClientPerson, ownerName, personName, randomId, REVIEW_REASON, SPEECH_ACT } from "@/lib/client/format";
 import { EvidenceQuote } from "../evidence";
-import { Button, CandidateChip, Chip, cx, Empty, Field, inputCls, Modal, PageHeader } from "../ui";
+import { Button, CandidateChip, Chip, cx, Empty, Field, inputCls, Modal, PageHeader, Select } from "../ui";
 import { AgentName, AgentStack, agentsForCandidate } from "../agents";
 import { candidateContributions } from "@/lib/client/contributions";
 
@@ -76,12 +76,71 @@ export function ReviewScreen() {
   );
 }
 
-function ownerLine(c: Candidate) {
+/** specs/15 §3.2 (D-089): the answer in strong text; the agent's reasoning separately, below it. */
+function ownerAnswer(c: Candidate) {
   const o = c.ownerProposal;
-  if (o.ambiguousBetween.length > 0) return `Unresolved — matches ${o.ambiguousBetween.map((id) => personName(id)).join(" and ")}`;
-  const name = ownerName(o.owner);
-  if (!name) return `Unresolved — ${o.unresolvedReason ?? "no owner stated"}`;
-  return name;
+  if (o.ambiguousBetween.length > 0) return `${o.ambiguousBetween.map((id) => personName(id)).join(" or ")}?`;
+  return ownerName(o.owner) ?? "Not resolved";
+}
+function ownerReason(c: Candidate): string | null {
+  const o = c.ownerProposal;
+  if (o.ambiguousBetween.length > 0) return `The name matches more than one person: ${o.ambiguousBetween.map((id) => personName(id)).join(" and ")}.`;
+  if (!ownerName(o.owner)) return o.unresolvedReason ?? "No owner was stated.";
+  return o.basis ? `Basis: ${o.basis.replace(/_/g, " ")}.` : null;
+}
+
+const CERTAINTY_TONE = { high: "success", medium: "neutral", low: "warning" } as const;
+
+function Panel({ label, by, children, testId, className }: { label: string; by?: ReactNode; children: ReactNode; testId?: string; className?: string }) {
+  return (
+    <section data-testid={testId} className={cx("rounded-[8px] border border-border bg-bg/50 p-3", className)}>
+      <h3 className="mb-1.5 flex flex-wrap items-center text-[11.5px] font-semibold uppercase tracking-wide text-muted-text">{label}{by}</h3>
+      {children}
+    </section>
+  );
+}
+
+function Answer({ value, unresolved, extra, certainty }: { value: string; unresolved: boolean; extra?: ReactNode; certainty: Certainty }) {
+  return (
+    <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
+      <span className={cx("text-[15px] font-semibold leading-snug", unresolved && "inline-flex items-center gap-1.5 text-warning-text")}>
+        {unresolved && <CircleHelp className="size-4" aria-hidden />}{value}
+      </span>
+      {extra}
+      <Chip tone={CERTAINTY_TONE[certainty]}>{certainty} certainty</Chip>
+    </div>
+  );
+}
+
+const Why = ({ children }: { children: ReactNode }) => <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-text">{children}</p>;
+
+const CHALLENGE = {
+  uphold: { label: "Upheld", icon: ShieldCheck, edge: "border-l-success", text: "text-success-text" },
+  flag: { label: "Flagged for a closer look", icon: ShieldAlert, edge: "border-l-warning", text: "text-warning-text" },
+  reject: { label: "Challenger says this is not a commitment", icon: ShieldX, edge: "border-l-critical", text: "text-critical-text" },
+} as const;
+
+function ChallengePanel({ c, by }: { c: Candidate; by: ReactNode }) {
+  const ch = c.challenge;
+  if (!ch) return <Panel label="Challenge" by={by}><p className="text-[13.5px] text-muted-text">Not challenged.</p></Panel>;
+  const v = CHALLENGE[ch.verdict];
+  const problems = ch.issues.map((i) => i.problem).filter(Boolean);
+  return (
+    <Panel label="Challenge" by={by} testId="cand-challenge" className={cx("border-l-4", v.edge)}>
+      <p className={cx("flex items-center gap-1.5 text-[14px] font-semibold", v.text)}><v.icon className="size-4" aria-hidden />{v.label}</p>
+      {problems.length > 0
+        ? <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed marker:text-muted-text">{problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
+        : ch.reason && <p className="mt-1.5 text-[13.5px] leading-relaxed">{ch.reason}</p>}
+      {problems.length > 0 && ch.reason && !problems.includes(ch.reason) && <Why>{ch.reason}</Why>}
+      {ch.evidence.length > 0 && (
+        <div className="mt-2 space-y-1">
+          {ch.evidence.map((e, i) => "quote" in e
+            ? <blockquote key={i} className="border-l-2 border-border pl-2.5 text-[13px] italic text-muted-text">&ldquo;{e.quote}&rdquo;</blockquote>
+            : <p key={i} className="text-[13px]">See <Link className="text-accent-text underline" href={`/commitments/${e.commitmentId}`}>{e.commitmentId}</Link></p>)}
+        </div>
+      )}
+    </Panel>
+  );
 }
 
 export function CandidateCard({ c }: { c: Candidate }) {
@@ -110,48 +169,53 @@ export function CandidateCard({ c }: { c: Candidate }) {
         <CandidateChip status={c.status} />
       </header>
 
-      <EvidenceQuote ev={statement} label="What was said" />
-      {extra.map((e, i) => <EvidenceQuote key={i} ev={e} label={e.kind === "acceptance" ? "Acceptance" : e.kind === "condition" ? "Condition" : e.kind === "owner" ? "Owner evidence" : e.kind === "deadline" ? "Deadline evidence" : "Evidence"} />)}
-
-      <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-wrap gap-1.5" data-testid="cand-chips">
         <Chip tone="accent">{SPEECH_ACT[c.speechAct]}</Chip>
         {c.condition && <Chip tone="warning">Conditional: {c.condition.text}</Chip>}
         {c.trigger && <Chip tone="info">Starts when: {c.trigger.text}</Chip>}
         {c.acceptance.status === "implied" && <Chip>Acceptance: implied</Chip>}
         {c.acceptance.status === "not_evidenced" && <Chip tone="warning">Acceptance: not evidenced</Chip>}
+        {c.reviewReasons.map((r) => <Chip key={r} tone="warning">{REVIEW_REASON[r]}</Chip>)}
       </div>
 
-      <dl className="grid gap-3 text-[13.5px] sm:grid-cols-2">
-        <div>
-          <dt className="text-[12px] font-medium uppercase tracking-wide text-muted-text">Owner{by("ownership")}</dt>
-          <dd>{ownerLine(c)}{c.ownerProposal.owner.personId && isClientPerson(c.ownerProposal.owner.personId) && <Chip tone="info"> client</Chip>}
-            {c.ownerProposal.basis && <span className="text-muted-text"> · {c.ownerProposal.basis.replace(/_/g, " ")} · {c.fieldCertainty.owner} certainty</span>}</dd>
-          <dd className="text-muted-text">To: {personName(c.counterpartyPersonId) ?? "not named"} · owed by {c.owedBy === "client" ? "the client" : "the firm"}</dd>
-        </div>
-        <div>
-          <dt className="text-[12px] font-medium uppercase tracking-wide text-muted-text">Deadline{by("deadline")}</dt>
-          <dd>{c.deadlineProposal.phrase && <>&ldquo;{c.deadlineProposal.phrase}&rdquo; → </>}{c.deadlineProposal.date ? `${fmtDeadline(c.deadlineProposal)} · PKT` : `Unresolved — ${c.deadlineProposal.unresolvedReason ?? "no deadline stated"}`}</dd>
-          <dd className="text-muted-text">{c.fieldCertainty.deadline} certainty</dd>
-        </div>
-      </dl>
+      <EvidenceQuote ev={statement} label="What was said" />
+      {extra.map((e, i) => <EvidenceQuote key={i} ev={e} label={e.kind === "acceptance" ? "Acceptance" : e.kind === "condition" ? "Condition" : e.kind === "owner" ? "Owner evidence" : e.kind === "deadline" ? "Deadline evidence" : "Evidence"} />)}
 
-      <div>
-        <h3 className="mb-1 text-[12px] font-medium uppercase tracking-wide text-muted-text">Completion criteria (proposed)</h3>
-        <ul className="list-disc pl-5 text-[13.5px]">{c.proposedCriteria.map((x) => <li key={x}>{x}</li>)}</ul>
+      <div className="grid gap-3 lg:grid-cols-2">
+        <Panel label="Owner" by={by("ownership")} testId="cand-owner">
+          <Answer value={ownerAnswer(c)} unresolved={!c.ownerProposal.owner.personId && !c.ownerProposal.owner.teamId}
+            extra={c.ownerProposal.owner.personId && isClientPerson(c.ownerProposal.owner.personId) ? <Chip tone="info">client</Chip> : null}
+            certainty={c.fieldCertainty.owner} />
+          {ownerReason(c) && <Why>{ownerReason(c)}</Why>}
+          <dl className="mt-2.5 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5 border-t border-border pt-2 text-[12.5px]">
+            <dt className="text-muted-text">Owed to</dt><dd>{personName(c.counterpartyPersonId) ?? "Not named"}</dd>
+            <dt className="text-muted-text">Owed by</dt><dd>{c.owedBy === "client" ? "The client" : "The firm"}</dd>
+          </dl>
+        </Panel>
+        <Panel label="Deadline" by={by("deadline")} testId="cand-deadline">
+          <Answer value={c.deadlineProposal.date ? fmtDeadline(c.deadlineProposal) : c.deadlineProposal.phrase ? "Not resolved" : "No deadline"}
+            unresolved={!c.deadlineProposal.date} extra={c.deadlineProposal.date ? <span className="text-[12px] text-muted-text">PKT</span> : null}
+            certainty={c.fieldCertainty.deadline} />
+          {c.deadlineProposal.phrase && <p className="mt-1.5 text-[12.5px]"><span className="text-muted-text">Said: </span>&ldquo;{c.deadlineProposal.phrase}&rdquo;</p>}
+          {!c.deadlineProposal.date && c.deadlineProposal.unresolvedReason && <Why>{c.deadlineProposal.unresolvedReason}</Why>}
+        </Panel>
       </div>
 
-      <div className="text-[13.5px]">
-        <h3 className="mb-1 text-[12px] font-medium uppercase tracking-wide text-muted-text">Challenge{by("challenger")}</h3>
-        {!c.challenge ? <p className="text-muted-text">Not challenged.</p>
-          : c.challenge.verdict === "uphold" ? <p>Upheld — {c.challenge.reason}</p>
-          : <p className={c.challenge.verdict === "reject" ? "text-critical-text" : "text-warning-text"}>{c.challenge.verdict === "reject" ? "Rejected" : "Flagged"}: {c.challenge.issues.map((i) => i.problem).join("; ") || c.challenge.reason}
-              {c.challenge.evidence.map((e, i) => <span key={i} className="block text-text">{"quote" in e ? <>&ldquo;{e.quote}&rdquo;</> : <Link className="underline" href={`/commitments/${e.commitmentId}`}>{e.commitmentId}</Link>}</span>)}</p>}
-      </div>
+      {c.proposedCriteria.length > 0 && (
+        <Panel label="Done when (proposed)">
+          <ul className="space-y-1 text-[13.5px]">
+            {c.proposedCriteria.map((x) => <li key={x} className="flex gap-2"><CheckSquare className="mt-0.5 size-4 shrink-0 text-muted-text" aria-hidden />{x}</li>)}
+          </ul>
+        </Panel>
+      )}
+
+      <ChallengePanel c={c} by={by("challenger")} />
 
       {c.possibleDuplicates.length > 0 && (
-        <p className="text-[13.5px]">Possible duplicate of {c.possibleDuplicates.map((id, i) => <span key={id}>{i > 0 && ", "}<Link className="text-accent-text underline" href={`/commitments/${id}`}>{s.eff.commitments.find((x) => x.id === id)?.title ?? id}</Link></span>)}</p>
+        <Panel label="Possible duplicate of">
+          <ul className="space-y-0.5 text-[13.5px]">{c.possibleDuplicates.map((id) => <li key={id}><Link className="text-accent-text underline" href={`/commitments/${id}`}>{s.eff.commitments.find((x) => x.id === id)?.title ?? id}</Link></li>)}</ul>
+        </Panel>
       )}
-      {c.reviewReasons.length > 0 && <div className="flex flex-wrap gap-1">{c.reviewReasons.map((r) => <Chip key={r} tone="warning">{REVIEW_REASON[r]}</Chip>)}</div>}
 
       {c.status === "needs_clarification" && (
         <ClarificationBox c={c} draft={draft} />
@@ -243,7 +307,7 @@ function DuplicateDialog({ c, open, onClose, onPick }: { c: Candidate; open: boo
   return (
     <Modal open={open} onOpenChange={(o) => !o && onClose()} title="Mark as duplicate">
       <div className="space-y-3">
-        <Field label="Duplicate of"><select className={inputCls} value={v} onChange={(e) => setV(e.target.value)}>{options.map((o) => <option key={o.id} value={o.id}>{o.title}</option>)}</select></Field>
+        <Field label="Duplicate of"><Select label="Duplicate of" value={v} onChange={setV} options={options.map((o) => ({ value: o.id, label: o.title }))} /></Field>
         <div className="flex justify-end gap-2"><Button onClick={onClose}>Cancel</Button><Button variant="primary" disabled={!v} onClick={() => onPick(v)}>Mark duplicate</Button></div>
       </div>
     </Modal>
@@ -269,7 +333,7 @@ function EditDialog({ c, open, onClose, onSave }: { c: Candidate; open: boolean;
     <Modal open={open} onOpenChange={(o) => !o && onClose()} title="Edit and confirm" wide>
       <form className="space-y-3" onSubmit={(e) => { e.preventDefault(); save(); }}>
         <Field label="Title"><input className={inputCls} value={title} onChange={(e) => setTitle(e.target.value)} maxLength={80} required /></Field>
-        <Field label="Owner"><select className={inputCls} value={owner} onChange={(e) => setOwner(e.target.value)}><option value="">Unresolved</option>{people.map((p) => <option key={p.id} value={p.id}>{p.name} — {p.title}{p.organisation !== "internal" ? " (client)" : ""}</option>)}</select></Field>
+        <Field label="Owner"><Select label="Owner" value={owner} onChange={setOwner} options={[{ value: "", label: "Unresolved" }, ...people.map((p) => ({ value: p.id, label: p.name, hint: `${p.title}${p.organisation !== "internal" ? " · client" : ""}` }))]} /></Field>
         <Field label="Deadline" hint="Leave empty to keep the agent's proposal."><input type="date" className={inputCls} value={date} onChange={(e) => setDate(e.target.value)} min={DateTime.fromISO("2026-11-01").toISODate()!} /></Field>
         <Field label="Completion criteria (one per line)"><textarea className={inputCls} rows={3} value={criteria} onChange={(e) => setCriteria(e.target.value)} /></Field>
         <div className="flex justify-end gap-2"><Button onClick={onClose}>Cancel</Button><Button type="submit" variant="primary">Save and confirm</Button></div>

@@ -1,9 +1,10 @@
 "use client";
 // Small UI primitives (specs/15; VISUAL_PRODUCTION_CONCEPT component system). Radix for dialog/tabs/tooltip/menu.
 import * as Dialog from "@radix-ui/react-dialog";
+import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  AlertTriangle, Check, CheckCircle2, ChevronLeft, Circle, CircleDot, CircleHelp, Copy, Info, PauseCircle, ShieldCheck, Slash, Strikethrough, X,
+  AlertTriangle, Check, CheckCircle2, ChevronDown, ChevronLeft, Circle, CircleDot, CircleHelp, Copy, Info, PauseCircle, ShieldCheck, Slash, Strikethrough, X,
 } from "lucide-react";
 import Link from "next/link";
 import type { ButtonHTMLAttributes, ReactNode } from "react";
@@ -172,6 +173,51 @@ export function Field({ label, children, hint }: { label: string; children: Reac
   );
 }
 export const inputCls = "w-full rounded-[8px] border border-muted/60 bg-surface px-3 py-2 text-[13px] focus:border-accent";
+
+export type SelectOption = { value: string; label: string; hint?: string };
+
+/**
+ * specs/15 §3.3 (D-089): the app's dropdown, replacing native <select>. Radix dropdown menu with a radio group:
+ * keyboard (arrows, type-ahead, Enter, Esc) and screen-reader operable. `filter` styles it as a filter-bar pill
+ * that is highlighted while a value other than "" is chosen; otherwise it fills its field like a text input.
+ */
+export function Select({ label, value, onChange, options, filter, testId }: {
+  label: string; value: string; onChange: (v: string) => void; options: SelectOption[]; filter?: boolean; testId?: string;
+}) {
+  const current = options.find((o) => o.value === value) ?? options[0];
+  const active = filter && value !== "";
+  return (
+    <Menu.Root modal={false}>
+      <Menu.Trigger asChild>
+        <button type="button" data-testid={testId} aria-label={`${label}: ${current?.label ?? ""}`}
+          className={cx("group inline-flex items-center justify-between gap-2 rounded-[8px] border bg-surface text-left text-[13px] outline-none transition-colors",
+            "hover:border-muted focus-visible:border-accent focus-visible:ring-2 focus-visible:ring-accent/25 data-[state=open]:border-accent data-[state=open]:ring-2 data-[state=open]:ring-accent/25",
+            filter ? "min-h-8 py-1 pl-3 pr-2" : "min-h-[38px] w-full px-3 py-2",
+            active ? "border-accent/50 bg-accent-soft font-medium text-accent-text" : "border-muted/60 text-text")}>
+          <span className="truncate">{current?.label}</span>
+          <ChevronDown className="size-3.5 shrink-0 text-muted-text transition-transform group-data-[state=open]:rotate-180" aria-hidden />
+        </button>
+      </Menu.Trigger>
+      <Menu.Portal>
+        <Menu.Content align="start" sideOffset={4} loop
+          className="z-50 max-h-[min(340px,var(--radix-dropdown-menu-content-available-height))] min-w-[max(var(--radix-dropdown-menu-trigger-width),180px)] overflow-y-auto rounded-[8px] border border-border bg-surface p-1 text-[13px] shadow-lg">
+          <Menu.RadioGroup value={value} onValueChange={onChange}>
+            {options.map((o) => (
+              <Menu.RadioItem key={o.value} value={o.value}
+                className="relative flex cursor-default select-none items-start gap-2 rounded-[6px] py-1.5 pl-7 pr-3 outline-none data-[highlighted]:bg-bg data-[state=checked]:font-medium">
+                <Menu.ItemIndicator className="absolute left-2 top-2"><Check className="size-3.5 text-accent-text" aria-hidden /></Menu.ItemIndicator>
+                <span className="min-w-0">
+                  <span className="block">{o.label}</span>
+                  {o.hint && <span className="block text-[12px] font-normal text-muted-text">{o.hint}</span>}
+                </span>
+              </Menu.RadioItem>
+            ))}
+          </Menu.RadioGroup>
+        </Menu.Content>
+      </Menu.Portal>
+    </Menu.Root>
+  );
+}
 
 /** specs/15 §2 (D-084): `back` adds "← <label>" above the title on pages below a nav item. */
 export function PageHeader({ title, subtitle, actions, back }: { title: string; subtitle?: ReactNode; actions?: ReactNode; back?: { href: string; label: string } }) {

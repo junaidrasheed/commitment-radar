@@ -3,7 +3,7 @@
 import * as Menu from "@radix-ui/react-dropdown-menu";
 import * as RTooltip from "@radix-ui/react-tooltip";
 import {
-  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, ChevronLeft, ChevronRight, Radar, RotateCcw,
+  Activity, BarChart3, CalendarClock, ShieldCheck, ChevronDown, ClipboardCheck, FileText, FlaskConical, Gauge, HelpCircle, ListChecks, ChevronLeft, ChevronRight, Radar, RotateCcw, Wallet,
 } from "lucide-react";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
@@ -127,6 +127,56 @@ function Sidebar({ collapsed, onToggle, overlay, onClose, onGuide }: { collapsed
 }
 
 const DEMO_NOTE = "All people, companies, meetings and documents are fictional.";
+const BUDGET_NOTE = "Live runs spend from this one-off budget. Recorded runs are free.";
+
+type BudgetInfo = { available: false } | { available: true; spent: number; cap: number | null };
+const usd = (n: number) => `$${n.toFixed(2)}`;
+const usdShort = (n: number) => (Number.isInteger(n) ? `$${n}` : usd(n));
+
+/** specs/15 §2 (D-089): what is left of the model budget, from GET /api/budget; hidden without a figure. */
+function SidebarBudget({ collapsed }: { collapsed: boolean }) {
+  const [b, setB] = useState<BudgetInfo | null>(null);
+  useEffect(() => {
+    let alive = true;
+    fetch("/api/budget")
+      .then((r) => (r.ok ? r.json() : { available: false }))
+      .then((x: BudgetInfo) => { if (alive) setB(x); })
+      .catch(() => { if (alive) setB({ available: false }); });
+    return () => { alive = false; };
+  }, []);
+  if (!b?.available) return null;
+  const left = b.cap === null ? null : Math.max(0, b.cap - b.spent);
+  const pct = b.cap ? Math.min(100, (b.spent / b.cap) * 100) : 0;
+  const summary = left === null ? `${usd(b.spent)} spent` : `${usd(left)} left of ${usdShort(b.cap!)}`;
+  if (collapsed) {
+    return (
+      <Tip content={`Model budget: ${summary}. ${BUDGET_NOTE}`}>
+        <span data-testid="sidebar-budget" tabIndex={0} className="inline-flex size-10 items-center justify-center rounded-[6px] text-sidebar-text hover:bg-sidebar-active hover:text-white">
+          <Wallet className="size-[18px]" aria-hidden /><span className="sr-only">Model budget: {summary}</span>
+        </span>
+      </Tip>
+    );
+  }
+  return (
+    <Tip content={BUDGET_NOTE}>
+      <div data-testid="sidebar-budget" tabIndex={0} className="rounded-[6px] px-3 py-2 outline-none hover:bg-sidebar-active/60 focus-visible:ring-2 focus-visible:ring-accent">
+        <div className="flex items-center gap-3 text-[13px]">
+          <Wallet className="size-[18px] shrink-0" aria-hidden />
+          <span className="flex-1 whitespace-nowrap text-sidebar-text">Budget</span>
+          <span className="whitespace-nowrap font-medium tabular-nums text-white">{left === null ? usd(b.spent) : `${usd(left)} left`}</span>
+        </div>
+        {b.cap !== null ? (
+          <>
+            <div className="ml-[30px] mt-1.5 h-1 overflow-hidden rounded-full bg-sidebar-active" role="meter" aria-label="Model budget used" aria-valuemin={0} aria-valuemax={b.cap} aria-valuenow={b.spent}>
+              <div className={cx("h-full rounded-full", pct >= 80 ? "bg-[#fbbf24]" : "bg-accent")} style={{ width: `${Math.max(pct, 2)}%` }} />
+            </div>
+            <div className="ml-[30px] mt-1 text-[11px] text-sidebar-text">{usd(b.spent)} spent of {usdShort(b.cap)}</div>
+          </>
+        ) : <div className="ml-[30px] mt-0.5 text-[11px] text-sidebar-text">spent so far · no cap set</div>}
+      </div>
+    </Tip>
+  );
+}
 
 /** specs/15 §2 (D-082): judge guide and the Demo Mode label at the foot of the sidebar. */
 function SidebarFoot({ collapsed, onGuide }: { collapsed: boolean; onGuide: () => void }) {
@@ -146,6 +196,7 @@ function SidebarFoot({ collapsed, onGuide }: { collapsed: boolean; onGuide: () =
   return (
     <div className={cx("space-y-2 border-t border-sidebar-active px-2 py-3", collapsed && "flex flex-col items-center")}>
       {collapsed ? <Tip content="How to judge in 60 seconds">{guide}</Tip> : guide}
+      <SidebarBudget collapsed={collapsed} />
       <div className={cx(!collapsed && "px-3")}>{collapsed ? <Tip content={`Demo Mode — ${DEMO_NOTE}`}>{demo}</Tip> : demo}</div>
     </div>
   );
