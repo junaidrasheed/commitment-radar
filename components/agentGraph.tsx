@@ -80,7 +80,7 @@ export function AgentGraph({ catalogue }: { catalogue: AgentCatalogue }) {
                       selected === agent ? "border-accent bg-accent-soft ring-2 ring-accent/30" : "border-border bg-surface hover:bg-bg")}>
                     <AgentAvatar agent={agent} />
                     <span className="min-w-0">
-                      <span className="block text-[13.5px] font-semibold">{AGENT[agent]}{agent === "assemble" && <span className="font-normal text-muted-text"> (no AI)</span>}{row.length > 1 && <span className="ml-1 text-[11px] font-normal text-muted-text">side by side</span>}</span>
+                      <span className="block text-[13.5px] font-semibold">{AGENT[agent]}{agent === "assemble" && <span className="font-normal text-muted-text"> (no AI)</span>}</span>
                       <span className="line-clamp-2 block text-[12px] leading-snug text-muted-text">{AGENT_ROLE[agent]}</span>
                     </span>
                   </button>

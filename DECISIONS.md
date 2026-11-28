@@ -594,6 +594,15 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 
 ---
 
+## D-091 — Agent chip in review panel headers; no "side by side" label in the graph
+- **Date:** 2026-11-28 · **Status:** Accepted · **By:** owner ("redesign this by Agent title", "there is a \"side by side\" text, remove that")
+- **Context:** the review panels read "OWNER · by (avatar) Attributor" run together in the uppercase label; graph nodes on a shared row carried a small "side by side" label.
+- **Decision:** the panel header puts the field label on the left and the agent as a chip (avatar + name, tooltip with its role) on the right; the graph shows parallel steps by layout alone (`specs/15` §3.2, §3.6).
+- **Alternatives:** keeping "by" text in sentence case under the label (still crowded).
+- **Consequences:** presentation only.
+
+---
+
 ## Open decisions
 
 | ID | Question | Status (2026-11-25) |

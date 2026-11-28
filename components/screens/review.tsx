@@ -94,7 +94,9 @@ const CERTAINTY_TONE = { high: "success", medium: "neutral", low: "warning" } as
 function Panel({ label, by, children, testId, className }: { label: string; by?: ReactNode; children: ReactNode; testId?: string; className?: string }) {
   return (
     <section data-testid={testId} className={cx("rounded-[8px] border border-border bg-bg/50 p-3", className)}>
-      <h3 className="mb-1.5 flex flex-wrap items-center text-[11.5px] font-semibold uppercase tracking-wide text-muted-text">{label}{by}</h3>
+      <header className="mb-2 flex min-h-[26px] flex-wrap items-center justify-between gap-2">
+        <h3 className="text-[11.5px] font-semibold uppercase tracking-wide text-muted-text">{label}</h3>{by}
+      </header>
       {children}
     </section>
   );
@@ -154,7 +156,12 @@ export function CandidateCard({ c }: { c: Candidate }) {
   const draft = c.clarification?.draftId ? s.eff.drafts.find((d) => d.id === c.clarification!.draftId) : undefined;
   const open = c.status === "pending_review" || c.status === "needs_clarification";
   const agents = agentsForCandidate(s.eff, c);
-  const by = (a: AgentId) => agents.includes(a) && <span className="ml-1.5 normal-case tracking-normal text-muted-text">· by <AgentName agent={a} className="text-text" /></span>;
+  // specs/15 §3.2 (D-091): which agent proposed the field, as a small chip at the right of the panel header.
+  const by = (a: AgentId) => agents.includes(a) && (
+    <span className="inline-flex items-center rounded-full border border-border bg-surface py-0.5 pl-0.5 pr-2.5 text-[12px] text-muted-text">
+      <AgentName agent={a} className="gap-1.5 [&_.font-medium]:text-text" />
+    </span>
+  );
 
   return (
     <article data-testid={`cand-${c.id}`} className="space-y-4 rounded-[8px] border border-border bg-surface p-4">
