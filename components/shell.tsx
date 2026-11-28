@@ -147,57 +147,52 @@ function SidebarBudget({ collapsed }: { collapsed: boolean }) {
   if (!b?.available) return null;
   const left = b.cap === null ? null : Math.max(0, b.cap - b.spent);
   const pct = b.cap ? Math.min(100, (b.spent / b.cap) * 100) : 0;
-  const summary = left === null ? `${usd(b.spent)} spent` : `${usd(left)} left of ${usdShort(b.cap!)}`;
-  if (collapsed) {
-    return (
-      <Tip content={`Model budget: ${summary}. ${BUDGET_NOTE}`}>
-        <span data-testid="sidebar-budget" tabIndex={0} className="inline-flex size-10 items-center justify-center rounded-[6px] text-sidebar-text hover:bg-sidebar-active hover:text-white">
-          <Wallet className="size-[18px]" aria-hidden /><span className="sr-only">Model budget: {summary}</span>
-        </span>
-      </Tip>
-    );
-  }
+  const summary = left === null ? `${usd(b.spent)} spent, no cap set` : `${usd(left)} left · ${usd(b.spent)} spent of ${usdShort(b.cap!)}`;
   return (
-    <Tip content={BUDGET_NOTE}>
-      <div data-testid="sidebar-budget" tabIndex={0} className="rounded-[6px] px-3 py-2 outline-none hover:bg-sidebar-active/60 focus-visible:ring-2 focus-visible:ring-accent">
-        <div className="flex items-center gap-3 text-[13px]">
-          <Wallet className="size-[18px] shrink-0" aria-hidden />
-          <span className="flex-1 whitespace-nowrap text-sidebar-text">Budget</span>
-          <span className="whitespace-nowrap font-medium tabular-nums text-white">{left === null ? usd(b.spent) : `${usd(left)} left`}</span>
-        </div>
-        {b.cap !== null ? (
-          <>
-            <div className="ml-[30px] mt-1.5 h-1 overflow-hidden rounded-full bg-sidebar-active" role="meter" aria-label="Model budget used" aria-valuemin={0} aria-valuemax={b.cap} aria-valuenow={b.spent}>
-              <div className={cx("h-full rounded-full", pct >= 80 ? "bg-[#fbbf24]" : "bg-accent")} style={{ width: `${Math.max(pct, 2)}%` }} />
-            </div>
-            <div className="ml-[30px] mt-1 text-[11px] text-sidebar-text">{usd(b.spent)} spent of {usdShort(b.cap)}</div>
-          </>
-        ) : <div className="ml-[30px] mt-0.5 text-[11px] text-sidebar-text">spent so far · no cap set</div>}
-      </div>
-    </Tip>
+    <FootRow testId="sidebar-budget" collapsed={collapsed} icon={Wallet} label="Budget" tip={`Budget: ${summary}. ${BUDGET_NOTE}`}
+      value={left === null ? usd(b.spent) : `${usd(left)} left`}>
+      {b.cap !== null && (
+        <span className="absolute bottom-1.5 left-[42px] right-3 h-[3px] overflow-hidden rounded-full bg-white/10" role="meter" aria-label="Budget used" aria-valuemin={0} aria-valuemax={b.cap} aria-valuenow={b.spent}>
+          <span className={cx("block h-full rounded-full", pct >= 80 ? "bg-[#fbbf24]" : "bg-accent")} style={{ width: `${Math.max(pct, 2)}%` }} />
+        </span>
+      )}
+    </FootRow>
   );
+}
+
+/**
+ * specs/15 §2 (D-090): every item at the foot of the sidebar is one row like a nav item — 18 px icon, label in
+ * sidebar text, optional value on the right; collapsed, the icon alone with the label as a tooltip.
+ */
+function FootRow({ testId, collapsed, icon: Icon, label, value, tip, onClick, tone, children }: {
+  testId: string; collapsed: boolean; icon: typeof Wallet; label: string; value?: string; tip: string;
+  onClick?: () => void; tone?: "demo"; children?: ReactNode;
+}) {
+  const cls = cx("relative flex min-h-10 w-full items-center gap-3 rounded-[6px] px-3 text-left text-[14px] outline-none focus-visible:ring-2 focus-visible:ring-accent",
+    tone === "demo" ? "text-[#fbbf24]" : "text-sidebar-text", (onClick || !collapsed) && "hover:bg-sidebar-active/60", onClick && "hover:text-white", collapsed && "justify-center px-0");
+  const body = (
+    <>
+      <Icon className="size-[18px] shrink-0" aria-hidden />
+      {collapsed ? <span className="sr-only">{tip}</span> : <>
+        <span className="flex-1 truncate whitespace-nowrap">{label}</span>
+        {value && <span className="whitespace-nowrap text-[13px] font-medium tabular-nums text-white">{value}</span>}
+        {children}
+      </>}
+    </>
+  );
+  const row = onClick
+    ? <button type="button" data-testid={testId} onClick={onClick} aria-label={tip} className={cls}>{body}</button>
+    : <div data-testid={testId} tabIndex={0} className={cls}>{body}</div>;
+  return <Tip content={tip}>{row}</Tip>;
 }
 
 /** specs/15 §2 (D-082): judge guide and the Demo Mode label at the foot of the sidebar. */
 function SidebarFoot({ collapsed, onGuide }: { collapsed: boolean; onGuide: () => void }) {
-  const guide = (
-    <button data-testid="judge-guide-open" type="button" onClick={onGuide} aria-label="How to judge in 60 seconds"
-      className={cx("flex min-h-10 w-full items-center gap-3 rounded-[6px] px-3 text-left text-[13.5px] font-medium text-white hover:bg-sidebar-active", collapsed && "justify-center px-0")}>
-      <HelpCircle className="size-[18px] shrink-0" aria-hidden />{!collapsed && <span className="truncate whitespace-nowrap">Judge in 60 seconds</span>}
-    </button>
-  );
-  const demo = (
-    <span data-testid="hdr-workspace" title={collapsed ? undefined : DEMO_NOTE} tabIndex={collapsed ? 0 : undefined}
-      className={cx("inline-flex items-center gap-1.5 rounded-full border border-[#fbbf24]/40 bg-[#fbbf24]/10 text-[12px] font-semibold text-[#fbbf24]",
-        collapsed ? "size-8 justify-center" : "py-1 pl-2 pr-2.5")}>
-      <FlaskConical className="size-3.5 shrink-0" aria-hidden />{collapsed ? <span className="sr-only">Demo Mode</span> : "Demo Mode"}
-    </span>
-  );
   return (
-    <div className={cx("space-y-2 border-t border-sidebar-active px-2 py-3", collapsed && "flex flex-col items-center")}>
-      {collapsed ? <Tip content="How to judge in 60 seconds">{guide}</Tip> : guide}
+    <div className="space-y-1 border-t border-sidebar-active px-2 py-3">
+      <FootRow testId="judge-guide-open" collapsed={collapsed} icon={HelpCircle} label="Judge in 60 seconds" tip="How to judge in 60 seconds" onClick={onGuide} />
       <SidebarBudget collapsed={collapsed} />
-      <div className={cx(!collapsed && "px-3")}>{collapsed ? <Tip content={`Demo Mode — ${DEMO_NOTE}`}>{demo}</Tip> : demo}</div>
+      <FootRow testId="hdr-workspace" collapsed={collapsed} icon={FlaskConical} label="Demo Mode" tone="demo" tip={`Demo Mode: ${DEMO_NOTE}`} />
     </div>
   );
 }

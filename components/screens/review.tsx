@@ -115,9 +115,9 @@ function Answer({ value, unresolved, extra, certainty }: { value: string; unreso
 const Why = ({ children }: { children: ReactNode }) => <p className="mt-1.5 text-[12.5px] leading-relaxed text-muted-text">{children}</p>;
 
 const CHALLENGE = {
-  uphold: { label: "Upheld", icon: ShieldCheck, edge: "border-l-success", text: "text-success-text" },
-  flag: { label: "Flagged for a closer look", icon: ShieldAlert, edge: "border-l-warning", text: "text-warning-text" },
-  reject: { label: "Challenger says this is not a commitment", icon: ShieldX, edge: "border-l-critical", text: "text-critical-text" },
+  uphold: { label: "Upheld", icon: ShieldCheck, text: "text-success-text" },
+  flag: { label: "Flagged for a closer look", icon: ShieldAlert, text: "text-warning-text" },
+  reject: { label: "Challenger says this is not a commitment", icon: ShieldX, text: "text-critical-text" },
 } as const;
 
 function ChallengePanel({ c, by }: { c: Candidate; by: ReactNode }) {
@@ -126,7 +126,7 @@ function ChallengePanel({ c, by }: { c: Candidate; by: ReactNode }) {
   const v = CHALLENGE[ch.verdict];
   const problems = ch.issues.map((i) => i.problem).filter(Boolean);
   return (
-    <Panel label="Challenge" by={by} testId="cand-challenge" className={cx("border-l-4", v.edge)}>
+    <Panel label="Challenge" by={by} testId="cand-challenge">
       <p className={cx("flex items-center gap-1.5 text-[14px] font-semibold", v.text)}><v.icon className="size-4" aria-hidden />{v.label}</p>
       {problems.length > 0
         ? <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[13.5px] leading-relaxed marker:text-muted-text">{problems.map((p, i) => <li key={i}>{p}</li>)}</ul>
@@ -181,7 +181,7 @@ export function CandidateCard({ c }: { c: Candidate }) {
       <EvidenceQuote ev={statement} label="What was said" />
       {extra.map((e, i) => <EvidenceQuote key={i} ev={e} label={e.kind === "acceptance" ? "Acceptance" : e.kind === "condition" ? "Condition" : e.kind === "owner" ? "Owner evidence" : e.kind === "deadline" ? "Deadline evidence" : "Evidence"} />)}
 
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2">
         <Panel label="Owner" by={by("ownership")} testId="cand-owner">
           <Answer value={ownerAnswer(c)} unresolved={!c.ownerProposal.owner.personId && !c.ownerProposal.owner.teamId}
             extra={c.ownerProposal.owner.personId && isClientPerson(c.ownerProposal.owner.personId) ? <Chip tone="info">client</Chip> : null}

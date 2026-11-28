@@ -585,6 +585,15 @@ Context for all entries below: `docs/SPEC_REVIEW_2026-11-25.md` (issue IDs CR-xx
 
 ---
 
+## D-090 — One row style for the sidebar foot; review card keeps its side-by-side fields
+- **Date:** 2026-11-28 · **Status:** Accepted · **By:** owner ("these elements are not following a single design rule", "the side by side layout was fine… drop the left colored border")
+- **Context:** after D-089 the sidebar foot mixed a bold white button, a two-line budget block and an amber pill; the review card's owner and deadline panels stacked below 1024 px and the Challenger panel had a coloured left edge.
+- **Decision:** the judge guide, budget and Demo Mode are one row component styled like the nav items (`specs/15` §2); the budget's spent figure moves to the tooltip and its bar sits under the label. Owner and deadline stay side by side from 640 px as before; the Challenger panel loses its coloured edge (`specs/15` §3.2).
+- **Alternatives:** keeping Demo Mode as a pill (the odd one out the owner pointed at).
+- **Consequences:** presentation only.
+
+---
+
 ## Open decisions
 
 | ID | Question | Status (2026-11-25) |
